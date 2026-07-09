@@ -1,7 +1,7 @@
 ---
 name: Feature request
 about: 기능을 추가할 때 사용해주세요.
-title: 'feat - '
+title: feat/
 labels: feat
 assignees: ''
 type: Feature

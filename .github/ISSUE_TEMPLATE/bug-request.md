@@ -1,7 +1,7 @@
 ---
 name: Bug request
 about: 버그가 발생했을 때 사용하세요.
-title: ''
+title: bug/
 labels: bug
 assignees: ''
 type: Bug
