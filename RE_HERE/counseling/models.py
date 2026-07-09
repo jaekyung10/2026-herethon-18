@@ -46,7 +46,7 @@ class Counselor(models.Model):
     name = models.CharField(max_length=30)
 
     profile_image = models.ImageField(
-        upload_to="counselors/",
+        upload_to="counseling/counselors/",
         blank=True,
         null=True,
     )

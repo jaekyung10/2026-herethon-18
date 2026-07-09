@@ -1,0 +1,19 @@
+{% if counselor.profile_image %}
+  <img 
+    src="{{ counselor.profile_image.url }}" 
+    alt="{{ counselor.name }} 프로필 이미지"
+    width="160"
+  >
+{% endif %}
+
+<h1>{{ counselor.name }}</h1>
+
+<p>전문 분야: {{ counselor.category.name }}</p>
+<p>지역: {{ counselor.region }}</p>
+<p>상담 방식: {{ counselor.get_counseling_mode_display }}</p>
+
+<p>{{ counselor.introduction }}</p>
+<p>{{ counselor.career }}</p>
+
+<a href="{% url 'counseling:counseling_apply' counselor.id %}">상담 신청하기</a>
+<a href="{% url 'counseling:counselor_list' %}">목록으로</a>

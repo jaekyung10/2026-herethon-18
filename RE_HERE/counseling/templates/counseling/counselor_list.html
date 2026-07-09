@@ -1,0 +1,76 @@
+<h1>상담사 선택</h1>
+
+<p>자신의 마음을 편안하게 털어놓아보면, 한결 가벼워질 거예요</p>
+
+<hr>
+
+<h2>카테고리</h2>
+
+<div>
+  <a href="{% url 'counseling:counselor_list' %}?sort={{ sort }}">
+    전체
+  </a>
+
+  {% for category in categories %}
+    <a href="{% url 'counseling:counselor_list' %}?category={{ category.id }}&sort={{ sort }}">
+      {{ category.name }}
+    </a>
+  {% endfor %}
+</div>
+
+<hr>
+
+<h2>정렬</h2>
+
+<div>
+  {% if selected_category_id %}
+    <a href="{% url 'counseling:counselor_list' %}?category={{ selected_category_id }}&sort=name">
+      이름순
+    </a>
+    <a href="{% url 'counseling:counselor_list' %}?category={{ selected_category_id }}&sort=popular">
+      인기순
+    </a>
+  {% else %}
+    <a href="{% url 'counseling:counselor_list' %}?sort=name">
+      이름순
+    </a>
+    <a href="{% url 'counseling:counselor_list' %}?sort=popular">
+      인기순
+    </a>
+  {% endif %}
+</div>
+
+<hr>
+
+{% for counselor in counselors %}
+  <div>
+    {% if counselor.profile_image %}
+      <img
+        src="{{ counselor.profile_image.url }}"
+        alt="{{ counselor.name }} 프로필 이미지"
+        width="100"
+      >
+    {% endif %}
+
+    <h3>{{ counselor.name }} 상담사</h3>
+
+    <p>
+      {{ counselor.category.name }}
+      {% if counselor.region %}
+        / {{ counselor.region }}
+      {% endif %}
+    </p>
+
+    <p>{{ counselor.short_intro }}</p>
+
+    <p>상담 방식: {{ counselor.get_counseling_mode_display }}</p>
+
+    <a href="{% url 'counseling:counselor_detail' counselor.id %}">
+      상세 보기
+    </a>
+  </div>
+
+  <hr>
+{% empty %}
+  <p>등록된 상담사가 없습니다.</p>
+{% endfor %}
