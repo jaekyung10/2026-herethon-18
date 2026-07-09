@@ -1,4 +1,7 @@
+from datetime import time
+
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q, F
 
@@ -26,7 +29,7 @@ class CounselorCategory(models.Model):
 class Counselor(models.Model):
     """
     상담사 프로필
-    상담사는 회원 계정이 아니라, 관리자가 등록하는 프로필 데이터라고 가정
+    상담사는 회원 계정이 아니라 관리자가 등록하는 프로필 데이터로 관리
     """
 
     class CounselingMode(models.TextChoices):
@@ -90,7 +93,7 @@ class Counselor(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["name", "id"]  # 기본 정렬: 이름순
+        ordering = ["name", "id"]
         verbose_name = "상담사"
         verbose_name_plural = "상담사"
 
@@ -98,64 +101,10 @@ class Counselor(models.Model):
         return self.name
 
 
-class CounselingSlot(models.Model):
-    """
-    상담사별 상담 가능 시간
-    가장 빠른 상담 가능순 정렬과 중복 예약 방지의 핵심
-    """
-
-    class SlotStatus(models.TextChoices):
-        AVAILABLE = "available", "예약 가능"
-        RESERVED = "reserved", "예약 완료"
-        BLOCKED = "blocked", "상담 불가"
-
-    counselor = models.ForeignKey(
-        Counselor,
-        on_delete=models.CASCADE,
-        related_name="slots",
-    )
-
-    start_at = models.DateTimeField()
-    end_at = models.DateTimeField()
-
-    status = models.CharField(
-        max_length=20,
-        choices=SlotStatus.choices,
-        default=SlotStatus.AVAILABLE,
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        ordering = ["start_at"]
-        verbose_name = "상담 가능 시간"
-        verbose_name_plural = "상담 가능 시간"
-
-        constraints = [
-            models.UniqueConstraint(
-                fields=["counselor", "start_at", "end_at"],
-                name="unique_counselor_slot",
-            ),
-            models.CheckConstraint(
-                condition=Q(end_at__gt=F("start_at")),
-                name="slot_end_after_start",
-            ),
-        ]
-
-        indexes = [
-            models.Index(fields=["status", "start_at"]),
-            models.Index(fields=["counselor", "start_at"]),
-        ]
-
-    def __str__(self):
-        return f"{self.counselor.name} / {self.start_at:%Y-%m-%d %H:%M}"
-
-
 class CounselingReservation(models.Model):
     """
     사용자의 상담 신청 기록
-    OneToOneField를 사용해서 하나의 상담 시간에는 하나의 신청만 가능하게 함
+    같은 상담사의 같은 시간대에는 하나의 예약만 가능
     """
 
     class ReservationStatus(models.TextChoices):
@@ -164,20 +113,39 @@ class CounselingReservation(models.Model):
         COMPLETED = "completed", "상담 완료"
         CANCELED = "canceled", "취소"
 
+    class ReservationMode(models.TextChoices):
+        ONLINE = "online", "온라인"
+        OFFLINE = "offline", "오프라인"
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="counseling_reservations",
     )
 
-    slot = models.OneToOneField(
-        CounselingSlot,
+    counselor = models.ForeignKey(
+        Counselor,
         on_delete=models.PROTECT,
-        related_name="reservation",
+        related_name="reservations",
     )
 
     applicant_name = models.CharField(max_length=30)
     applicant_phone = models.CharField(max_length=20)
+
+    reservation_mode = models.CharField(
+        max_length=20,
+        choices=ReservationMode.choices,
+        default=ReservationMode.ONLINE,
+        help_text="사용자가 선택한 상담 방식",
+    )
+
+    start_at = models.DateTimeField(
+        help_text="상담 시작 일시",
+    )
+
+    end_at = models.DateTimeField(
+        help_text="상담 종료 일시",
+    )
 
     message = models.TextField(
         blank=True,
@@ -193,55 +161,45 @@ class CounselingReservation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    @property
-    def counselor(self):
-        return self.slot.counselor
+    def clean(self):
+        """
+        기본 상담 가능 시간 검증
+        월~금 09:00~18:00 사이만 신청 가능하다고 가정
+        """
+
+        if self.start_at and self.end_at:
+            if self.end_at <= self.start_at:
+                raise ValidationError("상담 종료 시간은 시작 시간보다 늦어야 합니다.")
+
+            # weekday(): 월요일=0, 일요일=6
+            if self.start_at.weekday() >= 5:
+                raise ValidationError("상담은 월요일부터 금요일까지만 신청할 수 있습니다.")
+
+            if self.start_at.time() < time(9, 0) or self.end_at.time() > time(18, 0):
+                raise ValidationError("상담은 09:00부터 18:00 사이에만 신청할 수 있습니다.")
 
     class Meta:
         ordering = ["-created_at"]
         verbose_name = "상담 신청"
         verbose_name_plural = "상담 신청"
 
+        constraints = [
+            models.UniqueConstraint(
+                fields=["counselor", "start_at", "end_at"],
+                condition=~Q(status="canceled"),
+                name="unique_active_counseling_reservation",
+            ),
+            models.CheckConstraint(
+                condition=Q(end_at__gt=F("start_at")),
+                name="reservation_end_after_start",
+            ),
+        ]
+
         indexes = [
             models.Index(fields=["user", "-created_at"]),
+            models.Index(fields=["counselor", "start_at"]),
             models.Index(fields=["status"]),
         ]
 
     def __str__(self):
-        return f"{self.applicant_name} - {self.slot.counselor.name}"
-
-
-class CounselorBookmark(models.Model):
-    """
-    사용자가 찜한 상담사
-    마이페이지 찜 목록, 인기순 계산에 활용 가능
-    """
-
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="counselor_bookmarks",
-    )
-
-    counselor = models.ForeignKey(
-        Counselor,
-        on_delete=models.CASCADE,
-        related_name="bookmarks",
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "찜한 상담사"
-        verbose_name_plural = "찜한 상담사"
-
-        constraints = [
-            models.UniqueConstraint(
-                fields=["user", "counselor"],
-                name="unique_user_counselor_bookmark",
-            )
-        ]
-
-    def __str__(self):
-        return f"{self.user} -> {self.counselor.name}"
+        return f"{self.applicant_name} - {self.counselor.name} / {self.start_at:%Y-%m-%d %H:%M}"
