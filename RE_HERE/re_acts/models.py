@@ -7,8 +7,8 @@ from django.utils import timezone
 
 class ReActActivity(models.Model):
     class Category(models.TextChoices):
-        ENVIRONMENT = "environment", "환경과 사회"
-        EMPATHY = "empathy", "공감과 연대"
+        ENVIRONMENT = "environment", "환경과 산책"
+        EMPATHY = "empathy", "공간과 예술"
         NEIGHBOR = "neighbor", "이웃과 온기"
         ANIMAL = "animal", "동물과 교감"
 
