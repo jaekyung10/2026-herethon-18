@@ -23,10 +23,9 @@ from accounts import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", include("accounts.urls")),
+    path("", include("routines.urls")),
     path("re-acts/", include("re_acts.urls")),
-    path("routines/", include("routines.urls")),
 ]
-
 if settings.DEBUG:
+
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

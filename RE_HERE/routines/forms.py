@@ -5,7 +5,7 @@ from .models import Routine
 class RoutineForm(forms.ModelForm):
     class Meta:
         model = Routine
-        fields = ["title", "start_time", "icon",]
+        fields = ["title", "start_time"]
 
         widgets = {
             "title": forms.TextInput(
@@ -16,12 +16,6 @@ class RoutineForm(forms.ModelForm):
             "start_time": forms.TimeInput(
                 attrs={
                     "type": "time",
-                }
-            ),
-
-            "icon": forms.TextInput(
-                attrs={
-                    "placeholder": "아이콘 이름 또는 값",
                 }
             ),
         }

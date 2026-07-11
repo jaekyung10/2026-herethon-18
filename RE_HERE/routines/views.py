@@ -1,29 +1,50 @@
+from datetime import timedelta
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import RoutineForm
-from .models import Routine
+from .models import Routine, RoutineRecord
+from django.utils import timezone
+from .services import get_weekly_summary
 
 
 MAX_ROUTINE_COUNT = 10
 
 
-# 루틴 목록 조회
+# 루틴 목록
 @login_required
 def routine_list(request):
+    today = timezone.localdate()
+
     routines = Routine.objects.filter(
         user=request.user,
         is_active=True,
-    )
+    ).order_by("start_time")
+
+    todo_routines = []
+    completed_routines = []
+
+    for routine in routines:
+        record, _ = RoutineRecord.objects.get_or_create(
+            routine=routine,
+            date=today,
+        )
+
+        if record.is_completed:
+            completed_routines.append(routine)
+        else:
+            todo_routines.append(routine)
+
+    context = {
+        "today": today,
+        "todo_routines": todo_routines,
+        "completed_routines": completed_routines,
+    }
 
     return render(
         request,
         "routines/routine_list.html",
-        {
-            "routines": routines,
-            "routine_count": routines.count(),
-            "max_routine_count": MAX_ROUTINE_COUNT,
-        },
+        context,
     )
 
 
@@ -63,7 +84,7 @@ def routine_create(request):
 
     return render(
         request,
-        "routines/routine_form.html",
+        "routines/routine_create.html",
         {
             "form": form,
             "page_title": "루틴 추가",
@@ -120,8 +141,86 @@ def routine_delete(request, routine_id):
 
     return render(
         request,
-        "routines/routine_confirm_delete.html",
+        "routines/routine_delete.html",
         {
             "routine": routine,
         },
     )
+
+#하루 달성 상태
+
+def get_day_status(user, target_date):
+    routines = Routine.objects.filter(
+        user=user,
+        is_active=True,
+        created_at__date__lte=target_date,
+    )
+
+    total_count = routines.count()
+
+    if total_count == 0:
+        return {
+            "status": "empty",
+            "total_count": 0,
+            "completed_count": 0,
+        }
+
+    completed_count = RoutineRecord.objects.filter(
+        routine__in=routines,
+        date=target_date,
+        is_completed=True,
+    ).count()
+
+    if completed_count == total_count:
+        status = "completed"
+    elif target_date < timezone.localdate():
+        status = "incomplete"
+    else:
+        status = "pending"
+
+    return {
+        "status": status,
+        "total_count": total_count,
+        "completed_count": completed_count,
+    }
+
+# 오늘 루틴 
+@login_required
+def routine_today(request):
+    today = timezone.localdate()
+
+    routines = Routine.objects.filter(
+        user=request.user,
+        created_at__date__lte=today,
+    ).order_by("start_time")
+
+    todo_routines = []
+    completed_routines = []
+
+    for routine in routines:
+        record, _ = RoutineRecord.objects.get_or_create(
+            routine=routine,
+            date=today,
+        )
+
+        item = {
+            "routine": routine,
+            "record": record,
+        }
+
+        if record.is_completed:
+            completed_routines.append(item)
+        else:
+            todo_routines.append(item)
+
+    context = {
+        "today": today,
+        "todo_routines": todo_routines,
+        "completed_routines": completed_routines,
+        "weekly_summary": get_weekly_summary(
+            request.user,
+            today,
+        ),
+    }
+
+    return render(request, "routines/routine_today.html", context,)
