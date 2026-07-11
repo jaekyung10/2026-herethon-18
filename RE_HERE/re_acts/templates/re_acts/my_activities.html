@@ -1,0 +1,125 @@
+<!-- re_acts/templates/re_acts/my_activities.html -->
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>내 활동 모아보기</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .activity-card {
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .activity-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #333;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            margin-top: 60px;
+            line-height: 1.6;
+        }
+
+        .detail-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #333;
+        }
+
+        .message {
+            margin: 12px 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 're_acts:activity_list' %}" class="back-link">‹</a>
+
+    <div class="header">
+        <h2>내 활동 모아보기</h2>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% for application in applications %}
+        <div class="activity-card">
+            <h3>{{ application.activity.title }}</h3>
+
+            <div class="meta">
+                카테고리: {{ application.activity.get_category_display }}
+            </div>
+
+            <div class="meta">
+                희망 활동 날짜: {{ application.preferred_date|date:"Y-m-d" }}
+            </div>
+
+            <div class="meta">
+                신청자: {{ application.name }}
+            </div>
+
+            <div class="meta">
+                신청일: {{ application.created_at|date:"Y-m-d H:i" }}
+            </div>
+
+            <span class="badge">{{ application.get_status_display }}</span>
+
+            <br>
+
+            <a
+                href="{% url 're_acts:activity_detail' application.activity.id %}"
+                class="detail-link"
+            >
+                공고 다시 보기
+            </a>
+        </div>
+    {% empty %}
+        <div class="empty">
+            아직 참여한 활동이 없어요.<br>
+            돌아가서 참여하고 싶은 활동을 찾아보세요.
+        </div>
+    {% endfor %}
+</body>
+</html>
