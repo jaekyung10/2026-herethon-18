@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+</head>
+<body>
+
+<h1>(서비스명)에 오신 것을 환영합니다.</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="phone_number"
+        placeholder="전화번호"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        name="password"
+        placeholder="비밀번호"
+        required
+    >
+
+    <br><br>
+
+    <button type="submit">완료</button>
+
+</form>
+
+{% if form.errors %}
+    {{ form.errors }}
+{% endif %}
+
+</body>
+</html>
