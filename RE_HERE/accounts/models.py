@@ -9,9 +9,11 @@ class UserProfile(models.Model):
         related_name="profile"
     )
 
-    status_answer_1 = models.CharField(max_length=50, blank=True)
-    status_answer_2 = models.CharField(max_length=50, blank=True)
-    status_answer_3 = models.CharField(max_length=50, blank=True)
+    question1 = models.PositiveSmallIntegerField(null=True, blank=True)
+    question2 = models.PositiveSmallIntegerField(null=True, blank=True)
+    question3 = models.PositiveSmallIntegerField(null=True, blank=True)
+
+
 
     is_onboarding_completed = models.BooleanField(default=False)
 
