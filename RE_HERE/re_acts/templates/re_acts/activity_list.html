@@ -1,10 +1,9 @@
-<!-- re_acts/templates/re_acts/activity_list.html -->
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <title>활동 모집</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -41,16 +40,21 @@
         }
 
         .activity-card {
-            display: block;
-            text-decoration: none;
-            color: #222;
+            position: relative;
             background-color: #e0e0e0;
             border-radius: 20px;
             padding: 18px;
             margin-bottom: 16px;
         }
 
-        .activity-card h3 {
+        .activity-detail-link {
+            display: block;
+            text-decoration: none;
+            color: #222;
+            padding-right: 45px;
+        }
+
+        .activity-detail-link h3 {
             margin: 0 0 8px;
         }
 
@@ -58,6 +62,38 @@
             font-size: 14px;
             color: #555;
             margin-bottom: 6px;
+        }
+
+        .favorite-form {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            margin: 0;
+        }
+
+        .favorite-button {
+            border: none;
+            background-color: transparent;
+            font-size: 28px;
+            line-height: 1;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .favorite-button.favorited {
+            color: #e74c3c;
+        }
+
+        .favorite-button.not-favorited {
+            color: #777;
+        }
+
+        .login-guide {
+            position: absolute;
+            top: 20px;
+            right: 16px;
+            color: #777;
+            font-size: 12px;
         }
 
         .empty {
@@ -76,8 +112,17 @@
             color: #333;
             font-size: 14px;
         }
+
+        .message {
+            margin: 12px 0;
+            padding: 10px 12px;
+            background-color: #fff;
+            border-radius: 8px;
+            color: #333;
+        }
     </style>
 </head>
+
 <body>
     <div class="header">
         <h2>활동</h2>
@@ -85,12 +130,16 @@
     </div>
 
     <div class="top-link">
-        <a href="{% url 're_acts:my_activities' %}">내 활동 모아보기</a>
+        <a href="{% url 're_acts:my_activities' %}">
+            내 활동 모아보기
+        </a>
     </div>
 
     {% if messages %}
         {% for message in messages %}
-            <p>{{ message }}</p>
+            <p class="message">
+                {{ message }}
+            </p>
         {% endfor %}
     {% endif %}
 
@@ -106,31 +155,82 @@
     </div>
 
     {% for activity in activities %}
-        <a href="{% url 're_acts:activity_detail' activity.id %}" class="activity-card">
-            <h3>{{ activity.title }}</h3>
+        <div class="activity-card">
 
-            <div class="activity-meta">
-                모집 기간:
-                {{ activity.recruit_start_date|date:"m.d" }}
-                ~
-                {{ activity.recruit_end_date|date:"m.d" }}
-            </div>
+            <a
+                href="{% url 're_acts:activity_detail' activity.id %}"
+                class="activity-detail-link"
+            >
+                <h3>
+                    {{ activity.title }}
+                </h3>
 
-            <div class="activity-meta">
-                활동 기간:
-                {{ activity.activity_start_date|date:"m.d" }}
-                ~
-                {{ activity.activity_end_date|date:"m.d" }}
-            </div>
+                <div class="activity-meta">
+                    모집 기간:
+                    {{ activity.recruit_start_date|date:"m.d" }}
+                    ~
+                    {{ activity.recruit_end_date|date:"m.d" }}
+                </div>
 
-            <div class="activity-meta">
-                카테고리: {{ activity.get_category_display }}
-            </div>
+                <div class="activity-meta">
+                    활동 기간:
+                    {{ activity.activity_start_date|date:"m.d" }}
+                    ~
+                    {{ activity.activity_end_date|date:"m.d" }}
+                </div>
 
-            <div class="activity-meta">
-                신청 인원: {{ activity.applied_count }} / {{ activity.capacity }}
-            </div>
-        </a>
+                <div class="activity-meta">
+                    카테고리:
+                    {{ activity.get_category_display }}
+                </div>
+
+                <div class="activity-meta">
+                    신청 인원:
+                    {{ activity.applied_count }}
+                    /
+                    {{ activity.capacity }}
+                </div>
+            </a>
+
+            {% if user.is_authenticated %}
+                <form
+                    method="post"
+                    action="{% url 're_acts:toggle_favorite' activity.id %}"
+                    class="favorite-form"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    {% if activity.id in favorite_activity_ids %}
+                        <button
+                            type="submit"
+                            class="favorite-button favorited"
+                            title="찜 해제"
+                        >
+                            ♥
+                        </button>
+                    {% else %}
+                        <button
+                            type="submit"
+                            class="favorite-button not-favorited"
+                            title="찜하기"
+                        >
+                            ♡
+                        </button>
+                    {% endif %}
+                </form>
+            {% else %}
+                <span class="login-guide">
+                    로그인 후 찜 가능
+                </span>
+            {% endif %}
+        </div>
+
     {% empty %}
         <div class="empty">
             <p>현재 모집 중인 활동이 없습니다.</p>

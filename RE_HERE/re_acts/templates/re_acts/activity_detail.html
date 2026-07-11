@@ -1,10 +1,9 @@
-<!-- re_acts/templates/re_acts/activity_detail.html -->
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <title>{{ activity.title }}</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -25,10 +24,39 @@
             font-size: 24px;
         }
 
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
         .activity-title {
             font-size: 24px;
             font-weight: bold;
-            margin-bottom: 8px;
+            flex: 1;
+        }
+
+        .favorite-form {
+            margin: 0;
+        }
+
+        .favorite-button {
+            border: none;
+            background-color: transparent;
+            font-size: 30px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .favorite-button.favorited {
+            color: #e74c3c;
+        }
+
+        .favorite-button.not-favorited {
+            color: #777;
         }
 
         .badge {
@@ -87,6 +115,7 @@
             padding: 16px 0;
             border-radius: 12px;
             margin-top: 32px;
+            box-sizing: border-box;
         }
 
         .button.disabled {
@@ -96,12 +125,24 @@
 
         .message {
             margin: 12px 0;
+            padding: 10px 12px;
+            background-color: #f1f1f1;
+            border-radius: 8px;
             color: #333;
+        }
+
+        .login-guide {
+            font-size: 13px;
+            color: #777;
+            white-space: nowrap;
         }
     </style>
 </head>
+
 <body>
-    <a href="{% url 're_acts:activity_list' %}" class="back-link">‹</a>
+    <a href="{% url 're_acts:activity_list' %}" class="back-link">
+        ‹
+    </a>
 
     <div class="header">
         <h2>활동</h2>
@@ -109,12 +150,59 @@
 
     {% if messages %}
         {% for message in messages %}
-            <p class="message">{{ message }}</p>
+            <p class="message">
+                {{ message }}
+            </p>
         {% endfor %}
     {% endif %}
 
-    <div class="activity-title">{{ activity.title }}</div>
-    <span class="badge">{{ activity.get_category_display }}</span>
+    <div class="title-row">
+        <div class="activity-title">
+            {{ activity.title }}
+        </div>
+
+        {% if user.is_authenticated %}
+            <form
+                method="post"
+                action="{% url 're_acts:toggle_favorite' activity.id %}"
+                class="favorite-form"
+            >
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ request.path }}"
+                >
+
+                {% if is_favorited %}
+                    <button
+                        type="submit"
+                        class="favorite-button favorited"
+                        title="찜 해제"
+                    >
+                        ♥
+                    </button>
+                {% else %}
+                    <button
+                        type="submit"
+                        class="favorite-button not-favorited"
+                        title="찜하기"
+                    >
+                        ♡
+                    </button>
+                {% endif %}
+            </form>
+        {% else %}
+            <span class="login-guide">
+                로그인 후 찜 가능
+            </span>
+        {% endif %}
+    </div>
+
+    <span class="badge">
+        {{ activity.get_category_display }}
+    </span>
 
     <div class="meta">
         모집 날짜:
@@ -131,26 +219,38 @@
     </div>
 
     <div class="meta">
-        모집 인원 수: {{ applied_count }} / {{ activity.capacity }}명
+        모집 인원 수:
+        {{ applied_count }} / {{ activity.capacity }}명
     </div>
 
     <div class="image-box">
         {% if activity.image %}
-            <img src="{{ activity.image.url }}" alt="{{ activity.title }}">
+            <img
+                src="{{ activity.image.url }}"
+                alt="{{ activity.title }}"
+            >
         {% else %}
             <span>이미지 없음</span>
         {% endif %}
     </div>
 
-    <div class="section-title">활동내용</div>
+    <div class="section-title">
+        활동내용
+    </div>
+
     <div class="content">
         {{ activity.content }}
     </div>
 
     {% if has_applied %}
-        <a href="#" class="button disabled">이미 신청한 활동입니다</a>
+        <a href="#" class="button disabled">
+            이미 신청한 활동입니다
+        </a>
     {% else %}
-        <a href="{% url 're_acts:activity_apply' activity.id %}" class="button">
+        <a
+            href="{% url 're_acts:activity_apply' activity.id %}"
+            class="button"
+        >
             신청하러 가기
         </a>
     {% endif %}

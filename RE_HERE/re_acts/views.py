@@ -5,8 +5,9 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
-from .models import ReActActivity, ReActApplication
+from .models import ReActActivity, ReActApplication, ReActFavorite
 
 
 def activity_list(request):
@@ -15,6 +16,7 @@ def activity_list(request):
     - 활동 공고 목록
     - 카테고리 필터링
     - 빠른 활동순 정렬
+    - 찜 여부 표시
     """
     today = timezone.localdate()
     selected_category = request.GET.get("category", "all")
@@ -30,7 +32,9 @@ def activity_list(request):
     activities = activities.annotate(
         applied_count=Count(
             "applications",
-            filter=Q(applications__status=ReActApplication.Status.APPLIED),
+            filter=Q(
+                applications__status=ReActApplication.Status.APPLIED,
+            ),
         )
     ).order_by(
         "activity_start_date",
@@ -38,21 +42,42 @@ def activity_list(request):
         "id",
     )
 
-    categories = [("all", "전체")] + list(ReActActivity.Category.choices)
+    favorite_activity_ids = set()
+
+    if request.user.is_authenticated:
+        favorite_activity_ids = set(
+            ReActFavorite.objects.filter(
+                user=request.user,
+            ).values_list(
+                "activity_id",
+                flat=True,
+            )
+        )
+
+    categories = [("all", "전체")] + list(
+        ReActActivity.Category.choices
+    )
 
     context = {
         "activities": activities,
         "categories": categories,
         "selected_category": selected_category,
+        "favorite_activity_ids": favorite_activity_ids,
     }
 
-    return render(request, "re_acts/activity_list.html", context)
+    return render(
+        request,
+        "re_acts/activity_list.html",
+        context,
+    )
 
 
 def activity_detail(request, activity_id):
     """
     활동 페이지 - 3
     - 공고 상세보기
+    - 신청 여부 확인
+    - 찜 여부 확인
     """
     activity = get_object_or_404(
         ReActActivity,
@@ -61,12 +86,18 @@ def activity_detail(request, activity_id):
     )
 
     has_applied = False
+    is_favorited = False
 
     if request.user.is_authenticated:
         has_applied = ReActApplication.objects.filter(
             user=request.user,
             activity=activity,
             status=ReActApplication.Status.APPLIED,
+        ).exists()
+
+        is_favorited = ReActFavorite.objects.filter(
+            user=request.user,
+            activity=activity,
         ).exists()
 
     applied_count = activity.applications.filter(
@@ -76,6 +107,7 @@ def activity_detail(request, activity_id):
     context = {
         "activity": activity,
         "has_applied": has_applied,
+        "is_favorited": is_favorited,
         "applied_count": applied_count,
     }
 
@@ -189,3 +221,27 @@ def my_activities(request):
     }
 
     return render(request, "re_acts/my_activities.html", context)
+
+@login_required
+@require_POST
+def toggle_favorite(request, activity_id):
+    activity = get_object_or_404(
+        ReActActivity,
+        id=activity_id,
+        is_active=True,
+    )
+
+    favorite = ReActFavorite.objects.filter(
+        user=request.user,
+        activity=activity,
+    ).first()
+
+    if favorite:
+        favorite.delete()
+    else:
+        ReActFavorite.objects.create(
+            user=request.user,
+            activity=activity,
+        )
+
+    return redirect(request.POST.get("next", "re_acts:activity_list"))
