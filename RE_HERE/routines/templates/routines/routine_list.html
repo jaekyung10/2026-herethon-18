@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>루틴 목록</h1>
+
+<p>
+    현재 {{ routine_count }}개 /
+    최대 {{ max_routine_count }}개
+</p>
+
+<a href="{% url 'routines:routine_create' %}">
+    루틴 추가
+</a>
+
+{% if routines %}
+    <ul>
+        {% for routine in routines %}
+            <li>
+                {{ routine.start_time|time:"H:i" }}
+                ~
+                {{ routine.end_time|time:"H:i" }}
+
+                {{ routine.title }}
+
+                <a href="{% url 'routines:routine_update' routine.id %}">
+                    수정
+                </a>
+
+                <a href="{% url 'routines:routine_delete' routine.id %}">
+                    삭제
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>아직 등록된 루틴이 없습니다.</p>
+{% endif %}
+</body>
+</html>
