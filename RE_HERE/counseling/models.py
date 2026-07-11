@@ -100,6 +100,45 @@ class Counselor(models.Model):
     def __str__(self):
         return self.name
 
+class CounselorFavorite(models.Model):
+    """
+    사용자의 상담사 찜 정보
+    한 사용자는 같은 상담사를 한 번만 찜할 수 있음
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="counselor_favorites",
+    )
+
+    counselor = models.ForeignKey(
+        Counselor,
+        on_delete=models.CASCADE,
+        related_name="favorites",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "상담사 찜"
+        verbose_name_plural = "상담사 찜"
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "counselor"],
+                name="unique_counselor_favorite_per_user",
+            )
+        ]
+
+        indexes = [
+            models.Index(fields=["user", "-created_at"]),
+            models.Index(fields=["counselor"]),
+        ]
+
+    def __str__(self):
+        return f"{self.user} - {self.counselor.name}"
 
 class CounselingReservation(models.Model):
     """

@@ -1,5 +1,11 @@
 from django.contrib import admin
-from .models import CounselorCategory, Counselor, CounselingReservation
+
+from .models import (
+    CounselorCategory,
+    Counselor,
+    CounselingReservation,
+    CounselorFavorite,
+)
 
 
 @admin.register(CounselorCategory)
@@ -38,9 +44,40 @@ class CounselingReservationAdmin(admin.ModelAdmin):
         "status",
         "created_at",
     )
-    list_filter = ("status", "reservation_mode", "counselor", "created_at")
+
+    list_filter = (
+        "status",
+        "reservation_mode",
+        "counselor",
+        "created_at",
+    )
+
     search_fields = (
         "applicant_name",
         "applicant_phone",
         "counselor__name",
+    )
+
+
+@admin.register(CounselorFavorite)
+class CounselorFavoriteAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "user",
+        "counselor",
+        "created_at",
+    )
+
+    list_filter = (
+        "counselor",
+        "created_at",
+    )
+
+    search_fields = (
+        "user__username",
+        "counselor__name",
+    )
+
+    ordering = (
+        "-created_at",
     )
