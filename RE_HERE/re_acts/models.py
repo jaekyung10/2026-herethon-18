@@ -104,3 +104,34 @@ class ReActApplication(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.activity.title}"
+    
+class ReActFavorite(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="favorite_react_activities",
+    )
+
+    activity = models.ForeignKey(
+        ReActActivity,
+        on_delete=models.CASCADE,
+        related_name="favorites",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "activity"],
+                name="unique_react_favorite_per_user_activity",
+            )
+        ]
+
+        verbose_name = "연대활동 찜"
+        verbose_name_plural = "연대활동 찜"
+
+    def __str__(self):
+        return f"{self.user} - {self.activity.title}"

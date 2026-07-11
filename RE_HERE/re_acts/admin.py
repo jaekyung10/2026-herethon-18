@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import ReActActivity, ReActApplication
+from .models import ReActActivity, ReActApplication, ReActFavorite
 
 
 @admin.register(ReActActivity)
@@ -35,3 +35,21 @@ class ReActApplicationAdmin(admin.ModelAdmin):
     list_filter = ("status", "preferred_date")
     search_fields = ("name", "phone", "activity__title")
     ordering = ("-created_at",)
+
+@admin.register(ReActFavorite)
+class ReActFavoriteAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "user",
+        "activity",
+        "created_at",
+    )
+
+    list_filter = (
+        "created_at",
+    )
+
+    search_fields = (
+        "user__username",
+        "activity__title",
+    )
