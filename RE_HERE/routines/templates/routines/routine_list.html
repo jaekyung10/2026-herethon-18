@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>루틴 목록</title>
+</head>
+
+<body>
+<header>
+
+<a href="{% url 'routines:routine_today' %}">뒤로가기</a>
+
+    <h1>{{ today|date:"l" }}</h1>
+    <p>{{ today|date:"Y년 m월 d일" }}</p>
+</header>
+
+<a href="{% url 'routines:routine_create' %}">루틴 추가</a>
+
+<main>
+    <section>
+        <h2>TO DO LIST</h2>
+
+        {% for routine in todo_routines %}
+            <article>
+                <p>{{ routine.start_time|time:"H:i" }}</p>
+                <strong>{{ routine.title }}</strong>
+
+                
+                <a href="{% url 'routines:routine_update' routine.id %}">수정</a>
+                <a href="{% url 'routines:routine_delete' routine.id %}">삭제</a>
+            </article>
+        {% empty %}
+            <p>예정된 루틴이 없습니다.</p>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>이미 완료한 활동들</h2>
+
+        {% for routine in completed_routines %}
+            <article>
+                <p>{{ routine.start_time|time:"H:i" }}</p>
+                <strong>{{ routine.title }}</strong>
+
+                <a href="{% url 'routines:routine_update' routine.id %}">
+                    수정
+                </a>
+
+                <a href="{% url 'routines:routine_delete' routine.id %}">
+                    삭제
+                </a>
+            </article>
+        {% empty %}
+            <p>아직 완료한 루틴이 없습니다.</p>
+        {% endfor %}
+    </section>
+</main>
+</body>
+</html>

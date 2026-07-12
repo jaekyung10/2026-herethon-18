@@ -27,6 +27,6 @@ urlpatterns = [
     path("counseling/", include("counseling.urls")),
     path("re-acts/", include("re_acts.urls")),
 ]
-
 if settings.DEBUG:
+
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
