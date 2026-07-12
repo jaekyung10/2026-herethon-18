@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ counselor.name }} 상담사</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .profile-image {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    .favorite-form {
+      margin: 0;
+    }
+
+    .favorite-button {
+      border: none;
+      background: transparent;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .favorite-button.favorited {
+      color: #e74c3c;
+    }
+
+    .favorite-button.not-favorited {
+      color: #777777;
+    }
+
+    .button-link {
+      display: inline-block;
+      margin-top: 20px;
+      margin-right: 8px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      background-color: #333333;
+      color: #ffffff;
+    }
+
+    .button-link.secondary {
+      background-color: #dddddd;
+      color: #222222;
+    }
+
+    .message {
+      padding: 10px 12px;
+      background-color: #f2f2f2;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  {% if messages %}
+    {% for message in messages %}
+      <p class="message">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% if counselor.profile_image %}
+    <img
+      src="{{ counselor.profile_image.url }}"
+      alt="{{ counselor.name }} 프로필 이미지"
+      class="profile-image"
+    >
+  {% endif %}
+
+  <div class="header-row">
+    <h1>{{ counselor.name }} 상담사</h1>
+
+    {% if user.is_authenticated %}
+      <form
+        method="post"
+        action="{% url 'counseling:toggle_counselor_favorite' counselor.id %}"
+        class="favorite-form"
+      >
+        {% csrf_token %}
+
+        <input
+          type="hidden"
+          name="next"
+          value="{{ request.path }}"
+        >
+
+        {% if is_favorited %}
+          <button
+            type="submit"
+            class="favorite-button favorited"
+            title="찜 해제"
+          >
+            ♥
+          </button>
+        {% else %}
+          <button
+            type="submit"
+            class="favorite-button not-favorited"
+            title="찜하기"
+          >
+            ♡
+          </button>
+        {% endif %}
+      </form>
+    {% else %}
+      <span>로그인 후 찜 가능</span>
+    {% endif %}
+  </div>
+
+  <p>
+    전문 분야:
+    {{ counselor.category.name }}
+  </p>
+
+  {% if counselor.region %}
+    <p>
+      지역:
+      {{ counselor.region }}
+    </p>
+  {% endif %}
+
+  <p>
+    상담 방식:
+    {{ counselor.get_counseling_mode_display }}
+  </p>
+
+  {% if counselor.offline_location %}
+    <p>
+      오프라인 상담 장소:
+      {{ counselor.offline_location }}
+    </p>
+  {% endif %}
+
+  {% if counselor.introduction %}
+    <h2>상담사 소개</h2>
+    <p>{{ counselor.introduction|linebreaksbr }}</p>
+  {% endif %}
+
+  {% if counselor.career %}
+    <h2>경력 및 자격</h2>
+    <p>{{ counselor.career|linebreaksbr }}</p>
+  {% endif %}
+
+  <a
+    href="{% url 'counseling:counseling_apply' counselor.id %}"
+    class="button-link"
+  >
+    상담 신청하기
+  </a>
+
+  <a
+    href="{% url 'counseling:counselor_list' %}"
+    class="button-link secondary"
+  >
+    목록으로
+  </a>
+</body>
+</html>

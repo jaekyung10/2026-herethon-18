@@ -1,0 +1,72 @@
+<h1>{{ counselor.name }} 상담 신청</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <div>
+    <label>이름</label><br>
+    <input type="text" name="applicant_name" required>
+  </div>
+
+  <br>
+
+  <div>
+    <label>전화번호</label><br>
+    <input type="text" name="applicant_phone" required>
+  </div>
+
+  <br>
+
+  <div>
+    <label>상담 방식</label><br>
+    <select name="reservation_mode">
+      <option value="online">온라인</option>
+      <option value="offline">오프라인</option>
+    </select>
+  </div>
+
+  <br>
+
+  <div>
+    <label>상담 날짜</label><br>
+    <input type="date" name="reservation_date" required>
+  </div>
+
+  <br>
+
+  <div>
+    <label>상담 시간</label><br>
+    <select name="reservation_hour" required>
+      <option value="">시간을 선택해주세요</option>
+      <option value="9">09:00 ~ 10:00</option>
+      <option value="10">10:00 ~ 11:00</option>
+      <option value="11">11:00 ~ 12:00</option>
+      <option value="12">12:00 ~ 13:00</option>
+      <option value="13">13:00 ~ 14:00</option>
+      <option value="14">14:00 ~ 15:00</option>
+      <option value="15">15:00 ~ 16:00</option>
+      <option value="16">16:00 ~ 17:00</option>
+      <option value="17">17:00 ~ 18:00</option>
+    </select>
+  </div>
+
+  <br>
+
+  <div>
+    <label>하고 싶은 말 (선택)</label><br>
+    <textarea
+      name="message"
+      rows="4"
+      cols="50"
+      placeholder="상담사에게 미리 전달하고 싶은 내용이 있다면 적어주세요."
+    ></textarea>
+  </div>
+
+  <br>
+
+  <button type="submit">신청하기</button>
+</form>
+
+<br>
+
+<a href="{% url 'counseling:counselor_detail' counselor.id %}">뒤로가기</a>
