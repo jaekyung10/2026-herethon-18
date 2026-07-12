@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>감정 태깅</title>
+</head>
+<body>
+
+<h1>감정 태깅</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for emotion in emotions %}
+        <label>
+            <input
+                type="checkbox"
+                name="emotions"
+                value="{{ emotion.id }}"
+            >
+            {{ emotion.name }}
+        </label>
+        <br>
+    {% endfor %}
+
+    <button type="submit">
+        완료
+    </button>
+</form>
+
+</body>
+</html>
