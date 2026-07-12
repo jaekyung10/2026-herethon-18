@@ -1,0 +1,27 @@
+<form method="post">
+{% csrf_token %}
+
+    <label>
+        <input type="radio" name="answer" value="1">
+        침대 밖으로 나가기 조차 버거워요.(무기력/방전)
+    </label><br>
+
+    <label>
+        <input type="radio" name="answer" value="2">
+        집 안에서 사소하게 움직일 힘은 있어요.(집안 활동 가능)
+    </label><br>
+
+    <label>
+        <input type="radio" name="answer" value="3">
+        가볍게 집 근처나 바깥 바람을 쐬고 싶어요.(외출 가능)
+    </label><br>
+
+    <label>
+        <input type="radio" name="answer" value="4">
+        땀을 흘리거나 무언가에 온전히 몰두하고 싶어요.(활동적)
+    </label><br>
+
+    <button type="submit">다음</button>
+    {% if error_message %}
+    <p>{{ error_message }}</p>
+{% endif %}
