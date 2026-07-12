@@ -41,11 +41,7 @@ def routine_list(request):
         "completed_routines": completed_routines,
     }
 
-    return render(
-        request,
-        "routines/routine_list.html",
-        context,
-    )
+    return render(request, "routines/routine_list.html", context,)
 
 
 # 루틴 생성

@@ -15,6 +15,8 @@
     <p>{{ today|date:"Y년 m월 d일" }}</p>
 </header>
 
+<a href="{% url 'routines:routine_create' %}">루틴 추가</a>
+
 <main>
     <section>
         <h2>TO DO LIST</h2>
@@ -24,13 +26,9 @@
                 <p>{{ routine.start_time|time:"H:i" }}</p>
                 <strong>{{ routine.title }}</strong>
 
-                <a href="{% url 'routines:routine_update' routine.id %}">
-                    수정
-                </a>
-
-                <a href="{% url 'routines:routine_delete' routine.id %}">
-                    삭제
-                </a>
+                
+                <a href="{% url 'routines:routine_update' routine.id %}">수정</a>
+                <a href="{% url 'routines:routine_delete' routine.id %}">삭제</a>
             </article>
         {% empty %}
             <p>예정된 루틴이 없습니다.</p>
