@@ -35,28 +35,29 @@
                         자정 전에 취침하기
                     </button>
                 </div>
-                <p class="home-badge-message">
+                <p class="home-band-message">
                     이번주에 벌써 <strong>5개의 밴드</strong>를 모았어요
                 </p>
             </section>
-            <section class="home-badge-visual" aria-label="이번 주 밴드 현황">
-                <div class="badge-shape badge-shape--bar-left"></div>
-                <div class="badge-shape badge-shape--circle-left"></div>
-                <div class="badge-shape badge-shape--circle-right"></div>
-                <div class="badge-shape badge-shape--bar-bottom"></div>
+            <section class="home-band-visual" aria-label="이번 주 밴드 현황">
+                <div class="band-shape band-shape--bar-left"></div>
+                <div class="band-shape band-shape--circle-left"></div>
+                <div class="band-shape band-shape--circle-right"></div>
+                <div class="band-shape band-shape--bar-bottom"></div>
             </section>
             <section class="streak-section">
                 <div class="streak-heading">
-                    <strong class="streak-heading__number">17</strong>
+                    <strong class="streak-heading__number">12</strong>
                     <h2 class="streak-heading__text">일째 지속중</h2>
                 </div>
 
                 <div class="calendar-header">
-                    <div>
+                    <div class="calendar-month">
                         <button type="button" class="month-button">
                             May
-                            <span aria-hidden="true">⌄</span>
+                            <span class="month-button__arrow">⌄</span>
                         </button>
+
                         <p class="calendar-year">2026</p>
                     </div>
 
@@ -65,6 +66,7 @@
                         <strong class="calendar-date__number">20</strong>
                     </div>
                 </div>
+
                 <div class="calendar">
                     <div class="calendar__weekdays">
                         <span>SUN</span>
@@ -82,6 +84,7 @@
                         <button type="button" class="calendar-day"></button>
                         <button type="button" class="calendar-day"></button>
                         <button type="button" class="calendar-day"></button>
+
                         <button type="button" class="calendar-day calendar-day--done">1</button>
                         <button type="button" class="calendar-day calendar-day--done">2</button>
 
@@ -90,7 +93,7 @@
                         <button type="button" class="calendar-day calendar-day--light">5</button>
                         <button type="button" class="calendar-day calendar-day--done">6</button>
                         <button type="button" class="calendar-day calendar-day--light">7</button>
-                        <button type="button" class="calendar-day calendar-day--light">8</button>
+                        <button type="button" class="calendar-day calendar-day--done">8</button>
                         <button type="button" class="calendar-day calendar-day--light">9</button>
 
                         <button type="button" class="calendar-day calendar-day--light">10</button>
@@ -98,15 +101,15 @@
                         <button type="button" class="calendar-day calendar-day--done">12</button>
                         <button type="button" class="calendar-day calendar-day--done">13</button>
                         <button type="button" class="calendar-day calendar-day--done">14</button>
-                        <button type="button" class="calendar-day calendar-day--light">15</button>
+                        <button type="button" class="calendar-day calendar-day--done">15</button>
                         <button type="button" class="calendar-day calendar-day--done">16</button>
 
-                        <button type="button" class="calendar-day calendar-day--light">17</button>
+                        <button type="button" class="calendar-day calendar-day--done">17</button>
                         <button type="button" class="calendar-day calendar-day--done">18</button>
                         <button type="button" class="calendar-day calendar-day--done">19</button>
-                        <button type="button" class="calendar-day calendar-day--light">20</button>
+                        <button type="button" class="calendar-day calendar-day--done">20</button>
                         <button type="button" class="calendar-day calendar-day--done">21</button>
-                        <button type="button" class="calendar-day calendar-day--light">22</button>
+                        <button type="button" class="calendar-day calendar-day--done">22</button>
                         <button type="button" class="calendar-day calendar-day--done">23</button>
 
                         <button type="button" class="calendar-day calendar-day--today">24</button>
@@ -121,14 +124,16 @@
             </section>
             <section class="weekly-routine">
                 <h2 class="weekly-routine__title">
-                    저번주차의 물마시기 루틴을 5일<br />
+                    저번주차의
+                    <span class="weekly-routine__underline">물마시기 루틴</span>을 5일<br />
                     달성했어요
                 </h2>
+
                 <div class="routine-bars">
                     <div class="routine-bar-row">
                         <div class="routine-bar routine-bar--89">
-                            <span class="routine-bar__icon">🛁</span>
-                            <span class="routine-bar__text">따뜻한 물에 반신욕하기</span>
+                            <span class="routine-bar__icon">💧</span>
+                            <span class="routine-bar__text">기상 직후 물 한 잔 마시기</span>
                         </div>
                         <span class="routine-bar-row__percent">89%</span>
                     </div>
@@ -143,66 +148,74 @@
 
                     <div class="routine-bar-row">
                         <div class="routine-bar routine-bar--37">
-                            <span class="routine-bar__icon">🛁</span>
-                            <span class="routine-bar__text">따뜻한 물에 반신욕하기</span>
+                            <span class="routine-bar__icon">🥕</span>
+                            <span class="routine-bar__text">채소 들어간 식사 하기</span>
                         </div>
                         <span class="routine-bar-row__percent">37%</span>
                     </div>
 
                     <div class="routine-bar-row">
                         <div class="routine-bar routine-bar--8"></div>
-                        <span class="routine-bar-row__percent">8% 자정 전 취침</span>
+                        <span class="routine-bar-row__percent routine-bar-row__percent--last">
+                            8% 자정 전 취침
+                        </span>
                     </div>
                 </div>
             </section>
             <section class="routine-recommend">
                 <h2 class="routine-recommend__title">
-                    저번주차의 자정 전 취침 루틴을<br />
+                    저번주차의
+                    <span class="routine-recommend__underline">자정 전 취침 루틴</span>을<br />
                     가장 적게 달성했어요
                 </h2>
 
                 <p class="routine-recommend__description">
-                    12시 취침 루틴 전에 11시에 따뜻한 우유 한 잔 루틴을<br />
+                    12시 취침 루틴 전에 11시에 따뜻한
+                    <span class="routine-recommend__underline">우유 한 잔 루틴</span>을<br />
                     추가해 보는 건 어때요?
                 </p>
 
-                <button type="button" class="routine-recommend__link" id="openRoutineModal">
-                    루틴 추가하러 가기
-                    <span aria-hidden="true">></span>
-                </button>
+                <div class="routine-recommend__link-area">
+                    <span class="routine-recommend__link-text">
+                        루틴 추가하러 가기
+                    </span>
+
+                    <a href="routine-list.html" class="routine-recommend__arrow-link" aria-label="루틴 페이지로 이동">
+                        〉
+                    </a>
+                </div>
             </section>
         </main>
         <nav class="bottom-nav" aria-label="주요 메뉴">
-
-            <a href="home.html" class="bottom-nav__item">
-                <img src="../assets/img/Favorite.svg" alt="공감" class="bottom-nav__icon" />
-                <span class="bottom-nav__label">공감</span>
+            <a href="#" class="bottom-nav__item">
+                <img src="../assets/img/Favorite.svg" alt="" class="bottom-nav__icon" />
+                <span class="bottom-nav__label">감정</span>
             </a>
 
             <a href="#" class="bottom-nav__item">
-                <img src="../assets/img/Order.svg" alt="활동" class="bottom-nav__icon" />
+                <img src="../assets/img/Order.svg" alt="" class="bottom-nav__icon" />
                 <span class="bottom-nav__label">활동</span>
             </a>
 
             <a href="routine.html" class="bottom-nav__item bottom-nav__item--active">
-
                 <div class="bottom-nav__routine-icon">
-                    <img src="../assets/img/Pressure.svg" alt="루틴" class="bottom-nav__icon" />
+                    <img src="../assets/img/Pressure.svg" alt="" class="bottom-nav__routine-image" />
                 </div>
 
-                <span class="bottom-nav__label">루틴</span>
+                <span class="bottom-nav__label bottom-nav__label--routine">
+                    루틴
+                </span>
             </a>
 
             <a href="#" class="bottom-nav__item">
-                <img src="../assets/img/Chat_plus.svg" alt="상담" class="bottom-nav__icon" />
+                <img src="../assets/img/Chat_plus.svg" alt="" class="bottom-nav__icon" />
                 <span class="bottom-nav__label">상담</span>
             </a>
 
             <a href="#" class="bottom-nav__item">
-                <img src="../assets/img/User_alt.svg" alt="마이" class="bottom-nav__icon" />
+                <img src="../assets/img/User_alt.svg" alt="" class="bottom-nav__icon" />
                 <span class="bottom-nav__label">마이</span>
             </a>
-
         </nav>
         <div class="modal" id="routineModal" hidden>
             <div class="modal__backdrop" id="closeRoutineBackdrop"></div>
