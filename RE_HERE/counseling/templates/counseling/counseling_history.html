@@ -1,0 +1,13 @@
+<h1>내 이전 상담 기록</h1>
+
+{% for reservation in reservations %}
+  <div>
+    <h3>{{ reservation.counselor.name }}</h3>
+    <p>{{ reservation.start_at }} ~ {{ reservation.end_at }}</p>
+    <p>{{ reservation.get_status_display }}</p>
+    <p>{{ reservation.message }}</p>
+  </div>
+  <hr>
+{% empty %}
+  <p>아직 상담 기록이 없어요.</p>
+{% endfor %}
