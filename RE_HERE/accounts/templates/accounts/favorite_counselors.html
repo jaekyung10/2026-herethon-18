@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>찜한 상담사</title>
+</head>
+
+<body>
+    <header>
+        <button
+            type="button"
+            onclick="history.back();"
+        >
+            뒤로가기
+        </button>
+
+        <h1>찜한 상담사</h1>
+    </header>
+
+    <main>
+        {% for favorite in favorites %}
+            <article class="counselor-card">
+                <h2>
+                    {{ favorite.counselor.name }}
+                </h2>
+
+                <a
+                    href="{% url 'counseling:counselor_detail' favorite.counselor.id %}"
+                >
+                    자세히 보기
+                </a>
+
+                <!-- 현재 페이지에서 찜 해제 -->
+                <form
+                    method="post"
+                    action="{% url 'counseling:toggle_counselor_favorite' favorite.counselor.id %}"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    <button type="submit">
+                        ♥ 찜 해제
+                    </button>
+                </form>
+            </article>
+        {% empty %}
+            <section class="empty-state">
+                <p>아직 찜한 상담사가 없어요.</p>
+
+                <a href="{% url 'counseling:counselor_list' %}">
+                    상담사 찾아보러 가기
+                </a>
+            </section>
+        {% endfor %}
+    </main>
+</body>
+</html>

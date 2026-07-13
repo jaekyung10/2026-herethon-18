@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>마이페이지</title>
+</head>
+
+<body>
+    <header>
+        <button
+            type="button"
+            onclick="history.back();"
+        >
+            뒤로가기
+        </button>
+
+        <h1>마이페이지</h1>
+    </header>
+
+    <main>
+        <!-- 프로필 -->
+        <section class="profile-section">
+            <div class="profile-image">
+                <!-- 기본 프로필 이미지는 프론트에서 연결 -->
+            </div>
+
+            <h2>{{ display_name }}</h2>
+
+            <div class="usage-days">
+                💊 {{ usage_days }}일째 함께하고 있어요!
+            </div>
+        </section>
+
+        <!-- 찜 목록 -->
+        <section class="favorite-section">
+            <a
+                href="{% url 'accounts:favorite_activity_list' %}"
+                class="favorite-card"
+            >
+                <span>찜한 활동</span>
+                <span>♡</span>
+            </a>
+
+            <a
+                href="{% url 'accounts:favorite_counselor_list' %}"
+                class="favorite-card"
+            >
+                <span>찜한 상담사</span>
+                <span>♡</span>
+            </a>
+        </section>
+
+        <!-- 도움말 -->
+        <section class="help-section">
+            <h2>도움말</h2>
+
+            <a
+                href="{% url 'accounts:support_guide' %}#counseling-centers"
+            >
+                상담소 바로가기
+            </a>
+
+            <a
+                href="{% url 'accounts:support_guide' %}#support-organizations"
+            >
+                지원기관 바로가기
+            </a>
+
+            <a href="tel:1366">
+                여성 긴급전화 바로가기
+            </a>
+
+            <!-- 기획에서 확정한 정부 홈페이지 주소를 넣기 -->
+            <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                정부 안내 홈페이지 바로가기
+            </a>
+
+            <!-- 구글폼 등의 URL이 확정되면 주소 넣기 -->
+            <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                서비스에 대한 의견 남기기
+            </a>
+
+            <a href="#">
+                어떤 서비스인가요?
+            </a>
+
+            <a href="#">
+                탈퇴 후에도 정보가 남나요?
+            </a>
+        </section>
+    </main>
+</body>
+</html>

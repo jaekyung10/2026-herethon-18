@@ -8,32 +8,22 @@ app_name = "counseling"
 
 urlpatterns = [
     path(
-        "",
-        views.counselor_list,
-        name="counselor_list",
+        "", views.counselor_list, name="counselor_list",
     ),
 
     path(
-        "history/",
-        views.counseling_history,
-        name="counseling_history",
+        "history/", views.counseling_history, name="counseling_history",
     ),
 
     path(
-        "<int:counselor_id>/favorite/",
-        views.toggle_counselor_favorite,
-        name="toggle_counselor_favorite",
+        "<int:counselor_id>/favorite/", views.toggle_counselor_favorite, name="toggle_counselor_favorite",
     ),
 
     path(
-        "<int:counselor_id>/apply/",
-        views.counseling_apply,
-        name="counseling_apply",
+        "<int:counselor_id>/apply/", views.counseling_apply, name="counseling_apply",
     ),
 
     path(
-        "<int:counselor_id>/",
-        views.counselor_detail,
-        name="counselor_detail",
+        "<int:counselor_id>/", views.counselor_detail, name="counselor_detail",
     ),
 ]
