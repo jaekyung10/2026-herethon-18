@@ -6,11 +6,52 @@ from . import views
 app_name = "routines"
 
 urlpatterns = [
-    path("list/", views.routine_list, name="routine_list",),
-    path("create/", views.routine_create, name="routine_create",),
-    path("<int:routine_id>/update/", views.routine_update, name="routine_update",),
-    path("<int:routine_id>/delete/", views.routine_delete, name="routine_delete",),
-    path("routines/", views.routine_today, name="routine_today"),
-    path("", views.emotion_tagging, name="emotion_tagging",),
-    path("emotion/result/<int:emotion_tag_id>/", views.emotion_result, name="emotion_result",),
+    # 오늘 루틴
+    path(
+        "",
+        views.routine_today,
+        name="routine_today",
+    ),
+
+    # 루틴 관리 목록
+    path(
+        "list/",
+        views.routine_list,
+        name="routine_list",
+    ),
+
+    # 루틴 생성
+    path(
+        "create/",
+        views.routine_create,
+        name="routine_create",
+    ),
+
+    # 루틴 수정
+    path(
+        "<int:routine_id>/update/",
+        views.routine_update,
+        name="routine_update",
+    ),
+
+    # 루틴 삭제
+    path(
+        "<int:routine_id>/delete/",
+        views.routine_delete,
+        name="routine_delete",
+    ),
+
+    # 감정 태깅
+    path(
+        "emotion/",
+        views.emotion_tagging,
+        name="emotion_tagging",
+    ),
+
+    # 감정 태깅 결과
+    path(
+        "emotion/result/<int:emotion_tag_id>/",
+        views.emotion_result,
+        name="emotion_result",
+    ),
 ]

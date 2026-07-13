@@ -7,76 +7,6 @@
         content="width=device-width, initial-scale=1.0"
     >
     <title>홈 대시보드</title>
-
-    <style>
-        body {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 24px 20px 80px;
-            font-family: sans-serif;
-            line-height: 1.5;
-        }
-
-        section {
-            margin-bottom: 48px;
-        }
-
-        .achievement-rate {
-            margin: 8px 0;
-            font-size: 64px;
-            font-weight: 700;
-        }
-
-        .routine-item,
-        .bandage-item,
-        .stat-item {
-            margin: 8px 0;
-            padding: 12px;
-            border: 1px solid #dddddd;
-            border-radius: 8px;
-        }
-
-        .calendar-weekdays,
-        .calendar-week {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-            margin-bottom: 6px;
-            text-align: center;
-        }
-
-        .calendar-day {
-            min-height: 34px;
-            padding: 6px 2px;
-            border-radius: 50%;
-        }
-
-        .calendar-day.completed {
-            background: #333333;
-            color: #ffffff;
-        }
-
-        .calendar-day.incomplete {
-            background: #dddddd;
-        }
-
-        .calendar-day.pending {
-            border: 2px solid #333333;
-        }
-
-        .calendar-day.empty,
-        .calendar-day.future {
-            color: #aaaaaa;
-        }
-
-        .calendar-day.outside {
-            visibility: hidden;
-        }
-
-        progress {
-            width: 100%;
-        }
-    </style>
 </head>
 
 <body>
@@ -85,7 +15,7 @@
         <section>
             <p>하기 싫은 활동은 먼저 3초만 시작해 보세요!</p>
 
-            <h1 class="achievement-rate">
+            <h1>
                 {{ today_summary.achievement_rate }}%
             </h1>
 
@@ -103,6 +33,8 @@
             </a>
         </section>
 
+        <hr>
+
         <!-- 이번 주 반창고 -->
         <section>
             {% if weekly_bandages.count > 0 %}
@@ -113,7 +45,7 @@
                 </h2>
 
                 {% for emotion_tag in weekly_bandages.items %}
-                    <div class="bandage-item">
+                    <div>
                         <strong>
                             {{ emotion_tag.bandage.name }}
                         </strong>
@@ -122,17 +54,23 @@
                             {{ emotion_tag.bandage.description }}
                         </p>
 
-                        <small>{{ emotion_tag.date }}</small>
+                        <small>
+                            {{ emotion_tag.date }}
+                        </small>
                     </div>
                 {% endfor %}
             {% else %}
-                <h2>이번 주에 획득한 반창고가 없어요.</h2>
+                <h2>
+                    이번 주에 획득한 반창고가 없어요.
+                </h2>
 
                 <p>
                     루틴을 완료하고 오늘의 감정을 기록해 보세요.
                 </p>
             {% endif %}
         </section>
+
+        <hr>
 
         <!-- 오늘 남은 활동 -->
         <section>
@@ -142,16 +80,20 @@
             </h2>
 
             {% for routine in today_summary.remaining_routines %}
-                <div class="routine-item">
+                <div>
                     <time>
                         {{ routine.start_time|time:"H:i" }}
                     </time>
 
-                    <strong>{{ routine.title }}</strong>
+                    <strong>
+                        {{ routine.title }}
+                    </strong>
                 </div>
             {% empty %}
                 {% if today_summary.total_count == 0 %}
-                    <p>오늘 예정된 루틴이 아직 없어요.</p>
+                    <p>
+                        오늘 예정된 루틴이 아직 없어요.
+                    </p>
                 {% else %}
                     <p>
                         모든 루틴 완료!
@@ -161,9 +103,13 @@
             {% endfor %}
         </section>
 
+        <hr>
+
         <!-- 지속일수 -->
         <section>
-            <h2>{{ streak_days }}일째 지속 중</h2>
+            <h2>
+                {{ streak_days }}일째 지속 중
+            </h2>
 
             {% if streak_days == 0 %}
                 <p>
@@ -176,6 +122,8 @@
             {% endif %}
         </section>
 
+        <hr>
+
         <!-- 월간 달력 -->
         <section>
             <h2>
@@ -183,41 +131,44 @@
                 {{ monthly_calendar.month }}월
             </h2>
 
-            <div class="calendar-weekdays">
+            <div>
                 {% for label in monthly_calendar.weekday_labels %}
-                    <strong>{{ label }}</strong>
+                    <strong>
+                        {{ label }}
+                    </strong>
                 {% endfor %}
             </div>
 
             {% for week in monthly_calendar.weeks %}
-                <div class="calendar-week">
+                <div>
                     {% for day in week %}
-                        <div
-                            class="calendar-day {{ day.status }}"
-                            {% if day.is_today %}
-                                aria-current="date"
-                            {% endif %}
-                            title="
-                                완료 {{ day.completed_count }}개
-                                / 전체 {{ day.total_count }}개
-                            "
+                        <span
+                            title="완료 {{ day.completed_count }}개 / 전체 {{ day.total_count }}개"
                         >
                             {% if day.is_current_month %}
                                 {{ day.day }}
+                            {% else %}
+                                &nbsp;
                             {% endif %}
-                        </div>
+                        </span>
                     {% endfor %}
                 </div>
             {% endfor %}
         </section>
 
+        <hr>
+
         <!-- 지난주 분석 -->
         <section>
-            <h2>지난주 루틴 분석</h2>
+            <h2>
+                지난주 루틴 분석
+            </h2>
 
             {% for item in last_week_stats.items %}
-                <div class="stat-item">
-                    <strong>{{ item.title }}</strong>
+                <div>
+                    <strong>
+                        {{ item.title }}
+                    </strong>
 
                     <p>
                         {{ item.completed_count }}회
@@ -244,12 +195,16 @@
             {% endfor %}
         </section>
 
+        <hr>
+
         <!-- 추천 활동 -->
         <section>
-            <h2>지난주에 가장 적게 달성한 루틴</h2>
+            <h2>
+                지난주에 가장 적게 달성한 루틴
+            </h2>
 
             {% if recommended_routine %}
-                <div class="stat-item">
+                <div>
                     <strong>
                         {{ recommended_routine.title }}
                     </strong>
@@ -271,18 +226,33 @@
             {% endif %}
         </section>
 
-        <!-- 하단 이동 -->
-        <nav>
-            <a href="{% url 'dashboard:dashboard' %}">
-                홈
+        <hr>
+
+        <!-- 하단 기능 이동 -->
+        <nav aria-label="주요 기능 이동">
+            <!-- 감정 태깅 -->
+            <a href="{% url 'routines:emotion_tagging' %}">
+                감정
             </a>
 
+            <!-- 함께 행동하기 -->
+            <a href="{% url 're_acts:activity_list' %}">
+                활동
+            </a>
+
+            <!-- 오늘 루틴 -->
             <a href="{% url 'routines:routine_today' %}">
                 루틴
             </a>
 
-            <a href="{% url 'routines:routine_list' %}">
-                루틴 관리
+            <!-- 상담사 목록 -->
+            <a href="{% url 'counseling:counselor_list' %}">
+                상담
+            </a>
+
+            <!-- 마이페이지 -->
+            <a href="{% url 'accounts:mypage' %}">
+                마이
             </a>
         </nav>
     </main>
