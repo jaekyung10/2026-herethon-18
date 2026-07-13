@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>오늘의 반창고</title>
+</head>
+<body>
+
+<h1>오늘의 반창고</h1>
+
+<h2>{{ bandage.name }}</h2>
+<p>{{ bandage.description }}</p>
+
+<h3>선택한 감정</h3>
+
+<ul>
+    {% for emotion in selected_emotions %}
+        <li>{{ emotion.name }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'routines:routine_today' %}">홈으로</a>
+
+</body>
+</html>

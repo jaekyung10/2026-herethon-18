@@ -36,3 +36,88 @@ class RoutineRecord(models.Model):
                 name="unique_routine_record_per_date",
             )
         ]
+
+class Emotion(models.Model):
+    name = models.CharField(
+        max_length=30,
+        verbose_name="감정 이름",
+    )
+    code = models.SlugField(
+        max_length=30,
+        unique=True,
+        verbose_name="감정 코드",
+    )
+    color = models.CharField(
+        max_length=20,
+        default="#D9D9D9",
+        verbose_name="색상",
+    )
+    order = models.PositiveIntegerField(
+        default=0,
+        verbose_name="정렬 순서",
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="사용 여부",
+    )
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.name
+
+
+class Bandage(models.Model):
+    name = models.CharField(
+        max_length=100,
+        verbose_name="반창고 이름",
+    )
+    description = models.TextField(
+        verbose_name="반창고 설명",
+    )
+    combination_key = models.CharField(
+        max_length=255,
+        unique=True,
+        verbose_name="감정 조합 키",
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="사용 여부",
+    )
+
+    def __str__(self):
+        return self.name
+
+
+class EmotionTag(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="emotion_tags",
+    )
+    date = models.DateField()
+
+    emotions = models.ManyToManyField(
+        Emotion,
+        related_name="emotion_tags",
+    )
+
+    bandage = models.ForeignKey(
+        Bandage,
+        on_delete=models.PROTECT,
+        related_name="emotion_tags",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "date"],
+                name="unique_emotion_tag_per_user_date",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.date}"
