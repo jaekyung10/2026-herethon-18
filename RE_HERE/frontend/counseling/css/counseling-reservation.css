@@ -1,0 +1,368 @@
+/* =========================
+   기본 설정
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+
+  background-color: #444444;
+  color: #111111;
+  font-family: Pretendard, Arial, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: Pretendard, Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* =========================
+   전체 화면
+========================= */
+
+.app-container {
+  position: relative;
+
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+
+  background-color: #ffffff;
+}
+
+/* =========================
+   상단 헤더
+========================= */
+
+.reservation-header {
+  position: relative;
+
+  width: 100%;
+  height: 111px;
+
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+
+  z-index: 10;
+}
+
+.back-button {
+  position: absolute;
+  top: 37px;
+  left: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  background-color: transparent;
+}
+
+.back-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* 상담 제목과 날짜를 아래로 이동 */
+.header-title-area {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.today-date {
+  margin-top: 3px;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+/* =========================
+   안내 이미지
+========================= */
+
+.reservation-guide {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 110px;
+  padding: 24px 20px;
+
+  border-bottom: 1px solid #d5d5d5;
+  background-color: #ffffff;
+}
+
+.guide-image {
+  display: block;
+
+  width: auto;
+  max-width: 270px;
+  max-height: 60px;
+
+  object-fit: contain;
+}
+
+/* =========================
+   신청 폼
+========================= */
+
+.reservation-main {
+  height: calc(852px - 111px - 105px);
+  padding: 24px 18px 14px;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.reservation-main::-webkit-scrollbar {
+  display: none;
+}
+
+.reservation-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-section {
+  margin-bottom: 25px;
+}
+
+.form-question {
+  display: block;
+
+  margin-bottom: 11px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+/* =========================
+   유형 선택 버튼
+========================= */
+
+.option-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.option-button {
+  min-width: 66px;
+  height: 28px;
+  padding: 0 13px;
+
+  border: none;
+  border-radius: 14px;
+  background-color: #d4d4d4;
+
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 500;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+/* 선택된 버튼 */
+.option-button.active {
+  background-color: #5f5f5f;
+}
+
+.option-button:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   시간 입력
+========================= */
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-period-select,
+.time-select {
+  height: 29px;
+
+  border: none;
+  border-radius: 15px;
+  outline: none;
+
+  background-color: #e2e2e2;
+  color: #333333;
+
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  text-align: center;
+
+  
+}
+
+/* AM / PM 선택 */
+.time-period-select {
+  width: 54px;
+  padding: 0 19px 0 10px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #555555 50%),
+    linear-gradient(135deg, #555555 50%, transparent 50%);
+  background-position:
+    calc(100% - 13px) 12px,
+    calc(100% - 9px) 12px;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+
+/* 시간 입력 */
+.time-select {
+  width: 72px;
+  padding: 0 10px;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* 크롬 기본 시계 아이콘 숨김 */
+.time-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* 시간 내부 여백 제거 */
+.time-input::-webkit-datetime-edit {
+  padding: 0;
+}
+
+.time-input::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+.time-divider {
+  font-size: 10px;
+  font-weight: 400;
+  color: #777777;
+}
+
+/* =========================
+   텍스트 입력
+========================= */
+
+.text-input {
+  
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+
+  border: none;
+  border-radius: 13px;
+  outline: none;
+
+  background-color: #dddddd;
+
+  font-size: 14px;
+}
+
+.message-input {
+  width: 100%;
+  height: 82px;
+  padding: 14px;
+
+  border: none;
+  border-radius: 13px;
+  outline: none;
+  resize: none;
+
+  background-color: #dddddd;
+
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* =========================
+   제출 버튼
+========================= */
+
+.submit-button {
+  width: 100%;
+  height: 60px;
+  margin-top: 20px;
+
+  border: none;
+  border-radius: 15px;
+  background-color: #404040;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 300;
+  justify-content: center;
+}
+
+/* =========================
+   모바일 화면 대응
+========================= */
+
+@media (max-width: 393px) {
+  .app-container {
+    width: 100%;
+  }
+}

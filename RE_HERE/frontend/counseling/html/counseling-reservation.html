@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>상담 신청</title>
+
+  <link rel="stylesheet" href="../css/counseling-reservation.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- 상단 헤더 -->
+    <header class="reservation-header">
+
+      <button
+        type="button"
+        class="back-button"
+        id="backButton"
+        aria-label="이전 페이지로 이동"
+      >
+        <img
+          src="../assets/back-icon.png"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </button>
+
+      <div class="header-title-area">
+        <h1 class="page-title">상담</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 안내 이미지 -->
+    <section class="reservation-guide">
+      <img
+        src="../assets/counseling3.png"
+        alt="상담 전에 간단한 정보를 입력해 주세요"
+        class="guide-image"
+      />
+    </section>
+
+    <!-- 상담 신청 폼 -->
+    <main class="reservation-main">
+
+      <form class="reservation-form" id="reservationForm">
+
+        <!-- 1. 상담 유형 -->
+        <section class="form-section">
+          <h2 class="form-question">
+            1. 원하는 상담 유형을 선택해 주세요.
+          </h2>
+
+          <div class="option-group">
+            <button
+              type="button"
+              class="option-button active"
+              data-consultation-type="chat"
+            >
+              채팅 상담
+            </button>
+
+            <button
+              type="button"
+              class="option-button"
+              data-consultation-type="offline"
+            >
+              오프라인 상담
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. 상담 시간 -->
+        <section class="form-section">
+          <h2 class="form-question">
+            2. 원하는 상담 시간대를 입력해 주세요.
+          </h2>
+
+          <div class="time-row">
+
+            <label class="time-select-wrap">
+              <span class="sr-only">오전 또는 오후 선택</span>
+
+              <select
+                class="time-period-select"
+                id="timePeriod"
+                name="timePeriod"
+              >
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </label>
+
+            <label class="time-input-wrap">
+              <span class="sr-only">상담 시작 시간</span>
+
+              <select
+                class="time-select"
+                id="startTime"
+                name="startTime"
+              >
+                 <option value="01:00">01 : 00</option>
+                 <option value="02:00">02 : 00</option>
+                 <option value="03:00">03 : 00</option>
+                 <option value="04:00">04 : 00</option>
+                 <option value="05:00">05 : 00</option>
+                 <option value="06:00">06 : 00</option>
+                 <option value="07:00">07 : 00</option>
+                 <option value="08:00">08 : 00</option>
+                 <option value="09:00">09 : 00</option>
+                 <option value="10:00">10 : 00</option>
+                 <option value="11:00">11 : 00</option>
+                 <option value="12:00" selected>12 : 00</option>
+                 
+              </select>
+            </label>
+
+            <span class="time-divider">~</span>
+
+            <label class="time-input-wrap">
+              <span class="sr-only">상담 종료 시간</span>
+
+              <select
+                class="time-select"
+                id="endTime"
+                name="endTime"
+              >
+                 
+                 <option value="01:00">01 : 00</option>
+                 <option value="02:00">02 : 00</option>
+                 <option value="03:00">03 : 00</option>
+                 <option value="04:00">04 : 00</option>
+                 <option value="05:00">05 : 00</option>
+                 <option value="06:00">06 : 00</option>
+                 <option value="07:00">07 : 00</option>
+                 <option value="08:00">08 : 00</option>
+                 <option value="09:00" selected>09 : 00</option>
+                 <option value="10:00">10 : 00</option>
+                 <option value="11:00">11 : 00</option>
+                 <option value="12:00">12 : 00</option>
+                 
+              </select>
+            </label>
+
+          </div>
+        </section>
+
+        <!-- 3. 이름 -->
+        <section class="form-section">
+          <label for="userName" class="form-question">
+            3. 이름을 입력해 주세요.
+          </label>
+
+          <input
+            type="text"
+            id="userName"
+            name="userName"
+            class="text-input"
+            autocomplete="name"
+          />
+        </section>
+
+        <!-- 4. 전화번호 -->
+        <section class="form-section">
+          <label for="phoneNumber" class="form-question">
+            4. 전화번호를 입력해 주세요.
+          </label>
+
+          <input
+            type="tel"
+            id="phoneNumber"
+            name="phoneNumber"
+            class="text-input"
+            inputmode="numeric"
+            autocomplete="tel"
+          />
+        </section>
+
+        <!-- 5. 상담 내용 -->
+        <section class="form-section">
+          <label for="consultationMessage" class="form-question">
+            5. 상담받고 싶은 내용이 있다면 간단히 작성해 주세요.
+          </label>
+
+          <textarea
+            id="consultationMessage"
+            name="consultationMessage"
+            class="message-input"
+          ></textarea>
+        </section>
+
+        <!-- 제출 버튼 -->
+        <button type="submit" class="submit-button">
+          제출하기
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/counseling.js"></script>
+</body>
+</html>
