@@ -72,6 +72,13 @@ document.addEventListener("DOMContentLoaded", () => {
         button.classList.add("active");
       });
     });
+    const backButton = document.getElementById("backButton");
+
+    if (backButton) {
+      backButton.addEventListener("click", () => {
+        window.location.href="./home.html";
+      });
+    }
   }
 
   /* =========================
