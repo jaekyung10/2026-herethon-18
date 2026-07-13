@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>루틴 추가하기</title>
+    <title>루틴 페이지 목록</title>
 
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/routine-list.css">
@@ -13,42 +13,108 @@
 
 <body>
     <main class="routine-list-page">
+        <header class="routine-list-header">
+            <a
+                href="routine.html"
+                class="routine-list-header__back"
+                aria-label="하루 루틴 페이지로 돌아가기"
+            >
+                <img
+                    src="../assets/img/Expand_right.svg"
+                    alt=""
+                    class="routine-list-header__back-image"
+                >
+            </a>
 
-        <section class="routine-modal" aria-labelledby="routineModalTitle">
-            <header class="routine-modal__header">
-                <h1 id="routineModalTitle">루틴 추가</h1>
+            <div class="routine-list-header__date">
+                <strong class="routine-list-header__day">SUNDAY</strong>
+                <span class="routine-list-header__full-date">
+                    24. May 2026
+                </span>
+            </div>
+        </header>
 
-                <a href="home.html" class="routine-modal__close" aria-label="홈 화면으로 돌아가기">
-                    <img src="../assets/img/Close_square.svg" alt="" class="routine-modal__close-icon">
-                </a>
-            </header>
-
-            <div class="routine-modal__divider"></div>
-
-            <div class="routine-modal__list">
-                <button type="button" class="routine-option"></button>
-
-                <button type="button" class="routine-option"></button>
-
-                <button type="button" class="routine-option"></button>
-
-                <button type="button" class="routine-option routine-option--selected">
-                    <span class="routine-option__icon">🥛</span>
-
-                    <span class="routine-option__text">
-                        11시 따뜻한 우유 한 잔 마시기
-                    </span>
+        <section class="routine-list-content">
+            <div class="routine-list-title">
+                <div class="routine-list-title__left">
+                    <span class="routine-list-title__check">V</span>
+                    <h1>TO DO LIST</h1>
+                </div>
+                <button
+                    type="button"
+                    class="routine-list-title__setting"
+                    aria-label="루틴 목록 설정"
+                >
+                    <img
+                        src="../assets/img/Setting_vert.svg"
+                        alt=""
+                        class="routine-list-title__setting-image"
+                    >
                 </button>
-
-                <button type="button" class="routine-option"></button>
             </div>
 
-            <a href="home.html" class="routine-modal__submit">
-                완료
-            </a>
-        </section>
+            <article class="routine-card">
+                <div class="routine-card__content">
+                    <p class="routine-card__time">
+                        PM - 8:30 ~ 8:00
+                    </p>
+                    <h2 class="routine-card__name">
+                        채소 들어간 저녁 차려 먹기
+                    </h2>
+                </div>
 
+                <div class="routine-card__circle"></div>
+            </article>
+
+            <article class="routine-card">
+                <div class="routine-card__content">
+                    <p class="routine-card__time">
+                        PM - 8:00 ~ 9:30
+                    </p>
+                    <h2 class="routine-card__name">
+                        따뜻한 물에 반신욕 하기
+                    </h2>
+                </div>
+
+                <div class="routine-card__circle"></div>
+            </article>
+
+            <article class="routine-card">
+                <div class="routine-card__content">
+                    <p class="routine-card__time">
+                        PM - 10:00 ~ 12:00
+                    </p>
+                    <h2 class="routine-card__name">
+                        자정 전에 취침하기
+                    </h2>
+                </div>
+
+                <div class="routine-card__circle"></div>
+            </article>
+
+            <div class="routine-list-completed-title">
+                <img
+                    src="../assets/img/Done_ring_round.svg"
+                    alt=""
+                    class="routine-list-completed-title__icon"
+                >
+
+                <h2>이미 완료한 활동들</h2>
+            </div>
+
+            <article class="routine-card routine-card--completed">
+                <div class="routine-card__content">
+                    <p class="routine-card__time">
+                        PM - 10:00 ~ 12:00
+                    </p>
+                    <h2 class="routine-card__name">
+                        자정 전에 취침하기
+                    </h2>
+                </div>
+
+                <div class="routine-card__circle"></div>
+            </article>
+        </section>
     </main>
 </body>
-
 </html>
