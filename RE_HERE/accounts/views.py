@@ -203,7 +203,7 @@ def login_view(request):
 
             if user is not None:
                 auth_login(request, user)
-                return redirect("accounts:onboarding1")
+                return redirect("dashboard:dashboard")
 
             form.add_error(
                 None, "전화번호 또는 비밀번호가 올바르지 않습니다.",

@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'routines',
     'counseling',
     're_acts',
+    'dashboard',
 ]
 
 LOGIN_URL = "accounts:login"

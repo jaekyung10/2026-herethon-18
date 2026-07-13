@@ -4,13 +4,40 @@ from django.db import models
 
 
 class Routine(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,related_name="routines",)
-    title = models.CharField(max_length=100, verbose_name="루틴명",)
-    start_time = models.TimeField(verbose_name="시작 시간",)
-    order = models.PositiveIntegerField(default=0, verbose_name="정렬 순서",)
-    is_active = models.BooleanField(default=True,verbose_name="사용 여부",)
-    created_at = models.DateTimeField(auto_now_add=True,)
-    updated_at = models.DateTimeField(auto_now=True,)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="routines",
+    )
+    title = models.CharField(
+        max_length=100,
+        verbose_name="루틴명",
+    )
+    start_time = models.TimeField(
+        verbose_name="시작 시간",
+    )
+    order = models.PositiveIntegerField(
+        default=0,
+        verbose_name="정렬 순서",
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="사용 여부",
+    )
+
+    # 이 날짜부터 루틴 적용에서 제외
+    ended_on = models.DateField(
+        null=True,
+        blank=True,
+        verbose_name="루틴 종료일",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
 
     class Meta:
         ordering = ["start_time"]

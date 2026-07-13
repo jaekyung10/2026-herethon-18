@@ -25,6 +25,7 @@ urlpatterns = [
     path(".", include("accounts.urls")),
     path("counseling/", include("counseling.urls")),
     path("re-acts/", include("re_acts.urls")),
+    path("dashboard/", include("dashboard.urls")),
     path("", include("routines.urls")),
 ]
 
