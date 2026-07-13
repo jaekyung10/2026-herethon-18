@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>상담</title>
+
+  <link rel="stylesheet" href="../css/counseling.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- 상단 헤더 -->
+    <header class="counseling-header">
+
+      <!-- 뒤로가기 버튼 -->
+      <button
+        type="button"
+        class="back-button"
+        id="backButton"
+        aria-label="이전 페이지로 이동"
+      >
+        <img
+          src="../assets/back-icon.png"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </button>
+
+      <!-- 페이지 제목과 오늘 날짜 -->
+      <div class="header-title-area">
+        <h1 class="page-title">상담</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="counseling-main">
+
+      <!-- 안내 문구 영역 -->
+      <section class="guide-section">
+
+        <div class="guide-top">
+          <img
+              src="../assets/hi.png"
+              alt="손인사"
+              class="hi-icon"
+            />
+
+          <div class="refresh-wrap">
+            <button
+              type="button"
+              class="refresh-button"
+              id="refreshButton"
+              aria-label="지난 기록 보기"
+            >
+              <img
+                src="../assets/refresh-icon.png"
+                alt="지난 기록"
+                class="refresh-icon"
+              />
+            </button>
+
+  <span class="refresh-label">지난기록</span>
+</div>
+        </div>
+
+        <p class="guide-text">
+          자신의 마음을 편안하게<br />
+          털어놓아보면, 한결 가벼워질거예요
+        </p>
+
+      </section>
+
+      <!-- 상담사 선택 영역 -->
+      <section class="counselor-section">
+
+        <!-- 상담사 선택 제목 -->
+        <div class="counselor-section-header">
+
+          <div class="counselor-title-wrap">
+                <img
+                    src="../assets/human.png"
+                    alt="상담사"
+                    class="counselor-title-icon"
+                />
+                <h2 class="counselor-title">상담사 선택</h2>
+            </div>
+
+          <!-- 정렬 선택 -->
+            <div class="sort-wrap">
+
+              <button
+                type="button"
+                class="sort-button"
+                id="sortButton"
+                aria-expanded="false"
+              >
+                <span id="sortText">이름순</span>
+                <img
+                  src="../assets/under.png"
+                  alt=""
+                  class="sort-icon"
+                />
+              </button>
+               <div class="sort-menu" id="sortMenu">
+                  <button
+                    type="button"
+                    class="sort-option active"
+                    data-sort="name"
+                  >
+                    이름순
+                  </button>
+
+                  <button
+                    type="button"
+                    class="sort-option"
+                    data-sort="popular"
+                  >
+                    인기순
+                  </button>
+
+                </div>
+
+            </div>
+
+        
+
+
+        </div>
+
+        <!-- 상담 분야 필터 -->
+        <div class="category-filter" role="group" aria-label="상담 분야 선택">
+
+          <button
+            type="button"
+            class="category-button active"
+            data-category="all"
+          >
+            전체
+          </button>
+
+          <button
+            type="button"
+            class="category-button"
+            data-category="trauma"
+          >
+            트라우마 회복
+          </button>
+
+          <button
+            type="button"
+            class="category-button"
+            data-category="anxiety"
+          >
+            불안·우울
+          </button>
+
+          <button
+            type="button"
+            class="category-button"
+            data-category="relationship"
+          >
+            대인관계
+          </button>
+
+          <button
+            type="button"
+            class="category-button"
+            data-category="legal"
+          >
+            법률·지원기관
+          </button>
+
+        </div>
+
+        <!-- 상담사 목록 -->
+        <div class="counselor-list" id="counselorList">
+
+          <!-- 상담사 카드 1 -->
+          <article
+            class="counselor-card"
+            data-category="trauma"
+            data-counselor-id="1"
+          >
+            <div class="counselor-profile">
+              <img
+                src="../assets/counselor.png"
+                alt="상담사 프로필"
+                class="counselor-image"
+              />
+            </div>
+
+            <div class="counselor-info">
+              <h3 class="counselor-name">OO상담사</h3>
+
+              <div class="counselor-tags">
+                <span class="counselor-tag dark-tag">트라우마 회복</span>
+                <span class="counselor-tag">마포구</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="heart-button"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="heart-icon"
+              />
+            </button>
+
+
+            <button
+              type="button"
+              class="reservation-button"
+              data-counselor="OO상담사 1"
+            >
+              온/오프라인
+            </button>
+          </article>
+
+          <!-- 상담사 카드 2 -->
+          <article
+            class="counselor-card"
+            data-category="trauma relationship"
+            data-counselor-id="2"
+          >
+            <div class="counselor-profile">
+              <img
+                src="../assets/counselor.png"
+                alt="상담사 프로필"
+                class="counselor-image"
+              />
+            </div>
+
+            <div class="counselor-info">
+              <h3 class="counselor-name">OO상담사</h3>
+
+              <div class="counselor-tags">
+                <span class="counselor-tag dark-tag">트라우마 회복</span>
+                <span class="counselor-tag">성북구</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="heart-button"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="heart-icon"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="reservation-button"
+              data-counselor="OO상담사 2"
+            >
+              온/오프라인
+            </button>
+          </article>
+
+          <!-- 상담사 카드 3 -->
+          <article
+            class="counselor-card"
+            data-category="anxiety"
+            data-counselor-id="3"
+          >
+            <div class="counselor-profile">
+              <img
+                src="../assets/counselor.png"
+                alt="상담사 프로필"
+                class="counselor-image"
+              />
+            </div>
+
+            <div class="counselor-info">
+              <h3 class="counselor-name">OO상담사</h3>
+
+              <div class="counselor-tags">
+                <span class="counselor-tag dark-tag">불안·우울</span>
+                <span class="counselor-tag">동대문구</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="heart-button"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="heart-icon"
+              />
+            </button>
+            
+
+            <button
+              type="button"
+              class="reservation-button"
+              data-counselor="OO상담사 3"
+            >
+              온/오프라인
+            </button>
+          </article>
+
+          <!-- 상담사 카드 4 -->
+          <article
+            class="counselor-card"
+            data-category="anxiety"
+            data-counselor-id="4"
+          >
+            <div class="counselor-profile">
+              <img
+                src="../assets/counselor.png"
+                alt="상담사 프로필"
+                class="counselor-image"
+              />
+            </div>
+
+            <div class="counselor-info">
+              <h3 class="counselor-name">OO상담사</h3>
+
+              <div class="counselor-tags">
+                <span class="counselor-tag dark-tag">불안·우울</span>
+                <span class="counselor-tag">동대문구</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="heart-button"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="heart-icon"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="reservation-button"
+              data-counselor="OO상담사 4"
+            >
+              온/오프라인
+            </button>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 네비게이션 -->
+    <nav class="bottom-navigation" aria-label="주요 메뉴">
+
+      <a href="./index.html" class="nav-item">
+        <img
+          src="../assets/Favorite.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">감정</span>
+      </a>
+
+      <a href="../../re_acts/html/react.html" class="nav-item">
+        <img
+          src="../assets/record-icon.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">활동</span>
+      </a>
+
+      <a href="./routines.html" class="nav-item nav-main-item">
+        <span class="nav-main-circle">
+          <img
+            src="../assets/time_progress-icon.png"
+            alt=""
+            class="nav-main-icon"
+          />
+        </span>
+        <span class="nav-label">루틴</span>
+      </a>
+
+      <a href="./counseling.html" class="nav-item active">
+        <img
+          src="../assets/counseling-icon.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">상담</span>
+      </a>
+
+      <a href="./accounts.html" class="nav-item">
+        <img
+          src="../assets/profile-icon.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">마이</span>
+      </a>
+
+    </nav>
+
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/counseling.js"></script>
+</body>
+</html>

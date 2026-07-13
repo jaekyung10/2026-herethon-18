@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>상담사 상세</title>
+
+  <link rel="stylesheet" href="../css/counselor.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- 상단 헤더 -->
+    <header class="detail-header">
+
+      <button
+        type="button"
+        class="back-button"
+        id="backButton"
+        aria-label="이전 페이지로 이동"
+      >
+        <img
+          src="../assets/back-icon.png"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </button>
+
+      <div class="header-title-area">
+        <h1 class="page-title">상담</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 메인 -->
+    <main class="detail-main">
+
+      <!-- 상담사 정보 -->
+      <section class="counselor-profile-section">
+
+        <div class="profile-image-wrap">
+          <img
+            src="../assets/profile.png"
+            alt="김해율 상담사 프로필"
+            class="profile-image"
+          />
+        </div>
+
+        <div class="profile-info">
+          <h2 class="counselor-name">김해율 상담사</h2>
+
+          <div class="profile-tags">
+            <span class="profile-tag">불안·우울</span>
+            <span class="profile-tag dark-tag">채팅 / 오프라인 상담</span>
+          </div>
+        </div>
+
+          <!-- 찜하기 버튼 -->
+        <button
+             type="button"
+             class="favorite-button"
+             id="favoriteButton"
+             aria-label="상담사 찜하기"
+        >
+           <span class="favorite-circle">
+             <img
+               src="../assets/heart.png"
+               alt=""
+               class="favorite-icon"
+              />
+            </span>
+            <span class="favorite-label">찜하기</span>
+        </button>
+
+
+      </section>
+
+      <!-- 상담사 한마디 -->
+      <section class="message-card">
+
+        <h2 class="message-title">“ 한마디 ”</h2>
+
+        <div class="message-divider"></div>
+
+        <p class="message-text">
+          상담사 설명
+        </p>
+
+      </section>
+
+      <!-- 신청 버튼 -->
+      <a
+        href="#"
+        class="apply-button"
+        id="applyButton"
+      >
+        신청하러 가기
+      </a>
+
+    </main>
+
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/counseling.js"></script>
+</body>
+</html>
