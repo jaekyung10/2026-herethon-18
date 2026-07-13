@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{ today|date:"l Y" }}</h1>
+    
+    <a>뒤로가기</a>
+    
+<section>
+    <h2>오늘의 루틴</h2>
+
+    <h3>예정 루틴</h3>
+
+    {% for item in routine_items %}
+        {% if not item.record.is_completed %}
+            <div>
+                {{ item.routine.start_time|time:"H:i" }}
+                {{ item.routine.title }}
+            </div>
+        {% endif %}
+    {% empty %}
+        <p>오늘 등록된 루틴이 없습니다.</p>
+    {% endfor %}
+
+    <h3>이미 완료한 활동</h3>
+
+    {% for item in routine_items %}
+        {% if item.record.is_completed %}
+            <div>
+                {{ item.routine.start_time|time:"H:i" }}
+                {{ item.routine.title }}
+            </div>
+        {% endif %}
+    {% endfor %}
+</section>
+
+<section>
+    <h2>이번 주 기록</h2>
+
+    <div class="weekly-summary">
+        {% for day in weekly_summary %}
+            <div class="weekly-day">
+                <span>{{ day.date|date:"D" }}</span>
+                <span>{{ day.date|date:"d" }}</span>
+
+                {% if day.is_completed and not day.is_future %}
+                    <span class="bandage-icon">
+                        반창고
+                    </span>
+                {% else %}
+                    <span class="circle-icon">
+                        동그라미
+                    </span>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<a href="{% url 'routines:routine_list' %}">목록</a>
+</body>
+</html>
