@@ -1,12 +1,20 @@
-from datetime import timedelta
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from .forms import RoutineForm
-from .models import Routine, RoutineRecord, Emotion, Bandage, EmotionTag
-from django.utils import timezone
-from .services import get_weekly_summary
-from django.contrib import messages
+from .models import (
+    Bandage,
+    Emotion,
+    EmotionTag,
+    Routine,
+    RoutineRecord,
+)
+from .services import (
+    get_routines_for_date,
+    get_weekly_summary,
+)
 
 MAX_ROUTINE_COUNT = 10
 
@@ -120,7 +128,7 @@ def routine_update(request, routine_id):
     )
 
 
-# 루틴 삭제
+# 루틴 삭제 (비활성화하는 방식으로 변경)
 @login_required
 def routine_delete(request, routine_id):
     routine = get_object_or_404(
@@ -131,7 +139,16 @@ def routine_delete(request, routine_id):
     )
 
     if request.method == "POST":
-        routine.delete()
+        routine.is_active = False
+        routine.ended_on = timezone.localdate()
+
+        routine.save(
+            update_fields=[
+                "is_active",
+                "ended_on",
+            ]
+        )
+
         return redirect("routines:routine_list")
 
     return render(
@@ -143,51 +160,16 @@ def routine_delete(request, routine_id):
     )
 
 
-#하루 달성 상태
-def get_day_status(user, target_date):
-    routines = Routine.objects.filter(
-        user=user,
-        is_active=True,
-        created_at__date__lte=target_date,
-    )
-
-    total_count = routines.count()
-
-    if total_count == 0:
-        return {
-            "status": "empty",
-            "total_count": 0,
-            "completed_count": 0,
-        }
-
-    completed_count = RoutineRecord.objects.filter(
-        routine__in=routines,
-        date=target_date,
-        is_completed=True,
-    ).count()
-
-    if completed_count == total_count:
-        status = "completed"
-    elif target_date < timezone.localdate():
-        status = "incomplete"
-    else:
-        status = "pending"
-
-    return {
-        "status": status,
-        "total_count": total_count,
-        "completed_count": completed_count,
-    }
 
 # 오늘 루틴 
 @login_required
 def routine_today(request):
     today = timezone.localdate()
 
-    routines = Routine.objects.filter(
-        user=request.user,
-        created_at__date__lte=today,
-    ).order_by("start_time")
+    routines = get_routines_for_date(
+        request.user,
+        today,
+    )
 
     todo_routines = []
     completed_routines = []
@@ -218,18 +200,21 @@ def routine_today(request):
         ),
     }
 
-    return render(request, "routines/routine_today.html", context,)
+    return render(
+        request,
+        "routines/routine_today.html",
+        context,
+    )
 
 
 @login_required
 def emotion_tagging(request):
     today = timezone.localdate()
 
-    # 오늘 적용되는 활성 루틴
-    routines = Routine.objects.filter(
-        user=request.user,
-        is_active=True,
-        created_at__date__lte=today,
+    # 오늘 날짜에 실제로 적용되는 루틴 조회
+    routines = get_routines_for_date(
+        request.user,
+        today,
     )
 
     total_count = routines.count()
@@ -267,7 +252,12 @@ def emotion_tagging(request):
             emotion_tag_id=existing_tag.id,
         )
 
-    emotions = Emotion.objects.filter(is_active=True,).order_by("order", "id")
+    emotions = Emotion.objects.filter(
+        is_active=True,
+    ).order_by(
+        "order",
+        "id",
+    )
 
     if request.method == "POST":
         selected_ids = request.POST.getlist("emotions")
@@ -302,7 +292,7 @@ def emotion_tagging(request):
             )
             return redirect("routines:emotion_tagging")
 
-        # 선택된 감정 code를 정렬해서 조합 키 생성
+        # 선택한 감정 code를 정렬하여 반창고 조합 키 생성
         selected_codes = sorted(
             selected_emotions.values_list(
                 "code",
@@ -354,7 +344,11 @@ def emotion_tagging(request):
         "selected_ids": [],
     }
 
-    return render(request, "routines/emotion_tagging.html", context,)
+    return render(
+        request,
+        "routines/emotion_tagging.html",
+        context,
+    )
 
 
 @login_required
