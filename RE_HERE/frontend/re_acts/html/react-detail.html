@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>활동 상세</title>
+
+  <link rel="stylesheet" href="../css/react-detail.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- 상단 헤더 -->
+    <header class="activity-detail-header">
+
+      <button
+        type="button"
+        class="back-button"
+        id="backButton"
+        aria-label="이전 페이지로 이동"
+      >
+        <img
+          src="../assets/back-icon.png"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </button>
+
+      <div class="header-title-area">
+        <h1 class="page-title">활동</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="activity-detail-main">
+
+      <!-- 활동 기본 정보 -->
+      <section class="activity-info-section">
+
+        <div class="activity-info-left">
+        <img
+          src="../assets/react2.png"
+          alt="성북구 플로깅"
+          class="activity-title-image"
+        />
+
+        <div class="activity-summary">
+          <p>모집 날짜 : 05.17 ~ 05.31까지</p>
+          <p>활동 날짜 : 06.03 ~ 06.05</p>
+          <p>모집 인원 수 : 총15명</p>
+        </div>
+      </div>
+
+        <div class="activity-info-right">
+          <span class="activity-category">
+            환경과 산책 (청소, 플로깅)
+          </span>
+          
+          <button
+            type="button"
+            class="favorite-button"
+            id="favoriteButton"
+            aria-label="활동 찜하기"
+          >
+            <span class="favorite-circle">
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="favorite-icon"
+              />
+            </span>
+
+            <span class="favorite-label">찜하기</span>
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- 활동 이미지 -->
+      <section class="activity-image-section">
+        <img
+          src="../assets/Img_box_fill.png"
+          alt="성북구 플로깅 활동 이미지"
+          class="activity-main-image"
+        />
+      </section>
+
+      <!-- 활동 내용 -->
+      <section class="activity-description-section">
+
+        <h3 class="section-title">활동내용</h3>
+
+        <div class="description-block">
+          <h4 class="description-title">플로깅이란</h4>
+
+          <p class="description-text">
+            플로깅은 조깅(jogging)의 합성어로<br />
+            조깅하면서 쓰레기를 줍는 활동입니다.
+          </p>
+        </div>
+
+        <div class="description-block">
+          <h4 class="description-title">해당 활동을 신청한 중심으로</h4>
+
+          <p class="description-text">
+            한강대 입구부터 청계천까지 이어지는 코스를 통해<br />
+            자연과 교감하며 지역을 돕는 활동을 지속합니다.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- 신청 버튼 -->
+      <a
+        href="./react-reservation.html"
+        class="apply-button"
+      >
+        신청하러 가기
+      </a>
+
+    </main>
+
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/react.js"></script>
+</body>
+</html>

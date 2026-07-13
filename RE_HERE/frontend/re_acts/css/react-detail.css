@@ -1,0 +1,374 @@
+/* =========================
+   기본 설정
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+
+  background-color: #444444;
+  color: #111111;
+  font-family: Pretendard, Arial, sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================
+   전체 화면
+========================= */
+
+.app-container {
+  position: relative;
+
+  width: 393px;
+  height: 852px;
+
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* =========================
+   상단 헤더
+========================= */
+
+.activity-detail-header {
+  position: relative;
+
+  width: 100%;
+  height: 111px;
+
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+
+  z-index: 10;
+}
+
+.back-button {
+  position: absolute;
+  top: 37px;
+  left: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  background-color: transparent;
+}
+
+.back-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.header-title-area {
+  position: absolute;
+  top: 33px;
+  left: 50%;
+
+  text-align: center;
+
+  transform: translateX(-50%);
+}
+
+.page-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.today-date {
+  margin-top: 1px;
+
+  font-size: 13px;
+  line-height: 17px;
+}
+
+/* =========================
+   메인 콘텐츠
+========================= */
+
+.activity-detail-main {
+  position: relative;
+
+  height: calc(852px - 111px);
+  padding: 27px 24px 78px;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.activity-detail-main::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================
+   활동 기본 정보
+========================= */
+
+.activity-info-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  width: 100%;
+  min-height: 100px;
+}
+
+
+
+.activity-title-row {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  width: 100%;
+  min-height: 60px;
+  padding-right: 55px;
+}
+
+.activity-title-image {
+  display: block;
+
+  width: 130px;
+  height: 27px;
+
+  object-fit: contain;
+  object-position: left center;
+}
+
+.activity-name {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+/* 왼쪽 영역 */
+.activity-info-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* 오른쪽 영역 */
+.activity-info-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-top: 2px;
+}
+
+.activity-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 88px;
+  height: 23px;
+  padding: 0 10px;
+
+  border-radius: 12px;
+  background-color: #959595;
+
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.activity-summary {
+  margin-top: 12px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #333333;
+}
+
+.activity-image-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 325px;
+  margin-top: 16px;
+
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #dddddd;
+}
+
+/* =========================
+   찜하기 버튼
+========================= */
+
+.favorite-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  width: 44px;
+  margin-top: 14px;
+  padding: 0;
+
+  border: none;
+  background-color: transparent;
+}
+
+.favorite-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid #c7c7c7;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.favorite-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.favorite-label {
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 9px;
+  color: #333333;
+}
+/* =========================
+   활동 이미지
+========================= */
+
+.activity-image-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 355px;
+  margin-top: 17px;
+
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #dddddd;
+}
+
+.activity-main-image {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+
+  object-fit: contain;
+}
+
+/* =========================
+   활동 내용
+========================= */
+
+.activity-description-section {
+  margin-top: 20px;
+  padding: 0 6px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+}
+
+.description-block {
+  margin-top: 14px;
+}
+
+.description-title {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.description-text {
+  margin-top: 2px;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  color: #333333;
+}
+
+/* =========================
+   신청 버튼
+========================= */
+
+.apply-button {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: calc(100% - 32px);
+  height: 53px;
+
+  border-radius: 14px;
+  background-color: #3f3f3f;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* =========================
+   작은 화면 대응
+========================= */
+
+@media (max-width: 393px) {
+  .app-container {
+    width: 100%;
+  }
+}

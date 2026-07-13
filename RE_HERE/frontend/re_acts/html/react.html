@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>활동</title>
+
+  <link rel="stylesheet" href="../css/react.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- 상단 헤더 -->
+    <header class="activity-header">
+
+      <button
+        type="button"
+        class="back-button"
+        id="backButton"
+        aria-label="이전 페이지로 이동"
+      >
+        <img
+          src="../assets/back-icon.png"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </button>
+
+      <div class="header-title-area">
+        <h1 class="page-title">활동</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="activity-main">
+
+      <!-- 활동 모집 영역 -->
+      <section class="activity-section">
+
+        <div class="activity-section-header">
+
+          <div class="activity-title-wrap">
+            <img
+              src="../assets/react-icon.png"
+              alt=""
+              class="activity-title-icon"
+            />
+
+            <h2 class="activity-title">활동 모집</h2>
+          </div>
+
+          <div class="refresh-wrap">
+            <button
+              type="button"
+              class="refresh-button"
+              id="refreshButton"
+              aria-label="지난 기록 보기"
+            >
+              <img
+                src="../assets/refresh-icon.png"
+                alt="지난 기록"
+                class="refresh-icon"
+              />
+            </button>
+
+            <span class="refresh-label">지난기록</span>
+          </div>
+
+        </div>
+
+        <!-- 카테고리 필터 -->
+        <div class="category-filter" role="group" aria-label="활동 분야 선택">
+
+          <button
+            type="button"
+            class="category-button category-all active"
+            data-category="all"
+          >
+            전체
+          </button>
+
+          <button
+            type="button"
+            class="category-button"
+            data-category="environment"
+          >
+            환경과 산책 ( 청소,플로깅 )
+          </button>
+
+          <button
+            type="button"
+            class="category-button category-wide"
+            data-category="culture"
+          >
+            공감과 예술 ( 벽화 그리기 )
+          </button>
+
+          <button
+            type="button"
+            class="category-button category-half"
+            data-category="relationship"
+          >
+            이웃과 온기 ( 연탄 봉사 / 급식 반찬 봉사 )
+          </button>
+
+          <button
+            type="button"
+            class="category-button category-half"
+            data-category="help"
+          >
+            동물과 교감 ( 유기견 봉사 / 동물 보호 )
+          </button>
+
+        </div>
+
+        <!-- 활동 시작일 -->
+        <div class="start-date-wrap">
+          <button 
+            type="button"
+            class="start-date-button"
+            id="startDateButton"
+          >
+            활동 시작일 순
+          </button>
+          <span class="start-date-arrow">›</span>
+        </div>
+
+        <!-- 활동 카드 목록 -->
+        <div class="activity-grid">
+
+          <!-- 카드 1 -->
+          <article
+            class="activity-card"
+            data-category="environment"
+          >
+            <a href="./react-detail.html" class="activity-card-link">
+
+              <div class="activity-card-top">
+                <div>
+                  <h3 class="activity-card-title">성북구 플로깅</h3>
+                  <p class="activity-period">05.17 ~ 05.31까지</p>
+                </div>
+
+                <span class="activity-arrow">›</span>
+              </div>
+
+              <div class="activity-image-wrap">
+                <img
+                  src="../assets/counselor.png"
+                  alt="성북구 플로깅"
+                  class="activity-image"
+                />
+              </div>
+
+            </a>
+
+            <button
+                type="button"
+                class="activity-heart-button"
+                aria-label="활동 찜하기"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="activity-heart-icon"
+              />
+            </button>
+          </article>
+
+          <!-- 카드 2 -->
+          <article
+            class="activity-card"
+            data-category="culture"
+          >
+            <div href="./react-detail.html" class="activity-card-link">
+
+              <div class="activity-card-top">
+                <div>
+                  <h3 class="activity-card-title">연탄 나르기</h3>
+                  <p class="activity-period">05.17 ~ 05.31까지</p>
+                </div>
+
+                <span class="activity-arrow">›</span>
+              </div>
+
+              <div class="activity-image-wrap">
+                <img
+                  src="../assets/counselor.png"
+                  alt="연탄 나르기"
+                  class="activity-image"
+                />
+              </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="activity-heart-button"
+                aria-label="활동 찜하기"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="activity-heart-icon"
+              />
+            </button>
+          </article>
+
+          <!-- 카드 3 -->
+          <article
+            class="activity-card"
+            data-category="help"
+          >
+            <div href="./react-detail.html" class="activity-card-link">
+
+              <div class="activity-card-top">
+                <div>
+                  <h3 class="activity-card-title">유기견 봉사</h3>
+                  <p class="activity-period">05.17 ~ 05.31까지</p>
+                </div>
+
+                <span class="activity-arrow">›</span>
+              </div>
+
+              <div class="activity-image-wrap">
+                <img
+                  src="../assets/counselor.png"
+                  alt="유기견 봉사"
+                  class="activity-image"
+                />
+              </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="activity-heart-button"
+                aria-label="활동 찜하기"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="activity-heart-icon"
+              />
+            </button>
+          </article>
+
+          <!-- 카드 4 -->
+          <article
+            class="activity-card"
+            data-category="environment"
+          >
+            <div href="./react-detail.html" class="activity-card-link">
+
+              <div class="activity-card-top">
+                <div>
+                  <h3 class="activity-card-title">청소</h3>
+                  <p class="activity-period">05.17 ~ 05.31까지</p>
+                </div>
+
+                <span class="activity-arrow">›</span>
+              </div>
+
+              <div class="activity-image-wrap">
+                <img
+                  src="../assets/counselor.png"
+                  alt="청소 활동"
+                  class="activity-image"
+                />
+              </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="activity-heart-button"
+                aria-label="활동 찜하기"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="activity-heart-icon"
+              />
+          </button>
+          </article>
+
+          <!-- 카드 5 -->
+          <article
+            class="activity-card"
+            data-category="help"
+          >
+            <div href="./react-detail.html" class="activity-card-link">
+
+              <div class="activity-card-top">
+                <div>
+                  <h3 class="activity-card-title">급식 봉사</h3>
+                  <p class="activity-period">05.17 ~ 05.31까지</p>
+                </div>
+
+                <span class="activity-arrow">›</span>
+              </div>
+
+              <div class="activity-image-wrap">
+                <img
+                  src="../assets/counselor.png"
+                  alt="급식 봉사"
+                  class="activity-image"
+                />
+              </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="activity-heart-button"
+                aria-label="활동 찜하기"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="activity-heart-icon"
+              />
+            </button>
+
+          </article>
+
+          <!-- 카드 6 -->
+          <article
+            class="activity-card"
+            data-category="culture"
+          >
+            <div href="./react-detail.html" class="activity-card-link">
+
+              <div class="activity-card-top">
+                <div>
+                  <h3 class="activity-card-title">벽화 그리기</h3>
+                  <p class="activity-period">05.17 ~ 05.31까지</p>
+                </div>
+
+                <span class="activity-arrow">›</span>
+              </div>
+
+              <div class="activity-image-wrap">
+                <img
+                  src="../assets/counselor.png"
+                  alt="벽화 그리기"
+                  class="activity-image"
+                />
+              </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="activity-heart-button"
+                aria-label="활동 찜하기"
+            >
+              <img
+                src="../assets/heart.png"
+                alt="찜하기"
+                class="activity-heart-icon"
+              />
+            </button>
+          </article>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 하단 네비게이션 -->
+    <nav class="bottom-navigation" aria-label="주요 메뉴">
+
+      <a href="./index.html" class="nav-item">
+        <img
+          src="../assets/Favorite.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">감정</span>
+      </a>
+
+      <a href="./react.html" class="nav-item active">
+        <img
+          src="../assets/record-icon.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">활동</span>
+      </a>
+
+      <a href="./routine.html" class="nav-item nav-main-item">
+        <span class="nav-main-circle">
+          <img
+            src="../assets/time_progress-icon.png"
+            alt=""
+            class="nav-main-icon"
+          />
+        </span>
+        <span class="nav-label">루틴</span>
+      </a>
+
+      <a href="../../counseling/html/counseling.html" class="nav-item">
+        <img
+          src="../assets/counseling-icon.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">상담</span>
+      </a>
+
+      <a href="./mypage.html" class="nav-item">
+        <img
+          src="../assets/profile-icon.png"
+          alt=""
+          class="nav-icon"
+        />
+        <span class="nav-label">마이</span>
+      </a>
+
+    </nav>
+
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/react.js"></script>
+</body>
+</html>
