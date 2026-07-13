@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>활동 신청</title>
+
+  <link rel="stylesheet" href="../css/react-reservation.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- 상단 헤더 -->
+    <header class="apply-header">
+
+      <button
+        type="button"
+        class="back-button"
+        id="backButton"
+        aria-label="이전 페이지로 이동"
+      >
+        <img
+          src="../assets/back-icon.png"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </button>
+
+      <div class="header-title-area">
+        <h1 class="page-title">활동</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 안내 이미지 -->
+    <section class="apply-guide">
+      <img
+        src="../assets/react3.png"
+        alt="활동 신청을 위해 간단한 정보를 입력해 주세요"
+        class="guide-image"
+      />
+    </section>
+
+    <!-- 신청 폼 -->
+    <main class="apply-main">
+
+      <form class="apply-form" id="activityApplyForm">
+
+        <!-- 희망 날짜 -->
+        <section class="form-section">
+          <label for="activityDate" class="form-label">
+            1. 희망하시는 활동 날짜를 입력해 주세요.
+          </label>
+
+          <input
+            type="date"
+            id="activityDate"
+            name="activityDate"
+            class="date-input"
+            required
+          />
+        </section>
+
+        <!-- 이름 -->
+        <section class="form-section">
+          <label for="userName" class="form-label">
+            2. 이름을 입력해 주세요.
+          </label>
+
+          <input
+            type="text"
+            id="userName"
+            name="userName"
+            class="text-input"
+            autocomplete="name"
+            required
+          />
+        </section>
+
+        <!-- 전화번호 -->
+        <section class="form-section">
+          <label for="phoneNumber" class="form-label">
+            3. 전화번호를 입력해 주세요.
+          </label>
+
+          <input
+            type="tel"
+            id="phoneNumber"
+            name="phoneNumber"
+            class="text-input"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+          />
+        </section>
+
+        <!-- 제출 -->
+        <button type="submit" class="submit-button">
+          제출하기
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/react.js"></script>
+</body>
+</html>
