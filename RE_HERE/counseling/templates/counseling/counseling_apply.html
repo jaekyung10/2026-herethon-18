@@ -1,239 +1,262 @@
-<!-- counseling/templates/counseling/counseling_apply.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
   <title>{{ counselor.name }} 상담 신청</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .page-header {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      margin-bottom: 24px;
-    }
-
-    .page-header h1 {
-      margin: 0;
-      font-size: 24px;
-      text-align: center;
-    }
-
-    .back-link {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 40px;
-      height: 40px;
-      color: #333333;
-      font-size: 36px;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    .intro {
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid #dddddd;
-    }
-
-    .intro h2 {
-      line-height: 1.5;
-    }
-
-    .counselor-name {
-      color: #666666;
-    }
-
-    .form-group {
-      margin-bottom: 24px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 14px;
-      border: 1px solid #dddddd;
-      border-radius: 12px;
-      background-color: #eeeeee;
-      font-size: 16px;
-      font-family: inherit;
-    }
-
-    textarea {
-      resize: vertical;
-    }
-
-    .submit-button {
-      width: 100%;
-      padding: 16px 0;
-      border: none;
-      border-radius: 12px;
-      background-color: #333333;
-      color: #ffffff;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .message {
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      background-color: #f2f2f2;
-    }
-  </style>
+  <link
+    rel="stylesheet"
+    href="{% static 'counseling/css/counseling-reservation.css' %}"
+  />
 </head>
 
 <body>
-  <div class="page-header">
-    <a
-      href="{% url 'counseling:counselor_detail' counselor.id %}"
-      class="back-link"
-      aria-label="상담사 상세로 돌아가기"
-    >
-      ‹
-    </a>
+  <div class="app-container">
 
-    <h1>상담 신청</h1>
+    <!-- 상단 헤더 -->
+    <header class="reservation-header">
+
+      <a
+        href="{% url 'counseling:counselor_detail' counselor.id %}"
+        class="back-button"
+        aria-label="상담사 상세 페이지로 이동"
+      >
+        <img
+          src="{% static 'counseling/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </a>
+
+      <div class="header-title-area">
+        <h1 class="page-title">상담</h1>
+        <p class="today-date" id="todayDate"></p>
+      </div>
+
+    </header>
+
+    <!-- 안내 이미지 -->
+    <section class="reservation-guide">
+      <img
+        src="{% static 'counseling/assets/counseling3.png' %}"
+        alt="상담 전에 간단한 정보를 입력해 주세요"
+        class="guide-image"
+      />
+    </section>
+
+    <!-- Django 메시지 -->
+    {% if messages %}
+      <section class="message-list">
+        {% for message in messages %}
+          <p class="server-message">
+            {{ message }}
+          </p>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <!-- 상담 신청 폼 -->
+    <main class="reservation-main">
+
+      <form
+        class="reservation-form"
+        id="reservationForm"
+        method="post"
+        action="{% url 'counseling:counseling_apply' counselor.id %}"
+      >
+        {% csrf_token %}
+
+        <!-- 상담 방식 값을 서버로 보내는 hidden input -->
+        <input
+          type="hidden"
+          id="reservationMode"
+          name="reservation_mode"
+          value="online"
+        />
+
+        <!-- 1. 상담 유형 -->
+        <section class="form-section">
+          <h2 class="form-question">
+            1. 원하는 상담 유형을 선택해 주세요.
+          </h2>
+
+          <div class="option-group">
+            <button
+              type="button"
+              class="option-button active"
+              data-consultation-type="online"
+            >
+              채팅 상담
+            </button>
+
+            <button
+              type="button"
+              class="option-button"
+              data-consultation-type="offline"
+            >
+              오프라인 상담
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. 상담 날짜 -->
+        <section class="form-section">
+          <label
+            for="reservationDate"
+            class="form-question"
+          >
+            2. 원하는 상담 날짜를 선택해 주세요.
+          </label>
+
+          <input
+            type="date"
+            id="reservationDate"
+            name="reservation_date"
+            class="text-input date-input"
+            required
+          />
+        </section>
+
+        <!-- 3. 상담 시간 -->
+        <section class="form-section">
+          <label
+            for="reservationHour"
+            class="form-question"
+          >
+            3. 원하는 상담 시간을 선택해 주세요.
+          </label>
+
+          <div class="time-row">
+            <select
+              class="time-select reservation-hour-select"
+              id="reservationHour"
+              name="reservation_hour"
+              required
+            >
+              <option value="">
+                시간을 선택해 주세요
+              </option>
+
+              <option value="9">
+                09 : 00
+              </option>
+
+              <option value="10">
+                10 : 00
+              </option>
+
+              <option value="11">
+                11 : 00
+              </option>
+
+              <option value="12">
+                12 : 00
+              </option>
+
+              <option value="13">
+                13 : 00
+              </option>
+
+              <option value="14">
+                14 : 00
+              </option>
+
+              <option value="15">
+                15 : 00
+              </option>
+
+              <option value="16">
+                16 : 00
+              </option>
+
+              <option value="17">
+                17 : 00
+              </option>
+            </select>
+
+            <span class="time-guide">
+              선택 시간부터 1시간
+            </span>
+          </div>
+        </section>
+
+        <!-- 4. 이름 -->
+        <section class="form-section">
+          <label
+            for="applicantName"
+            class="form-question"
+          >
+            4. 이름을 입력해 주세요.
+          </label>
+
+          <input
+            type="text"
+            id="applicantName"
+            name="applicant_name"
+            class="text-input"
+            autocomplete="name"
+            required
+          />
+        </section>
+
+        <!-- 5. 전화번호 -->
+        <section class="form-section">
+          <label
+            for="applicantPhone"
+            class="form-question"
+          >
+            5. 전화번호를 입력해 주세요.
+          </label>
+
+          <input
+            type="tel"
+            id="applicantPhone"
+            name="applicant_phone"
+            class="text-input"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="010-0000-0000"
+            required
+          />
+        </section>
+
+        <!-- 6. 상담 내용 -->
+        <section class="form-section">
+          <label
+            for="message"
+            class="form-question"
+          >
+            6. 상담받고 싶은 내용이 있다면 간단히 작성해 주세요.
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            class="message-input"
+          ></textarea>
+        </section>
+
+        <button
+          type="submit"
+          class="submit-button"
+        >
+          제출하기
+        </button>
+
+      </form>
+
+    </main>
   </div>
 
-  <div class="intro">
-    <h2>
-      상담 전에<br>
-      간단한 정보를 입력해 주세요.
-    </h2>
-
-    <p class="counselor-name">
-      신청 상담사: {{ counselor.name }} 상담사
-    </p>
-  </div>
-
-  {% if messages %}
-    {% for message in messages %}
-      <p class="message">{{ message }}</p>
-    {% endfor %}
-  {% endif %}
-
-  <form method="post">
-    {% csrf_token %}
-
-    <div class="form-group">
-      <label for="applicant_name">
-        1. 이름을 입력해주세요.
-      </label>
-
-      <input
-        type="text"
-        id="applicant_name"
-        name="applicant_name"
-        placeholder="이름"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="applicant_phone">
-        2. 전화번호를 입력해주세요.
-      </label>
-
-      <input
-        type="text"
-        id="applicant_phone"
-        name="applicant_phone"
-        placeholder="010-0000-0000"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="reservation_mode">
-        3. 상담 방식을 선택해주세요.
-      </label>
-
-      <select
-        id="reservation_mode"
-        name="reservation_mode"
-        required
-      >
-        <option value="online">온라인</option>
-        <option value="offline">오프라인</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="reservation_date">
-        4. 상담 날짜를 선택해주세요.
-      </label>
-
-      <input
-        type="date"
-        id="reservation_date"
-        name="reservation_date"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="reservation_hour">
-        5. 상담 시간을 선택해주세요.
-      </label>
-
-      <select
-        id="reservation_hour"
-        name="reservation_hour"
-        required
-      >
-        <option value="">시간을 선택해주세요</option>
-        <option value="9">09:00 ~ 10:00</option>
-        <option value="10">10:00 ~ 11:00</option>
-        <option value="11">11:00 ~ 12:00</option>
-        <option value="12">12:00 ~ 13:00</option>
-        <option value="13">13:00 ~ 14:00</option>
-        <option value="14">14:00 ~ 15:00</option>
-        <option value="15">15:00 ~ 16:00</option>
-        <option value="16">16:00 ~ 17:00</option>
-        <option value="17">17:00 ~ 18:00</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="message">
-        6. 상담하고 싶은 내용이 있다면 작성해주세요.
-      </label>
-
-      <textarea
-        id="message"
-        name="message"
-        rows="5"
-        placeholder="상담사에게 미리 전달하고 싶은 내용이 있다면 적어주세요."
-      ></textarea>
-    </div>
-
-    <button type="submit" class="submit-button">
-      신청하기
-    </button>
-  </form>
+  <script
+    src="{% static 'counseling/js/counseling.js' %}"
+  ></script>
 </body>
 </html>
