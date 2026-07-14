@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="../css/emotion.css">
+    <title>감정 태깅</title>
+</head>
+<body>
+    <div class="main-container">
+
+        <!-- 상단 뒤로가기 (게이트/결과 화면에서 사용) -->
+        <button type="button" class="back-button hidden" id="backBtn" aria-label="뒤로가기">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <img src="../assets/img/back.svg" alt="로고 이미지" width="20" height="20" />
+            </svg>
+        </button>
+
+        <!-- 감정태깅-1~5: JS가 이 컨테이너 내부를 통째로 교체합니다 -->
+        <div class="step-container" id="stepContainer"></div>
+
+        <!-- 하단 네비게이션 (main-container 내부로 이동: 390px 기준 폭 고정) -->
+        <nav class="bottom-navigation" aria-label="주요 메뉴">
+
+          <a href="./emotion.html" class="nav-item">
+            <img
+              src="../assets/img/Favorite_fill.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">감정</span>
+          </a>
+
+          <a href="./react.html" class="nav-item active">
+            <img
+              src="../assets/img/react-icon.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">활동</span>
+          </a>
+
+          <a href="./routine.html" class="nav-item nav-main-item">
+            <span class="nav-main-circle">
+              <img
+                src="../assets/img/time_progress-icon.png"
+                alt=""
+                class="nav-main-icon"
+              />
+            </span>
+            <span class="nav-label">루틴</span>
+          </a>
+
+          <a href="../../counseling/html/counseling.html" class="nav-item">
+            <img
+              src="../assets/img/counseling-icon.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">상담</span>
+          </a>
+
+          <a href="./mypage.html" class="nav-item">
+            <img
+              src="../assets/img/profile-icon.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">마이</span>
+          </a>
+
+        </nav>
+    </div>
+
+    <!-- =====================================================
+         테스트용 트리거 패널 (dev-only)
+         실제 조건(달성률, 요일 등)을 기다리지 않고 각 화면을
+         바로 확인하기 위한 QA용 패널입니다.
+         TODO(release): 배포 전 완전히 제거
+         ===================================================== -->
+    <button type="button" class="test-toggle" id="testToggle" aria-label="테스트 패널 열기">TEST</button>
+    <div class="test-panel hidden" id="testPanel">
+        <div class="test-panel__header">
+            <strong>화면 바로가기 (QA)</strong>
+            <button type="button" id="testPanelClose" aria-label="닫기">✕</button>
+        </div>
+
+        <div class="test-panel__group">
+            <label for="testRate">오늘 달성률(%)</label>
+            <input type="range" id="testRate" min="0" max="100" value="56">
+            <span id="testRateValue">56%</span>
+        </div>
+
+        <div class="test-panel__group">
+            <p>일간 흐름</p>
+            <div class="test-panel__buttons">
+                <button type="button" data-goto="gate">① 게이트 화면 (달성률에 따라 잠금/CTA)</button>
+                <button type="button" data-goto="select">② 감정 선택</button>
+                <button type="button" data-goto="loading">③ 제조중(로딩)</button>
+                <button type="button" data-goto="result">④ 반창고 결과</button>
+            </div>
+        </div>
+
+        <div class="test-panel__group">
+            <p>주간 흐름</p>
+            <div class="test-panel__buttons">
+                <button type="button" data-goto="week-intro">⑤ 일주일 종료 안내</button>
+                <button type="button" data-goto="week-pack">⑥ 상자에 담는 중</button>
+                <button type="button" data-goto="week-result">⑦ 주간 상자 결과</button>
+            </div>
+        </div>
+
+        <div class="test-panel__group">
+            <p>주간 상자 상태 미리보기</p>
+            <div class="test-panel__buttons">
+                <button type="button" data-week-preview="filled">담긴 상자</button>
+                <button type="button" data-week-preview="empty">빈 상자(예외처리)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/emotion.js"></script>
+</body>
+</html>
