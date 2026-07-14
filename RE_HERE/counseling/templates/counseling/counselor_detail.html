@@ -12,6 +12,38 @@
       padding: 24px;
     }
 
+    .report-area {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .report-button {
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #666666;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .report-button:hover {
+      color: #111111;
+    }
+
+    .report-button.pending {
+      color: #999999;
+      text-decoration: none;
+      cursor: default;
+    }
+
+    .report-login-notice {
+      color: #777777;
+      font-size: 13px;
+    }
+
     .header-row {
       display: flex;
       justify-content: space-between;
@@ -68,6 +100,124 @@
       border-radius: 8px;
       margin-bottom: 12px;
     }
+
+    /* 신고 모달 */
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 420px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 24px;
+      border-radius: 16px;
+      background-color: #ffffff;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .modal-close-button {
+      border: none;
+      background: transparent;
+      color: #555555;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .report-target {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background-color: #f5f5f5;
+    }
+
+    .report-section {
+      margin-bottom: 20px;
+    }
+
+    .report-section-title {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .reason-option {
+      display: block;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+
+    .reason-option input {
+      margin-right: 8px;
+    }
+
+    .report-detail {
+      width: 100%;
+      min-height: 110px;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .report-help-text {
+      margin-top: 6px;
+      color: #777777;
+      font-size: 12px;
+    }
+
+    .modal-action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .modal-action-button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .modal-action-button.cancel {
+      background-color: #dddddd;
+      color: #222222;
+    }
+
+    .modal-action-button.submit {
+      background-color: #333333;
+      color: #ffffff;
+    }
   </style>
 </head>
 
@@ -77,6 +227,32 @@
       <p class="message">{{ message }}</p>
     {% endfor %}
   {% endif %}
+
+  <div class="report-area">
+    {% if user.is_authenticated %}
+      {% if has_pending_report %}
+        <button
+          type="button"
+          class="report-button pending"
+          disabled
+        >
+          신고 처리 대기 중
+        </button>
+      {% else %}
+        <button
+          type="button"
+          id="open-report-modal"
+          class="report-button"
+        >
+          신고하기
+        </button>
+      {% endif %}
+    {% else %}
+      <span class="report-login-notice">
+        로그인 후 신고할 수 있습니다.
+      </span>
+    {% endif %}
+  </div>
 
   {% if counselor.profile_image %}
     <img
@@ -173,5 +349,159 @@
   >
     목록으로
   </a>
+
+  {% if user.is_authenticated and not has_pending_report %}
+    <div
+      id="report-modal"
+      class="modal-overlay"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="report-modal-title"
+      >
+        <div class="modal-header">
+          <h2 id="report-modal-title">
+            상담사 신고하기
+          </h2>
+
+          <button
+            type="button"
+            id="close-report-modal"
+            class="modal-close-button"
+            aria-label="신고 창 닫기"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="report-target">
+          신고 대상:
+          <strong>{{ counselor.name }} 상담사</strong>
+        </div>
+
+        <form
+          method="post"
+          action="{% url 'counseling:report_counselor' counselor.id %}"
+        >
+          {% csrf_token %}
+
+          <div class="report-section">
+            <span class="report-section-title">
+              신고 사유를 선택해주세요.
+            </span>
+
+            {% for value, label in report_reason_choices %}
+              <label class="reason-option">
+                <input
+                  type="radio"
+                  name="reason"
+                  value="{{ value }}"
+                  required
+                >
+                {{ label }}
+              </label>
+            {% endfor %}
+          </div>
+
+          <div class="report-section">
+            <label
+              for="report-detail"
+              class="report-section-title"
+            >
+              상세 내용
+            </label>
+
+            <textarea
+              id="report-detail"
+              name="detail"
+              class="report-detail"
+              maxlength="1000"
+              placeholder="신고 내용을 구체적으로 작성해주세요. 기타 사유를 선택한 경우 반드시 입력해주세요."
+            ></textarea>
+
+            <p class="report-help-text">
+              최대 1,000자까지 입력할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="modal-action-row">
+            <button
+              type="button"
+              id="cancel-report-modal"
+              class="modal-action-button cancel"
+            >
+              취소
+            </button>
+
+            <button
+              type="submit"
+              class="modal-action-button submit"
+            >
+              신고 접수
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const reportModal =
+        document.getElementById("report-modal");
+
+      const openReportButton =
+        document.getElementById("open-report-modal");
+
+      const closeReportButton =
+        document.getElementById("close-report-modal");
+
+      const cancelReportButton =
+        document.getElementById("cancel-report-modal");
+
+      function openReportModal() {
+        reportModal.classList.add("open");
+        reportModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeReportModal() {
+        reportModal.classList.remove("open");
+        reportModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      openReportButton?.addEventListener(
+        "click",
+        openReportModal
+      );
+
+      closeReportButton?.addEventListener(
+        "click",
+        closeReportModal
+      );
+
+      cancelReportButton?.addEventListener(
+        "click",
+        closeReportModal
+      );
+
+      reportModal?.addEventListener("click", (event) => {
+        if (event.target === reportModal) {
+          closeReportModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape"
+          && reportModal.classList.contains("open")
+        ) {
+          closeReportModal();
+        }
+      });
+    </script>
+  {% endif %}
 </body>
 </html>

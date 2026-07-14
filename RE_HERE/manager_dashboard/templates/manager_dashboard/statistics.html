@@ -1,0 +1,448 @@
+{% extends "manager_dashboard/base.html" %}
+
+{% block title %}
+  전체 사용자 활동 통계
+{% endblock %}
+
+{% block content %}
+  <style>
+    .statistics-header {
+      margin-bottom: 28px;
+    }
+
+    .statistics-header h2 {
+      margin-bottom: 8px;
+    }
+
+    .statistics-header p {
+      margin: 0;
+      color: #666666;
+    }
+
+    .statistics-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .statistics-card {
+      box-sizing: border-box;
+      min-height: 140px;
+      padding: 22px;
+      border-radius: 14px;
+      background-color: #ffffff;
+      box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .statistics-card-title {
+      margin: 0 0 18px;
+      color: #666666;
+      font-size: 15px;
+      font-weight: normal;
+    }
+
+    .statistics-card-value {
+      margin: 0;
+      color: #222222;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .statistics-card-description {
+      margin: 10px 0 0;
+      color: #888888;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .statistics-section {
+      padding: 26px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      background-color: #ffffff;
+      box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .statistics-section h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .statistics-section-description {
+      margin-top: 0;
+      margin-bottom: 24px;
+      color: #777777;
+      font-size: 14px;
+    }
+
+    .comparison-wrapper {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .comparison-item {
+      padding: 18px;
+      border-radius: 10px;
+      background-color: #f6f7f9;
+    }
+
+    .comparison-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #777777;
+      font-size: 14px;
+    }
+
+    .comparison-value {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .change-message {
+      padding: 18px;
+      border-radius: 10px;
+      margin: 0;
+      background-color: #f1f3f5;
+      font-size: 17px;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+
+    .change-message.increase {
+      background-color: #edf8f0;
+    }
+
+    .change-message.decrease {
+      background-color: #fff2f1;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .chart-empty {
+      display: flex;
+      min-height: 260px;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 30px;
+      border-radius: 12px;
+      background-color: #f7f7f7;
+      text-align: center;
+    }
+
+    .chart-empty p {
+      max-width: 480px;
+      margin: 0;
+      color: #555555;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .privacy-notice {
+      margin-top: 18px;
+      color: #888888;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 720px) {
+      .statistics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .statistics-section {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .statistics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <header class="statistics-header">
+    <h2>전체 사용자 활동 통계</h2>
+
+    <p>
+      개인을 식별할 수 없는 전체 누적 데이터와
+      최근 반창고 발급 추이를 확인합니다.
+    </p>
+  </header>
+
+  <!-- 전체 누적 통계 -->
+  <section class="statistics-grid">
+    <article class="statistics-card">
+      <h3 class="statistics-card-title">
+        전체 사용자
+      </h3>
+
+      <p class="statistics-card-value">
+        {{ total_user_count }}명
+      </p>
+
+      <p class="statistics-card-description">
+        관리자 계정을 제외한 활성 사용자 수입니다.
+      </p>
+    </article>
+
+    <article class="statistics-card">
+      <h3 class="statistics-card-title">
+        누적 상담 신청
+      </h3>
+
+      <p class="statistics-card-value">
+        {{ total_counseling_count }}건
+      </p>
+
+      <p class="statistics-card-description">
+        취소된 신청을 제외한 전체 상담 신청 수입니다.
+      </p>
+    </article>
+
+    <article class="statistics-card">
+      <h3 class="statistics-card-title">
+        누적 활동 참여
+      </h3>
+
+      <p class="statistics-card-value">
+        {{ total_activity_count }}회
+      </p>
+
+      <p class="statistics-card-description">
+        사용자가 완료한 전체 루틴 기록 수입니다.
+      </p>
+    </article>
+
+    <article class="statistics-card">
+      <h3 class="statistics-card-title">
+        활동 참여 사용자
+      </h3>
+
+      <p class="statistics-card-value">
+        {{ participating_user_count }}명
+      </p>
+
+      <p class="statistics-card-description">
+        루틴을 한 번 이상 완료한 사용자 수입니다.
+      </p>
+    </article>
+
+    <article class="statistics-card">
+      <h3 class="statistics-card-title">
+        누적 반창고
+      </h3>
+
+      <p class="statistics-card-value">
+        {{ total_bandage_count }}개
+      </p>
+
+      <p class="statistics-card-description">
+        사용자에게 발급된 전체 반창고 수입니다.
+      </p>
+    </article>
+  </section>
+
+  <!-- 월간 비교 -->
+  <section class="statistics-section">
+    <h3>월간 반창고 발급 비교</h3>
+
+    <p class="statistics-section-description">
+      이번 달과 지난달의 반창고 발급 수를 비교합니다.
+    </p>
+
+    <div class="comparison-wrapper">
+      <div class="comparison-item">
+        <span class="comparison-label">
+          지난달 발급 수
+        </span>
+
+        <strong class="comparison-value">
+          {{ previous_month_bandage_count }}개
+        </strong>
+      </div>
+
+      <div class="comparison-item">
+        <span class="comparison-label">
+          이번 달 발급 수
+        </span>
+
+        <strong class="comparison-value">
+          {{ current_month_bandage_count }}개
+        </strong>
+      </div>
+    </div>
+
+    {% if change_direction == "increase" %}
+      <p class="change-message increase">
+        이번 달 반창고 발급 활동이 지난달보다
+        {{ change_rate_abs|floatformat:1 }}% 증가했어요.
+      </p>
+
+    {% elif change_direction == "decrease" %}
+      <p class="change-message decrease">
+        이번 달 반창고 발급 활동이 지난달보다
+        {{ change_rate_abs|floatformat:1 }}% 감소했어요.
+      </p>
+
+    {% elif change_direction == "new" %}
+      <p class="change-message increase">
+        지난달에는 발급 내역이 없었고,
+        이번 달부터 반창고 발급 활동이 시작되었어요.
+      </p>
+
+    {% else %}
+      <p class="change-message">
+        이번 달 반창고 발급 활동은
+        지난달과 동일한 수준이에요.
+      </p>
+    {% endif %}
+  </section>
+
+  <!-- 최근 4주 그래프 -->
+  <section class="statistics-section">
+    <h3>최근 4주 반창고 발급 추이</h3>
+
+    <p class="statistics-section-description">
+      주차별 반창고 발급 수의 변화를 확인합니다.
+    </p>
+
+    {% if chart_error %}
+      <div class="chart-empty">
+        <p>
+          그래프 데이터를 불러오지 못했습니다.<br>
+          위의 누적 통계는 정상적으로 확인할 수 있습니다.
+        </p>
+      </div>
+
+    {% elif show_chart %}
+      <div class="chart-wrapper">
+        <canvas id="bandage-chart"></canvas>
+      </div>
+
+      {{ weekly_labels|json_script:"weekly-labels-data" }}
+      {{ weekly_counts|json_script:"weekly-counts-data" }}
+
+    {% else %}
+      <div class="chart-empty">
+        <p>
+          많은 분들이 함께 루틴을 쌓으며
+          회복 활동을 이어가고 있습니다.<br>
+          충분한 활동 데이터가 모이면
+          주차별 추이를 확인할 수 있어요.
+        </p>
+      </div>
+    {% endif %}
+
+    <p class="privacy-notice">
+      비식별 통계를 위해 누적 반창고 발급 수가
+      {{ minimum_bandage_count }}개 미만인 경우에는
+      세부 그래프를 표시하지 않습니다.
+    </p>
+  </section>
+
+  {% if show_chart %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const weeklyLabels = JSON.parse(
+        document
+          .getElementById("weekly-labels-data")
+          .textContent
+      );
+
+      const weeklyCounts = JSON.parse(
+        document
+          .getElementById("weekly-counts-data")
+          .textContent
+      );
+
+      const chartCanvas =
+        document.getElementById("bandage-chart");
+
+      if (chartCanvas) {
+        new Chart(chartCanvas, {
+          type: "line",
+
+          data: {
+            labels: weeklyLabels,
+
+            datasets: [
+              {
+                label: "반창고 발급 수",
+                data: weeklyCounts,
+                borderWidth: 3,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                tension: 0.3,
+                fill: false
+              }
+            ]
+          },
+
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+              legend: {
+                display: true,
+                position: "top"
+              },
+
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return (
+                      "반창고 "
+                      + context.parsed.y
+                      + "개"
+                    );
+                  }
+                }
+              }
+            },
+
+            scales: {
+              y: {
+                beginAtZero: true,
+
+                ticks: {
+                  precision: 0
+                },
+
+                title: {
+                  display: true,
+                  text: "발급 수"
+                }
+              },
+
+              x: {
+                title: {
+                  display: true,
+                  text: "주차"
+                }
+              }
+            }
+          }
+        });
+      }
+    </script>
+  {% endif %}
+{% endblock %}
