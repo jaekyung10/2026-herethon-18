@@ -4,6 +4,7 @@
 // 예외처리: 입력칸 누락 시 경고 메시지 팝업, 중복 전화번호 존재 시 회원가입 불가 안내 + 비밀번호 찾기 안내
 
 (() => {
+    const nameInput = document.getElementById('nameInput');
     const phoneInput = document.getElementById('phoneInput');
     const passwordInput = document.getElementById('passwordInput');
     const duplicateCheckBtn = document.getElementById('duplicateCheckBtn');
@@ -30,8 +31,9 @@
     }
 
     function updateSubmitState() {
+        const nameFilled = nameInput.value.trim().length > 0;
         const passwordFilled = passwordInput.value.trim().length > 0;
-        submitBtn.disabled = !(isPhoneVerified && passwordFilled);
+        submitBtn.disabled = !(nameFilled && isPhoneVerified && passwordFilled);
     }
 
     // TODO(backend): Django API 연동 지점 - POST /api/users/check-phone
@@ -42,13 +44,20 @@
     }
 
     // TODO(backend): Django API 연동 지점 - POST /api/users/signup
-    async function createUser(phone, password) {
+    // 요청 바디 예상: { name, phone, password }
+    async function createUser(name, phone, password) {
         // 서버 응답 형태 예상: { success: boolean }
         return { success: true };
     }
 
+    nameInput.addEventListener('input', () => {
+        nameInput.classList.remove('is-error');
+        updateSubmitState();
+    });
+
     phoneInput.addEventListener('input', () => {
         isPhoneVerified = false;
+        phoneInput.classList.remove('is-error');
         setPhoneHelper('*전화번호 중복 여부를 확인해주세요.');
         updateSubmitState();
     });
@@ -97,10 +106,14 @@
     });
 
     submitBtn.addEventListener('click', async () => {
+        const name = nameInput.value.trim();
         const phone = phoneInput.value.trim();
         const password = passwordInput.value.trim();
 
-        if (!phone || !password) {
+        if (!name || !phone || !password) {
+            if (!name) nameInput.classList.add('is-error');
+            if (!phone) phoneInput.classList.add('is-error');
+            if (!password) passwordInput.classList.add('is-error');
             showToast('입력칸을 모두 채워주세요.');
             return;
         }
@@ -110,7 +123,7 @@
         }
 
         submitBtn.disabled = true;
-        const { success } = await createUser(phone, password);
+        const { success } = await createUser(name, phone, password);
 
         if (success) {
             setTimeout(() => {
