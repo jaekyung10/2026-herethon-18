@@ -12,6 +12,7 @@ from .models import (
     Counselor,
     CounselorCategory,
     CounselorFavorite,
+    CounselorReport,
     CounselingReservation,
 )
 
@@ -196,11 +197,18 @@ def counselor_detail(request, counselor_id):
     )
 
     is_favorited = False
+    has_pending_report = False
 
     if request.user.is_authenticated:
         is_favorited = CounselorFavorite.objects.filter(
             user=request.user,
             counselor=counselor,
+        ).exists()
+
+        has_pending_report = CounselorReport.objects.filter(
+            reporter=request.user,
+            counselor=counselor,
+            status=CounselorReport.ReportStatus.PENDING,
         ).exists()
 
     return render(
@@ -209,9 +217,118 @@ def counselor_detail(request, counselor_id):
         {
             "counselor": counselor,
             "is_favorited": is_favorited,
+            "has_pending_report": has_pending_report,
+            "report_reason_choices": (
+                CounselorReport.ReportReason.choices
+            ),
         },
     )
 
+@login_required
+@require_POST
+def report_counselor(request, counselor_id):
+    """
+    로그인한 사용자가 상담사를 신고한다.
+
+    신고 접수만 수행하며,
+    상담사 프로필 비공개 처리는 관리자 대시보드에서 수행한다.
+    """
+    counselor = get_object_or_404(
+        Counselor,
+        id=counselor_id,
+        is_active=True,
+    )
+
+    reason = request.POST.get("reason", "").strip()
+    detail = request.POST.get("detail", "").strip()
+
+    valid_reasons = {
+        value
+        for value, label
+        in CounselorReport.ReportReason.choices
+    }
+
+    # 존재하지 않는 신고 사유값 차단
+    if reason not in valid_reasons:
+        messages.error(
+            request,
+            "신고 사유를 선택해주세요.",
+        )
+        return redirect(
+            "counseling:counselor_detail",
+            counselor_id=counselor.id,
+        )
+
+    # 기타 선택 시 상세 사유 필수
+    if (
+        reason == CounselorReport.ReportReason.OTHER
+        and not detail
+    ):
+        messages.error(
+            request,
+            "기타 신고 사유를 입력해주세요.",
+        )
+        return redirect(
+            "counseling:counselor_detail",
+            counselor_id=counselor.id,
+        )
+
+    if len(detail) > 1000:
+        messages.error(
+            request,
+            "상세 신고 내용은 1,000자 이하로 입력해주세요.",
+        )
+        return redirect(
+            "counseling:counselor_detail",
+            counselor_id=counselor.id,
+        )
+
+    # 사용자에게 빠르게 안내하기 위한 사전 중복 검사
+    has_pending_report = CounselorReport.objects.filter(
+        reporter=request.user,
+        counselor=counselor,
+        status=CounselorReport.ReportStatus.PENDING,
+    ).exists()
+
+    if has_pending_report:
+        messages.info(
+            request,
+            "이미 처리 대기 중인 신고가 있습니다.",
+        )
+        return redirect(
+            "counseling:counselor_detail",
+            counselor_id=counselor.id,
+        )
+
+    try:
+        CounselorReport.objects.create(
+            reporter=request.user,
+            counselor=counselor,
+            reason=reason,
+            detail=detail,
+        )
+
+    except IntegrityError:
+        # 거의 동시에 두 번 제출되는 경우 등
+        # DB 제약조건에서 중복 신고가 막힌 경우
+        messages.info(
+            request,
+            "이미 처리 대기 중인 신고가 있습니다.",
+        )
+        return redirect(
+            "counseling:counselor_detail",
+            counselor_id=counselor.id,
+        )
+
+    messages.success(
+        request,
+        "신고가 정상적으로 접수되었습니다.",
+    )
+
+    return redirect(
+        "counseling:counselor_detail",
+        counselor_id=counselor.id,
+    )
 
 @login_required
 @require_POST

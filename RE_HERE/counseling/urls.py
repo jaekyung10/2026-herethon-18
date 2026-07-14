@@ -20,6 +20,10 @@ urlpatterns = [
     ),
 
     path(
+        "counselors/<int:counselor_id>/report/", views.report_counselor, name="report_counselor",
+    ),
+
+    path(
         "<int:counselor_id>/apply/", views.counseling_apply, name="counseling_apply",
     ),
 
