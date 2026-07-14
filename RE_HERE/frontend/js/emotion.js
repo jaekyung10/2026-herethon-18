@@ -9,12 +9,14 @@
 //  - 감정 태깅-4 (반창고 명) / 감정 태깅-5 (반창고 설명):
 //      매칭된 반창고에 연결된 명/설명을 함께 표기
 //
-// ※ 게이트(잠금) 화면은 명세서 표에는 없지만 시안(감정탭.png) 기준으로 구현.
-//    "오늘 루틴 80% 이상 달성해야 작성 가능"이라는 조건은 시안에서만 확인되어
-//    실제 기준값/문구는 기획 확인 필요.
+// ※ 게이트(잠금) 화면은 명세서 표에는 없지만 시안(감정탭.png) 기준으로 구현
 
 (() => {
-    const GATE_THRESHOLD = 80; // TODO(기획 확인): 잠금 해제 기준 달성률(%)
+    const GATE_THRESHOLD = 80;
+
+    // 주간 상자 만들기(감정탭 5-6-7) 진입 트리거 판별에 사용하는 localStorage 키.
+    // 값 = 사용자가 마지막으로 감정 탭에 진입했을 당시의 "주 시작일(월요일)" 키.
+    const WEEK_VISIT_STORAGE_KEY = 'emotionTab.lastVisitedWeekStart';
 
     const EMOTIONS = [
         { id: 'yellow', color: 'var(--emo-yellow)', label: '설렘' },
@@ -34,39 +36,21 @@
     const BANDAGE_TABLE = {
         'pink+yellow': {
             id: 'star-glitter',
-            gradient: ['var(--emo-yellow)', 'var(--emo-pink)'],
+            gradient: ['var(--emo-yellow)', 'var(--emo-pink)'], // image 로드 실패 시 대비용 폴백
+            image: '../assets/img/bandage-star.png',
             name: '반짝반짝 작은 별창고',
-            description: '오늘 하루, 나만의 속도로 루틴을 마친 당신에게 반짝반짝 빛나는 작은 별 반창고를 붙여드릴게요. 오늘도 무사히 마음을 지켜내어 고마워요.',
-        },
-        'green+sky': {
-            id: 'calm-wave',
-            gradient: ['var(--emo-sky)', 'var(--emo-green)'],
-            name: '잔잔한 파도 반창고',
-            description: '평온함과 희망이 만나 잔잔한 파도처럼 마음을 어루만져요. 오늘의 잔잔함이 내일의 힘이 되길 바라요.',
-        },
-        'gray': {
-            id: 'blanket',
-            gradient: ['var(--emo-gray)', '#C9C9C9'],
-            name: '포근한 담요 반창고',
-            description: '오늘은 조금 힘이 없는 하루였네요. 억지로 애쓰지 않아도 괜찮아요. 이 반창고로 잠시 몸과 마음을 감싸주세요.',
-        },
-        'purple+red': {
-            id: 'flame',
-            gradient: ['var(--emo-red)', 'var(--emo-purple)'],
-            name: '타오르는 마음 반창고',
-            description: '화남과 불안이 뒤엉킨 하루였군요. 그 감정 모두 자연스러운 신호예요. 잠시 숨을 고르고 나면 조금은 가벼워질 거예요.',
-        },
-        'indigo': {
-            id: 'quiet-night',
-            gradient: ['var(--emo-indigo)', '#3F4A99'],
-            name: '고요한 밤 반창고',
-            description: '오늘은 마음이 가라앉는 하루였네요. 슬픔도 지나가는 감정이에요. 오늘 하루를 견뎌낸 당신을 꼭 안아주고 싶어요.',
+            description: '오늘 하루,\n나만의 속도로 루틴을 마친 당신에게\n반짝반짝 빛나는 작은 별 반창고를 붙여드릴게요.\n오늘도 무사히 마음을 지켜내어 고마워요.',
         },
     };
 
-    // 매칭 테이블에 없는 조합을 위한 대체 로직 (TODO(backend): 서버 매칭 로직으로 대체)
     function fallbackBandage(selectedIds) {
-        const selected = EMOTIONS.filter((e) => selectedIds.includes(e.id));
+        // [버그 수정] selectedIds는 Set인데 Array 전용 메서드인 .includes()를 호출하고 있어서
+        // "TypeError: selectedIds.includes is not a function"이 던져지고 있었음.
+        // 이 에러가 matchBandage()의 await 체인 안에서 처리되지 않은 채로 reject 되면서
+        // handleSelectComplete()의 goToStep('result')가 끝내 실행되지 않아
+        // "반창고 만드는 중..." 로딩 화면에서 멈춰버리는 문제로 이어졌음(테이블에 없는 조합을 고를 때마다 재현).
+        // Set은 .has()로 확인해야 하므로 이를 사용하도록 수정.
+        const selected = EMOTIONS.filter((e) => selectedIds.has(e.id));
         const gradient = selected.map((e) => e.color);
         const labelText = selected.map((e) => e.label).join(' · ');
         return {
@@ -116,8 +100,7 @@
     // 앱의 상태 관리 객체
     const state = {
         step: 'gate',
-        selected: new Set(), // [버그 수정] 누락되어 있던 Set. renderSelect()가 state.selected.has()/add()/delete()를
-                              // 호출하는데 이 값이 없어서(undefined) 게이트→선택 화면 진입 시 에러가 나며 멈춰 있었음.
+        selected: new Set(),
         achievementRate: 56,
         activeWeekIndex: 2 // [이전2주, 이전1주, 이번주, 다음1주, 다음2주] 배열에서 인덱스 2가 '이번 주'입니다.
     };
@@ -137,6 +120,34 @@
 
     function wait(ms) {
         return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // ---------- 주 변경 판별 유틸 ----------
+    // 기준 날짜가 속한 주의 "월요일" 날짜를 YYYY-MM-DD 키로 반환.
+    // 이 키가 이전에 저장된 키와 다르면 "주가 바뀌었다"고 판단한다.
+    function getWeekStartKey(date) {
+        const d = new Date(date);
+        const day = d.getDay(); // 0(일) ~ 6(토)
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diffToMonday);
+        d.setHours(0, 0, 0, 0);
+        return d.toISOString().slice(0, 10);
+    }
+
+    function readLastVisitedWeekKey() {
+        try {
+            return localStorage.getItem(WEEK_VISIT_STORAGE_KEY);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeLastVisitedWeekKey(key) {
+        try {
+            localStorage.setItem(WEEK_VISIT_STORAGE_KEY, key);
+        } catch (e) {
+            /* localStorage 접근 불가 환경(사파리 프라이빗 모드 등) - 트리거는 세션 내에서만 동작 */
+        }
     }
 
     function setDotRingVars(el, count, index) {
@@ -271,28 +282,48 @@
         backBtn.classList.remove('hidden');
         backBtn.onclick = () => goToStep('gate'); // '홈으로 돌아가기'/주간 탭을 제외한 모든 이동은 게이트로
 
-        const { gradient, name, description } = state.bandage;
+        const { gradient, name, description, image } = state.bandage;
 
-        const bandage = document.createElement('div');
-        bandage.className = 'bandage';
-        bandage.style.background = gradient.length > 1
-            ? `linear-gradient(135deg, ${gradient.join(', ')})`
-            : gradient[0];
+        let bandageEl;
+        if (image) {
+            // 실제 반창고 사진(예: 별무늬 반창고)이 지정된 경우 이미지를 그대로 사용
+            bandageEl = document.createElement('img');
+            bandageEl.className = 'bandage bandage--photo';
+            bandageEl.src = image;
+            bandageEl.alt = name;
+            // 이미지 로드 실패 시 기존 그라디언트 박스로 자동 대체
+            bandageEl.onerror = () => {
+                const fallbackEl = document.createElement('div');
+                fallbackEl.className = 'bandage';
+                fallbackEl.style.background = gradient.length > 1
+                    ? `linear-gradient(135deg, ${gradient.join(', ')})`
+                    : gradient[0];
+                bandageEl.replaceWith(fallbackEl);
+            };
+        } else {
+            bandageEl = document.createElement('div');
+            bandageEl.className = 'bandage';
+            bandageEl.style.background = gradient.length > 1
+                ? `linear-gradient(135deg, ${gradient.join(', ')})`
+                : gradient[0];
+        }
 
         const wrapper = el('div', 'result-step');
-        wrapper.appendChild(bandage);
+        wrapper.appendChild(bandageEl);
         wrapper.appendChild(el('p', 'result-label', '오늘의 반창고 :'));
         wrapper.appendChild(el('p', 'result-title', name));
         wrapper.appendChild(el('div', 'result-card', description));
 
-        stepContainer.replaceChildren(wrapper);
+        // 온보딩(.overlay)/게이트(.gate-overlay)와 동일한 방식으로 화면(390px 프레임) 정중앙에
+        // 원형 그라디언트를 까는 하늘색 배경 오버레이
+        const overlay = el('div', 'result-overlay');
+        overlay.appendChild(wrapper);
+
+        stepContainer.replaceChildren(overlay);
     }
 
     // =====================================================
     // 5) 일주일 종료 안내
-    // 트리거(명세서 기준): 한 주의 마지막 날 루틴/감정 태깅 완료 시
-    // ※ 실제로는 서버에서 "이번 주 종료" 여부를 내려주는 시점에 자동 진입.
-    //    여기서는 화면을 탭하거나 일정 시간 후 다음 단계로 자동 진행.
     // =====================================================
     function renderWeekIntro() {
         stepContainer.classList.remove('is-top-aligned');
@@ -379,7 +410,6 @@
             } else {
                 // 상자가 비어있다면 연한 회색 레이아웃 유지 기본 세팅
                 innerBoxEl.style.backgroundColor = '#FFFFFF';
-                // 선택되지 않은 비활성 카드 중 빈 상자용 스타일 보정이 필요하다면 여기서 분기 가능합니다.
             }
 
             cardEl.appendChild(innerBoxEl);
@@ -392,8 +422,6 @@
             tabs.appendChild(tabBtn);
 
             // 하단 텍스트 라벨 분리 배치
-            // [버그 수정] week.label은 존재하지 않는 속성이라 항상 빈 텍스트였음.
-            // generateRelativeWeeks()가 실제로 만드는 필드는 weekNumLabel.
             // 활성 탭은 시안처럼 "N월 M주차", 나머지는 "M주차"만 표기.
             const isActiveTab = i === state.activeWeekIndex;
             const displayLabel = isActiveTab
@@ -473,13 +501,33 @@
     async function init() {
         state.achievementRate = await fetchTodayAchievementRate();
         setupTestPanel();
-        goToStep('gate');
+        enterEmotionTab();
+    }
+
+    // =====================================================
+    // 감정 탭 진입 트리거
+    // 조건: "주가 바뀐 이후 첫 감정 탭 진입"일 때만
+    //       주간 상자 만들기 플로우(감정탭 5-6-7: week-intro -> week-pack -> week-result)로 진입.
+    //       그 외(같은 주 재방문 / 최초 방문)에는 평소처럼 게이트 화면으로 진입.
+    // =====================================================
+    function enterEmotionTab() {
+        const currentWeekKey = getWeekStartKey(new Date());
+        const lastVisitedWeekKey = readLastVisitedWeekKey();
+
+        const isWeekChanged = lastVisitedWeekKey !== null && lastVisitedWeekKey !== currentWeekKey;
+
+        // 이번 진입을 "현재 주 방문"으로 기록 -> 같은 주 안에서는 다시 트리거되지 않음
+        writeLastVisitedWeekKey(currentWeekKey);
+
+        if (isWeekChanged) {
+            goToStep('week-intro');
+        } else {
+            goToStep('gate');
+        }
     }
 
     // =====================================================
     // 테스트용 트리거 패널 (dev-only)
-    // 실제 조건(달성률/요일 등)을 기다리지 않고 각 화면을 바로 열어
-    // QA 하기 위한 패널. 프로덕션 빌드에서는 제거/비활성화 필요
     // =====================================================
     function setupTestPanel() {
         const toggle = document.getElementById('testToggle');
@@ -510,6 +558,33 @@
                 goToStep('week-result');
             });
         });
+
+        // "다음 감정 탭 진입을 '주 바뀐 후 첫 진입'으로 만들기"
+        // -> 저장된 마지막 방문 주(week key)를 지난주로 되돌려서,
+        //    다음 진입(새로고침) 시 주간 상자 만들기 플로우가 트리거되도록 함.
+        const simulateBtn = document.getElementById('testSimulateWeekChange');
+        if (simulateBtn) {
+            simulateBtn.addEventListener('click', () => {
+                const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                writeLastVisitedWeekKey(getWeekStartKey(oneWeekAgo));
+                alert('설정 완료! 페이지를 새로고침하면 "주 바뀐 후 첫 진입" 플로우(일주일 종료 안내 -> 상자 담기 -> 주간 결과)가 실행됩니다.');
+            });
+        }
+
+        // "방문 기록 초기화(항상 게이트로)"
+        // -> 저장된 방문 기록을 지워서, 다음 진입이 항상 "최초 방문"으로 처리되어
+        //    게이트 화면으로만 진입하도록 함(주간 트리거 발동 안 함).
+        const resetBtn = document.getElementById('testResetWeekVisit');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                try {
+                    localStorage.removeItem(WEEK_VISIT_STORAGE_KEY);
+                } catch (e) {
+                    /* noop */
+                }
+                alert('방문 기록을 초기화했습니다. 다음 진입은 항상 게이트 화면으로 이동합니다.');
+            });
+        }
     }
 
     init();

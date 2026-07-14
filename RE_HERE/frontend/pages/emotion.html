@@ -17,10 +17,10 @@
             </svg>
         </button>
 
-        <!-- 감정태깅-1~5: JS가 이 컨테이너 내부를 통째로 교체합니다 -->
+        <!-- 감정태깅-1~5: JS가 이 컨테이너 내부를 통째로 교체함 -->
         <div class="step-container" id="stepContainer"></div>
 
-        <!-- 하단 네비게이션 (main-container 내부로 이동: 390px 기준 폭 고정) -->
+        <!-- 하단 네비게이션 (main-container 내부로 이동: 390px 프레임 기준으로 위치하도록) -->
         <nav class="bottom-navigation" aria-label="주요 메뉴">
 
           <a href="./emotion.html" class="nav-item">
@@ -76,8 +76,8 @@
     <!-- =====================================================
          테스트용 트리거 패널 (dev-only)
          실제 조건(달성률, 요일 등)을 기다리지 않고 각 화면을
-         바로 확인하기 위한 QA용 패널
-         TODO(release): 배포 전 완전히 제거
+         바로 확인하기 위한 QA용 패널입니다.
+         별창고는 노랑+분홍 선택 시 제공됩니다!!
          ===================================================== -->
     <button type="button" class="test-toggle" id="testToggle" aria-label="테스트 패널 열기">TEST</button>
     <div class="test-panel hidden" id="testPanel">
@@ -116,6 +116,14 @@
             <div class="test-panel__buttons">
                 <button type="button" data-week-preview="filled">담긴 상자</button>
                 <button type="button" data-week-preview="empty">빈 상자(예외처리)</button>
+            </div>
+        </div>
+
+        <div class="test-panel__group">
+            <p>진입 트리거 (주간 상자 만들기)</p>
+            <div class="test-panel__buttons">
+                <button type="button" id="testSimulateWeekChange">다음 감정 탭 진입을 "주 바뀐 후 첫 진입"으로 만들기</button>
+                <button type="button" id="testResetWeekVisit">방문 기록 초기화(항상 게이트로)</button>
             </div>
         </div>
     </div>
