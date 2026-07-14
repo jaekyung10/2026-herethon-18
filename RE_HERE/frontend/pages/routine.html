@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하루 루틴 페이지</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/routine.css">
+</head>
+
+<body>
+    <main class="routine-page">
+
+        <header class="routine-header">
+            <div class="routine-date">
+                <span class="routine-date__day">SUNDAY</span>
+                <span class="routine-date__year">2026</span>
+            </div>
+
+            <a href="routine-list.html" class="routine-next" aria-label="루틴 목록 페이지로 이동">
+                <img src="../assets/img/Expand_right.svg" alt="" class="routine-next__image">
+            </a>
+        </header>
+
+        <section class="routine-clock" id="routineClock" aria-label="드래그해서 시간을 변경하는 루틴 시계">
+            <div class="routine-clock__wheel" id="routineClockWheel">
+
+                <div class="routine-clock__circle routine-clock__circle--outer"></div>
+                <div class="routine-clock__circle routine-clock__circle--middle"></div>
+                <div class="routine-clock__circle routine-clock__circle--inner"></div>
+
+                <div class="clock-guides" aria-hidden="true">
+                    <span class="clock-guide" style="--index: 0"></span>
+                    <span class="clock-guide" style="--index: 1"></span>
+                    <span class="clock-guide" style="--index: 2"></span>
+                    <span class="clock-guide" style="--index: 3"></span>
+                    <span class="clock-guide" style="--index: 4"></span>
+                    <span class="clock-guide" style="--index: 5"></span>
+                    <span class="clock-guide" style="--index: 6"></span>
+                    <span class="clock-guide" style="--index: 7"></span>
+                    <span class="clock-guide" style="--index: 8"></span>
+                    <span class="clock-guide" style="--index: 9"></span>
+                    <span class="clock-guide" style="--index: 10"></span>
+                    <span class="clock-guide" style="--index: 11"></span>
+                </div>
+
+                <svg class="routine-arcs" viewBox="0 0 595 595" aria-hidden="true">
+                    <circle class="routine-arc-svg routine-arc-svg--top" cx="297.5" cy="297.5" r="265"
+                        pathLength="360" />
+
+                    <circle class="routine-arc-svg routine-arc-svg--left" cx="297.5" cy="297.5" r="265"
+                        pathLength="360" />
+
+                    <circle class="routine-arc-svg routine-arc-svg--completed" cx="297.5" cy="297.5" r="214"
+                        pathLength="360" />
+                </svg>
+
+                <div class="clock-numbers">
+                    <span class="clock-number" data-hour="12">12</span>
+                    <span class="clock-number" data-hour="1">1</span>
+                    <span class="clock-number" data-hour="2">2</span>
+                    <span class="clock-number" data-hour="3">3</span>
+                    <span class="clock-number" data-hour="4">4</span>
+                    <span class="clock-number" data-hour="5">5</span>
+                    <span class="clock-number" data-hour="6">6</span>
+                    <span class="clock-number" data-hour="7">7</span>
+                    <span class="clock-number" data-hour="8">8</span>
+                    <span class="clock-number" data-hour="9">9</span>
+                    <span class="clock-number" data-hour="10">10</span>
+                    <span class="clock-number" data-hour="11">11</span>
+                </div>
+
+                <span class="routine-state-text routine-state-text--done">
+                    DONE
+                </span>
+
+                <span class="routine-state-text routine-state-text--todo">
+                    TODO
+                </span>
+            </div>
+
+            <div class="clock-hand" aria-hidden="true"></div>
+            <div class="clock-hand-center" aria-hidden="true"></div>
+            <time class="routine-current-time" id="routineCurrentTime" datetime="17:15">
+                17:15
+            </time>
+        </section>
+
+        <button type="button" class="routine-menu" aria-label="루틴 메뉴 열기">
+            <img src="../assets/img/menu.svg" alt="" class="routine-menu__image">
+        </button>
+
+        <section class="routine-status" aria-label="루틴 활동 상태">
+            <div class="routine-status__item routine-status__item--done"></div>
+            <div class="routine-status__item routine-status__item--done"></div>
+            <button type="button" class="routine-status__item routine-status__item--current" id="homeButton"
+                aria-label="홈으로 이동">
+                <span class="routine-status__pointer"></span>
+                <span class="routine-status__current-circle"></span>
+            </button>
+            <div class="routine-status__item"></div>
+            <div class="routine-status__item"></div>
+        </section>
+    </main>
+    <script src="../js/routine.js"></script>
+</body>
+
+</html>
