@@ -538,90 +538,77 @@
     cursor: pointer;
 }
 
-.bottom-nav {
+.bottom-navigation {
     position: fixed;
-    z-index: 50;
     left: 50%;
-    bottom: 15px;
-    width: 360px;
-    height: 55px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-
-    padding: 0 12px;
-    border-radius: 15px;
-    background-color: #3F3F3F;
+    bottom: 10px;
     transform: translateX(-50%);
-    overflow: visible;
+    width: calc(390px - 32px);
+    height: 55px;
+    padding: 7px 14px 5px;
+    border-radius: 20px;
+    background-color: #3c3c3c;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 20;
 }
 
-.bottom-nav__item {
+.nav-item {
     position: relative;
-    width: 20%;
-    height: 55px;
-
+    width: 50px;
+    height: 48px;
+    color: #ffffff;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
+    gap: 3px;
+    transform: translateY(-3px);
 }
 
-.bottom-nav__icon {
+.nav-icon {
     width: 24px;
     height: 24px;
     object-fit: contain;
 }
 
-.bottom-nav__label {
-    width: 35px;
-    height: 9px;
-    margin-top: 2px;
-    color: #FFFFFF;
-
-    font-size: 5px;
-    font-weight: 600;
-    line-height: 9px;
-    letter-spacing: 0.5px;
-    text-align: center;
+.nav-label {
+    font-size: 8px;
+    line-height: 10px;
+    color: #ffffff;
 }
 
-.bottom-nav__routine-icon {
-    position: absolute;
-    top: -36px;
-    left: 50%;
-    width: 72px;
-    height: 72px;
+/* 가운데 루틴 버튼 */
+.nav-main-item {
+    overflow: visible;
+}
 
+.nav-main-circle {
+    position: absolute;
+    left: 50%;
+    bottom: 15px;
+    width: 62px;
+    height: 62px;
+    transform: translateX(-50%);
+    border: 5px solid #3c3c3c;
+    border-radius: 50%;
+    background-color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    border-radius: 50%;
-    background-color: #3D3D3D;
-    transform: translateX(-50%);
 }
 
-.bottom-nav__routine-icon::after {
-    content: "";
-    position: absolute;
-    width: 59px;
-    height: 59px;
-    border-radius: 50%;
-    background-color: #EDEDED;
-}
-
-.bottom-nav__routine-image {
-    position: relative;
-    z-index: 1;
-    width: 50px;
-    height: 50px;
+.nav-main-icon {
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
-.bottom-nav__label--routine {
-    margin-top: 34px;
+.nav-main-item .nav-label {
+    position: absolute;
+    bottom: 0;
 }
 
 

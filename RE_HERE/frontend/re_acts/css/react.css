@@ -390,11 +390,12 @@ a {
 ========================= */
 
 .bottom-navigation {
-  position: absolute;
-  left: 16px;
+  position: fixed;
+  left: 50%;
   bottom: 10px;
+  transform: translateX(-50%);
 
-  width: calc(100% - 32px);
+  width: calc(390px - 32px);
   height: 55px;
   padding: 7px 14px 5px;
 

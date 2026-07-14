@@ -98,8 +98,8 @@ function connectActivityHeartButtons() {
       const isActive = button.classList.toggle("active");
 
       image.src = isActive
-        ? "../assets/Favorite_fill.png"
-        : "../assets/heart.png";
+        ? "../assets/img/Favorite_fill.png"
+        : "../assets/img/heart.png";
 
       image.alt = isActive ? "찜됨" : "찜하기";
     });
@@ -121,8 +121,8 @@ function connectDetailFavoriteButton() {
       favoriteButton.classList.toggle("active");
 
     favoriteIcon.src = isActive
-      ? "../assets/Favorite_fill.png"
-      : "../assets/heart.png";
+      ? "../assets/img/Favorite_fill.png"
+      : "../assets/img/heart.png";
 
     favoriteIcon.alt = isActive ? "찜됨" : "찜하기";
   });
