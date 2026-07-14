@@ -3,7 +3,7 @@ from datetime import timedelta
 from django.db.models import Q
 from django.utils import timezone
 
-from .models import Routine, RoutineRecord
+from .models import Routine, RoutineRecord, WeeklyBox
 
 
 def get_routines_for_date(user, target_date):
@@ -95,3 +95,27 @@ def get_weekly_summary(user, reference_date=None):
         )
 
     return weekly_summary
+
+def get_or_create_weekly_box(user, reference_date=None):
+    """
+    reference_date가 포함된 주(월요일 시작)의 상자를 조회하거나 생성한다.
+
+    이미 해당 주에 상자가 만들어져 있다면 그대로 반환하고,
+    없다면 새로 생성한다.
+
+    색상 결정 로직은 아직 미정이라 color_name은 빈 값으로 둔다.
+    (TODO: 이번 주 EmotionTag/Bandage 조합을 기준으로 색상을 매칭하는 로직 추가 예정)
+    """
+
+    reference_date = reference_date or timezone.localdate()
+
+    week_start = reference_date - timedelta(
+        days=reference_date.weekday()
+    )
+
+    weekly_box, _ = WeeklyBox.objects.get_or_create(
+        user=user,
+        week_start=week_start,
+    )
+
+    return weekly_box

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>주간 반창고 안내</title>
+</head>
+<body>
+ 
+<p>{{ request.user.username }}님</p>
+ 
+<p>오늘부로 일주일이 종료되었어요!</p>
+ 
+<p><strong>이번 주, 한 주의 반창고를 담아드릴게요!</strong></p>
+ 
+<a href="{% url 'routines:weekly_box_loading' %}">확인</a>
+ 
+</body>
+</html>
+
+

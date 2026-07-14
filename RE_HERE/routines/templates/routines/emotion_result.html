@@ -19,7 +19,12 @@
     {% endfor %}
 </ul>
 
-<a href="{% url 'routines:routine_today' %}">홈으로</a>
+
+{% if is_sunday %}
+    <a href="{% url 'routines:weekly_box_intro' %}">다음</a>
+{% else %}
+    <a href="{% url 'routines:routine_today' %}">홈으로</a>
+{% endif %}
 
 </body>
 </html>

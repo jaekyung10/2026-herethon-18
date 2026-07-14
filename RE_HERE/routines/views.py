@@ -6,17 +6,8 @@ from django.views.decorators.http import require_POST
 from datetime import timedelta
 
 from .forms import RoutineForm
-from .models import (
-    Bandage,
-    Emotion,
-    EmotionTag,
-    Routine,
-    RoutineRecord,
-)
-from .services import (
-    get_routines_for_date,
-    get_weekly_summary,
-)
+from .models import (Bandage, Emotion, EmotionTag, Routine, RoutineRecord, WeeklyBox)
+from .services import (get_routines_for_date, get_weekly_summary, get_or_create_weekly_box,)
 
 MAX_ROUTINE_COUNT = 10
 
@@ -378,6 +369,7 @@ def emotion_result(request, emotion_tag_id):
         "emotion_tag": emotion_tag,
         "bandage": emotion_tag.bandage,
         "selected_emotions": emotion_tag.emotions.all(),
+        "is_sunday": emotion_tag.date.weekday() == 6,
     }
 
     return render(
@@ -445,4 +437,57 @@ def weekly_bandage_collection(request):
         request,
         "routines/weekly_bandage_collection.html",
         context,
+    )
+
+
+@login_required
+def weekly_box_intro(request):
+    """5번 화면: 일요일 완료 안내 스플래시"""
+    today = timezone.localdate()
+
+    #관리자 제외 일요일에만 접근 가능
+    if today.weekday() != 6 and not request.user.is_superuser:
+        return redirect("routines:routine_list")
+
+    return render(
+        request,
+        "routines/weekly_box_intro.html",
+        {"today": today},
+    )
+
+
+@login_required
+def weekly_box_loading(request):
+    """6번 화면: 상자 포장 연출, 몇 초 후 자동으로 결과 화면 이동"""
+    today = timezone.localdate()
+
+    if today.weekday() != 6 and not request.user.is_superuser:
+        return redirect("routines:routine_list")
+
+    # 이 시점에 이번 주 상자를 실제로 확정(조회 또는 생성)
+    get_or_create_weekly_box(request.user, today)
+
+    return render(request, "routines/weekly_box_loading.html")
+
+
+@login_required
+def weekly_box_result(request):
+    """7번 화면: 이번 주 상자 결과"""
+    today = timezone.localdate()
+    week_start = today - timedelta(days=today.weekday())
+
+    weekly_box = get_object_or_404(
+        WeeklyBox,
+        user=request.user,
+        week_start=week_start,
+    )
+
+    return render(
+        request,
+        "routines/weekly_box_result.html",
+        {
+            "today": today,
+            "week_start": week_start,
+            "weekly_box": weekly_box,
+        },
     )
