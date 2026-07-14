@@ -54,4 +54,15 @@ urlpatterns = [
         views.emotion_result,
         name="emotion_result",
     ),
+
+    path(
+    "<int:routine_id>/toggle/",
+    views.routine_toggle,
+    name="routine_toggle",
+),
+path(
+    "emotion/weekly/",
+    views.weekly_bandage_collection,
+    name="weekly_bandage_collection",
+),
 ]
