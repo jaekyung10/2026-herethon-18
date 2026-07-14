@@ -1,3 +1,5 @@
+<!-- accounts/templates/accounts/favorite_counselors.html -->
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,16 +9,105 @@
         content="width=device-width, initial-scale=1.0"
     >
     <title>찜한 상담사</title>
+
+    <style>
+        body {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        .page-header {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .back-link {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            color: #333333;
+            font-size: 36px;
+            line-height: 1;
+            text-decoration: none;
+        }
+
+        .counselor-card {
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+        }
+
+        .counselor-card h2 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .detail-link {
+            display: inline-block;
+            margin-right: 12px;
+            color: #333333;
+        }
+
+        .favorite-form {
+            display: inline-block;
+            margin-top: 16px;
+        }
+
+        .favorite-button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #eeeeee;
+            color: #333333;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            margin-top: 60px;
+            color: #777777;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .find-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #333333;
+        }
+    </style>
 </head>
 
 <body>
-    <header>
-        <button
-            type="button"
-            onclick="history.back();"
+    <header class="page-header">
+        <a
+            href="{% url 'accounts:mypage' %}"
+            class="back-link"
+            aria-label="마이페이지로 돌아가기"
         >
-            뒤로가기
-        </button>
+            ‹
+        </a>
 
         <h1>찜한 상담사</h1>
     </header>
@@ -25,19 +116,20 @@
         {% for favorite in favorites %}
             <article class="counselor-card">
                 <h2>
-                    {{ favorite.counselor.name }}
+                    {{ favorite.counselor.name }} 상담사
                 </h2>
 
                 <a
                     href="{% url 'counseling:counselor_detail' favorite.counselor.id %}"
+                    class="detail-link"
                 >
                     자세히 보기
                 </a>
 
-                <!-- 현재 페이지에서 찜 해제 -->
                 <form
                     method="post"
                     action="{% url 'counseling:toggle_counselor_favorite' favorite.counselor.id %}"
+                    class="favorite-form"
                 >
                     {% csrf_token %}
 
@@ -47,16 +139,25 @@
                         value="{{ request.get_full_path }}"
                     >
 
-                    <button type="submit">
+                    <button
+                        type="submit"
+                        class="favorite-button"
+                    >
                         ♥ 찜 해제
                     </button>
                 </form>
             </article>
+
         {% empty %}
             <section class="empty-state">
-                <p>아직 찜한 상담사가 없어요.</p>
+                <p>
+                    아직 찜한 상담사가 없어요.
+                </p>
 
-                <a href="{% url 'counseling:counselor_list' %}">
+                <a
+                    href="{% url 'counseling:counselor_list' %}"
+                    class="find-link"
+                >
                     상담사 찾아보러 가기
                 </a>
             </section>

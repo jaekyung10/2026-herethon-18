@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <title>내 활동 모아보기</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -14,15 +15,37 @@
             background-color: #f7f7f7;
         }
 
-        .header {
-            text-align: center;
+        .page-header {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
             margin-bottom: 24px;
         }
 
+        .header {
+            text-align: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
         .back-link {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
             text-decoration: none;
             color: #333;
-            font-size: 24px;
+            font-size: 36px;
+            line-height: 1;
         }
 
         .activity-card {
@@ -71,40 +94,59 @@
         }
     </style>
 </head>
-<body>
-    <a href="{% url 're_acts:activity_list' %}" class="back-link">‹</a>
 
-    <div class="header">
-        <h2>내 활동 모아보기</h2>
+<body>
+    <div class="page-header">
+        <a
+            href="{% url 're_acts:activity_list' %}"
+            class="back-link"
+            aria-label="활동 목록으로 돌아가기"
+        >
+            ‹
+        </a>
+
+        <div class="header">
+            <h2>내 활동 모아보기</h2>
+        </div>
     </div>
 
     {% if messages %}
         {% for message in messages %}
-            <p class="message">{{ message }}</p>
+            <p class="message">
+                {{ message }}
+            </p>
         {% endfor %}
     {% endif %}
 
     {% for application in applications %}
         <div class="activity-card">
-            <h3>{{ application.activity.title }}</h3>
+            <h3>
+                {{ application.activity.title }}
+            </h3>
 
             <div class="meta">
-                카테고리: {{ application.activity.get_category_display }}
+                카테고리:
+                {{ application.activity.get_category_display }}
             </div>
 
             <div class="meta">
-                희망 활동 날짜: {{ application.preferred_date|date:"Y-m-d" }}
+                희망 활동 날짜:
+                {{ application.preferred_date|date:"Y-m-d" }}
             </div>
 
             <div class="meta">
-                신청자: {{ application.name }}
+                신청자:
+                {{ application.name }}
             </div>
 
             <div class="meta">
-                신청일: {{ application.created_at|date:"Y-m-d H:i" }}
+                신청일:
+                {{ application.created_at|date:"Y-m-d H:i" }}
             </div>
 
-            <span class="badge">{{ application.get_status_display }}</span>
+            <span class="badge">
+                {{ application.get_status_display }}
+            </span>
 
             <br>
 
@@ -115,6 +157,7 @@
                 공고 다시 보기
             </a>
         </div>
+
     {% empty %}
         <div class="empty">
             아직 참여한 활동이 없어요.<br>

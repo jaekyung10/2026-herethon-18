@@ -1,3 +1,5 @@
+<!-- counseling/templates/counseling/counselor_detail.html -->
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -10,6 +12,37 @@
       max-width: 520px;
       margin: 0 auto;
       padding: 24px;
+    }
+
+    .page-header {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .back-link {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      color: #333333;
+      font-size: 36px;
+      line-height: 1;
+      text-decoration: none;
     }
 
     .report-area {
@@ -100,8 +133,6 @@
       border-radius: 8px;
       margin-bottom: 12px;
     }
-
-    /* 신고 모달 */
 
     .modal-overlay {
       display: none;
@@ -222,6 +253,18 @@
 </head>
 
 <body>
+  <div class="page-header">
+    <a
+      href="{% url 'counseling:counselor_list' %}"
+      class="back-link"
+      aria-label="상담사 목록으로 돌아가기"
+    >
+      ‹
+    </a>
+
+    <h1>상담</h1>
+  </div>
+
   {% if messages %}
     {% for message in messages %}
       <p class="message">{{ message }}</p>

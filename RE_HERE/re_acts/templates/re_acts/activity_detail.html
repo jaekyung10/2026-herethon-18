@@ -1,3 +1,5 @@
+<!-- re_acts/templates/re_acts/activity_detail.html -->
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -13,15 +15,37 @@
             background-color: #fff;
         }
 
-        .header {
-            text-align: center;
+        .page-header {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
             margin-bottom: 24px;
         }
 
+        .header {
+            text-align: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
         .back-link {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
             text-decoration: none;
             color: #333;
-            font-size: 24px;
+            font-size: 36px;
+            line-height: 1;
         }
 
         .title-row {
@@ -140,12 +164,18 @@
 </head>
 
 <body>
-    <a href="{% url 're_acts:activity_list' %}" class="back-link">
-        ‹
-    </a>
+    <div class="page-header">
+        <a
+            href="{% url 're_acts:activity_list' %}"
+            class="back-link"
+            aria-label="활동 목록으로 돌아가기"
+        >
+            ‹
+        </a>
 
-    <div class="header">
-        <h2>활동</h2>
+        <div class="header">
+            <h2>활동</h2>
+        </div>
     </div>
 
     {% if messages %}
