@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>루틴 추가하기</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/routine-add.css">
+</head>
+
+<body>
+    <main class="routine-list-page">
+
+        <section class="routine-modal" aria-labelledby="routineModalTitle">
+            <header class="routine-modal__header">
+                <h1 id="routineModalTitle">루틴 추가</h1>
+
+                <a href="home.html" class="routine-modal__close" aria-label="홈 화면으로 돌아가기">
+                    <img src="../assets/img/Close_square.svg" alt="" class="routine-modal__close-icon">
+                </a>
+            </header>
+
+            <div class="routine-modal__divider"></div>
+
+            <div class="routine-modal__list">
+                <button type="button" class="routine-option"></button>
+
+                <button type="button" class="routine-option"></button>
+
+                <button type="button" class="routine-option"></button>
+
+                <button type="button" class="routine-option routine-option--selected">
+                    <span class="routine-option__icon">🥛</span>
+
+                    <span class="routine-option__text">
+                        11시 따뜻한 우유 한 잔 마시기
+                    </span>
+                </button>
+
+                <button type="button" class="routine-option"></button>
+            </div>
+
+            <a href="home.html" class="routine-modal__submit">
+                완료
+            </a>
+        </section>
+
+    </main>
+</body>
+
+</html>

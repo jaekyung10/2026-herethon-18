@@ -158,7 +158,8 @@ body {
 }
 
 .info-title {
-    font-size: 16px;
+    margin-top: -8px;
+    font-size: 18px;
     font-weight: 600;
     color: #000;
 }
@@ -166,13 +167,21 @@ body {
 .info-text {
     font-size: 8px;
     color: #000;
-    margin-top: 6px;
+    margin-top: 0px;
+    margin-bottom: -12px;
 }
 
 .input-container {
     display: flex;
     flex-direction: column;
     gap: 4px;
+}
+
+.name-input {
+    margin-top: -8px;
+    width: auto;
+    padding: 4px auto;
+    border-radius: 20px;
 }
 
 .phone-row {
@@ -193,8 +202,8 @@ body {
 }
 
 .number-check-alert {
-    margin-top: 0px;
-    margin-bottom: 4px;
+    margin-top: -4px;
+    margin-bottom: -4px;
     margin-left: 4px;
     text-align: left;
 }
