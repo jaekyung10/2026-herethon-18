@@ -8,25 +8,40 @@
 
 <h1>감정 태깅</h1>
 
-<form method="post">
-    {% csrf_token %}
+<a href="{% url 'routines:routine_today' %}">뒤로가기</a>
 
-    {% for emotion in emotions %}
-        <label>
+{% if is_unlocked %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for emotion in emotions %}
             <input
-                type="checkbox"
-                name="emotions"
-                value="{{ emotion.id }}"
-            >
-            {{ emotion.name }}
-        </label>
-        <br>
+            type="checkbox"
+            name="emotions"
+            value="{{ emotion.id }}"
+        >
     {% endfor %}
 
-    <button type="submit">
-        완료
-    </button>
-</form>
+        <button type="submit">
+            완료
+        </button>
+    </form>
+
+{% else %}
+
+    <p>
+        루틴의 80% 이상을<br>
+        달성하면 작성할 수 있어요.
+    </p>
+
+    <div>
+        현재 달성률<br>
+        <strong>{{ achievement_rate }}%</strong>
+    </div>
+
+{% endif %}
+
 
 </body>
 </html>

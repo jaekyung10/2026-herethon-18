@@ -2,6 +2,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.views.decorators.http import require_POST
+from datetime import timedelta
 
 from .forms import RoutineForm
 from .models import (
@@ -234,11 +236,17 @@ def emotion_tagging(request):
 
     # 루틴 달성률이 80% 미만이면 감정 태깅 불가능
     if achievement_rate < 80:
-        messages.error(
+        return render(
             request,
-            "루틴 달성률이 80% 이상일 때 감정을 기록할 수 있어요.",
+            "routines/emotion_tagging.html",
+            {
+                "today": today,
+                "achievement_rate": achievement_rate,
+                "is_unlocked": False,
+                "emotions": [],
+                "selected_ids": [],
+            },
         )
-        return redirect("routines:routine_today")
 
     # 오늘 이미 감정 태깅을 했다면 결과 화면으로 이동
     existing_tag = EmotionTag.objects.filter(
@@ -342,6 +350,7 @@ def emotion_tagging(request):
         "emotions": emotions,
         "achievement_rate": achievement_rate,
         "selected_ids": [],
+        "is_unlocked": True,
     }
 
     return render(
@@ -372,5 +381,66 @@ def emotion_result(request, emotion_tag_id):
     return render(
         request,
         "routines/emotion_result.html",
+        context,
+    )
+
+@login_required
+@require_POST
+def routine_toggle(request, routine_id):
+    today = timezone.localdate()
+
+    routine = get_object_or_404(
+        Routine,
+        id=routine_id,
+        user=request.user,
+        is_active=True,
+    )
+
+    record, _ = RoutineRecord.objects.get_or_create(
+        routine=routine,
+        date=today,
+    )
+
+    record.is_completed = not record.is_completed
+    record.save(update_fields=["is_completed"])
+
+    return redirect("routines:routine_list")
+
+@login_required
+def weekly_bandage_collection(request):
+    today = timezone.localdate()
+
+    # 이번 주 월요일
+    current_week_start = today - timedelta(
+        days=today.weekday()
+    )
+
+    # 지난주 월요일 ~ 일요일
+    previous_week_start = current_week_start - timedelta(days=7)
+    previous_week_end = current_week_start - timedelta(days=1)
+
+    emotion_tags = (
+        EmotionTag.objects.filter(
+            user=request.user,
+            date__range=(
+                previous_week_start,
+                previous_week_end,
+            ),
+        )
+        .select_related("bandage")
+        .prefetch_related("emotions")
+        .order_by("date")
+    )
+
+    context = {
+        "week_start": previous_week_start,
+        "week_end": previous_week_end,
+        "emotion_tags": emotion_tags,
+        "bandage_count": emotion_tags.count(),
+    }
+
+    return render(
+        request,
+        "routines/weekly_bandage_collection.html",
         context,
     )

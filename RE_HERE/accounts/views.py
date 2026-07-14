@@ -3,9 +3,13 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.db import transaction
+from django.utils import timezone
 
 from .forms import SignUpForm, LoginForm
 from .models import UserProfile
+from counseling.models import CounselorFavorite
+from re_acts.models import ReActFavorite
 
 
 def index(request):
@@ -20,24 +24,46 @@ def signup(request):
         if form.is_valid():
             phone_number = form.cleaned_data["phone_number"]
             password = form.cleaned_data["password"]
+            username = form.cleaned_data["username"]
 
-            if User.objects.filter(username=phone_number).exists():
+            if User.objects.filter(username=username).exists():
+                form.add_error(
+                    "username",
+                    "이미 사용 중인 아이디입니다.",
+                )
+
+            elif UserProfile.objects.filter(
+                phone_number=phone_number
+            ).exists():
                 form.add_error(
                     "phone_number",
                     "이미 가입된 전화번호입니다.",
                 )
-            else:
-                user = User.objects.create_user(
-                    username=phone_number,
-                    password=password,
-                )
 
+            else:
+                with transaction.atomic():
+                    user = User.objects.create_user(
+                        username=username,
+                        password=password,
+                    )
+
+                    UserProfile.objects.create(
+                        user=user,
+                        phone_number=phone_number,
+                    )
+
+                # 회원 생성에 성공한 경우에만 세션 저장 및 온보딩 이동
                 request.session["onboarding_user_id"] = user.id
                 return redirect("accounts:onboarding1")
+
     else:
         form = SignUpForm()
 
-    return render(request, "accounts/signup.html", {"form": form})
+    return render(
+        request,
+        "accounts/signup.html",
+        {"form": form},
+    )
 
 
 def get_onboarding_user(request):
@@ -49,14 +75,14 @@ def get_onboarding_user(request):
     return User.objects.filter(id=user_id).first()
 
 
-#온보딩1
+# 온보딩 1
 def onboarding1(request):
     user = get_onboarding_user(request)
 
     if user is None:
         return redirect("accounts:signup")
 
-    profile, _ = UserProfile.objects.get_or_create(user=user)
+    profile = UserProfile.objects.get(user=user)
 
     if request.method == "POST":
         answer = request.POST.get("answer")
@@ -79,18 +105,20 @@ def onboarding1(request):
     return render(
         request,
         "accounts/onboarding1.html",
-        {"selected_answer": profile.question1},
+        {
+            "selected_answer": profile.question1,
+        },
     )
 
 
-#온보딩2
+# 온보딩 2
 def onboarding2(request):
     user = get_onboarding_user(request)
 
     if user is None:
         return redirect("accounts:signup")
 
-    profile, _ = UserProfile.objects.get_or_create(user=user)
+    profile = UserProfile.objects.get(user=user)
 
     if profile.question1 is None:
         return redirect("accounts:onboarding1")
@@ -116,17 +144,20 @@ def onboarding2(request):
     return render(
         request,
         "accounts/onboarding2.html",
-        {"selected_answer": profile.question2},
+        {
+            "selected_answer": profile.question2,
+        },
     )
 
-#온보딩3
+
+# 온보딩 3
 def onboarding3(request):
     user = get_onboarding_user(request)
 
     if user is None:
         return redirect("accounts:signup")
 
-    profile, _ = UserProfile.objects.get_or_create(user=user)
+    profile = UserProfile.objects.get(user=user)
 
     if profile.question1 is None:
         return redirect("accounts:onboarding1")
@@ -156,11 +187,13 @@ def onboarding3(request):
     return render(
         request,
         "accounts/onboarding3.html",
-        {"selected_answer": profile.question3},
+        {
+            "selected_answer": profile.question3,
+        },
     )
 
 
-#회원가입 & 온보딩 완료 후
+# 회원가입 및 온보딩 완료 후
 def signup_complete(request):
     user = get_onboarding_user(request)
 
@@ -175,7 +208,10 @@ def signup_complete(request):
     if profile.question2 is None:
         return redirect("accounts:onboarding2")
 
-    if profile.question3 is None or not profile.is_onboarding_completed:
+    if (
+        profile.question3 is None
+        or not profile.is_onboarding_completed
+    ):
         return redirect("accounts:onboarding3")
 
     if request.method == "POST":
@@ -183,7 +219,10 @@ def signup_complete(request):
         request.session.pop("onboarding_user_id", None)
         return redirect("accounts:index")
 
-    return render(request, "accounts/signup_complete.html")
+    return render(
+        request,
+        "accounts/signup_complete.html",
+    )
 
 
 # 로그인
@@ -195,28 +234,140 @@ def login_view(request):
             phone_number = form.cleaned_data["phone_number"]
             password = form.cleaned_data["password"]
 
-            user = authenticate(
-                request,
-                username=phone_number,
-                password=password,
-            )
+            try:
+                profile = UserProfile.objects.get(
+                    phone_number=phone_number
+                )
 
-            if user is not None:
-                auth_login(request, user)
-                return redirect("dashboard:dashboard")
+            except UserProfile.DoesNotExist:
+                form.add_error(
+                    None,
+                    "전화번호 또는 비밀번호가 올바르지 않습니다.",
+                )
 
-            form.add_error(
-                None, "전화번호 또는 비밀번호가 올바르지 않습니다.",
-            )
+            else:
+                user = authenticate(
+                    request,
+                    username=profile.user.username,
+                    password=password,
+                )
+
+                if user is not None:
+                    auth_login(request, user)
+                    return redirect("dashboard:dashboard")
+
+                form.add_error(
+                    None,
+                    "전화번호 또는 비밀번호가 올바르지 않습니다.",
+                )
+
     else:
         form = LoginForm()
 
-    return render(request, "accounts/login.html", {"form": form})
-
-
+    return render(
+        request,
+        "accounts/login.html",
+        {
+            "form": form,
+        },
+    )
 
 
 @login_required
 def logout_view(request):
     auth_logout(request)
     return redirect("accounts:login")
+
+
+@login_required
+def mypage(request):
+    """
+    마이페이지 메인
+    """
+
+    user = request.user
+
+    # 가입 당일을 1일째로 계산
+    joined_date = timezone.localtime(
+        user.date_joined
+    ).date()
+    today = timezone.localdate()
+    usage_days = (today - joined_date).days + 1
+
+    # 사용자 이름 표시
+    display_name = (
+        user.get_full_name()
+        or getattr(user, "name", "")
+        or user.username
+    )
+
+    context = {
+        "display_name": display_name,
+        "usage_days": usage_days,
+    }
+
+    return render(
+        request,
+        "accounts/mypage.html",
+        context,
+    )
+
+
+@login_required
+def favorite_activity_list(request):
+    """
+    현재 사용자가 찜한 연대활동 목록
+    """
+
+    favorites = (
+        ReActFavorite.objects
+        .filter(user=request.user)
+        .select_related("activity")
+        .order_by("-created_at")
+    )
+
+    context = {
+        "favorites": favorites,
+    }
+
+    return render(
+        request,
+        "accounts/favorite_activities.html",
+        context,
+    )
+
+
+@login_required
+def favorite_counselor_list(request):
+    """
+    현재 사용자가 찜한 상담사 목록
+    """
+
+    favorites = (
+        CounselorFavorite.objects
+        .filter(user=request.user)
+        .select_related("counselor")
+        .order_by("-created_at")
+    )
+
+    context = {
+        "favorites": favorites,
+    }
+
+    return render(
+        request,
+        "accounts/favorite_counselors.html",
+        context,
+    )
+
+
+@login_required
+def support_guide(request):
+    """
+    상담소 및 지원기관 안내
+    """
+
+    return render(
+        request,
+        "accounts/support_guide.html",
+    )

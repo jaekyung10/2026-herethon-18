@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/mypage.css">
+    <title>마이페이지</title>
+</head>
+<body>
+    <div class="main-container">
+
+        <!-- 뒤로가기: 다른 페이지(감정탭 등)와 동일하게 top:24px / left:8px 고정 위치 -->
+        <button type="button" class="back-button" id="backBtn" aria-label="뒤로가기">
+            <img src="../assets/img/back.svg" alt="" width="20" height="20">
+        </button>
+
+        <!-- 상단 헤더 -->
+        <header class="page-header">
+            <h1 class="page-title">마이페이지</h1>
+        </header>
+
+        <!-- 프로필 영역 + 찜 버튼: 좌우 끝까지 채우는 배경 카드 (content 바깥에 배치) -->
+        <div class="profile-card">
+            <!-- 프로필 영역 -->
+            <section class="profile-section">
+                <button type="button" class="avatar-btn" id="avatarBtn" aria-label="프로필 사진 변경">
+                    <img class="avatar-img hidden" id="avatarImg" alt="">
+                    <span class="avatar-placeholder" id="avatarPlaceholder"></span>
+                </button>
+
+                <div class="name-row">
+                    <p class="profile-name" id="profileName">&nbsp;</p>
+                </div>
+
+                <div class="utility-row">
+                    <button type="button" class="icon-btn settings-btn" id="settingsBtn" aria-label="설정">
+                        <img src="../assets/img/settings.svg" alt="" width="20" height="20">
+                    </button>
+
+                    <!-- 설정 팝오버: 로그아웃 -->
+                    <div class="popover hidden" id="settingsPopover">
+                        <button type="button" class="popover-item" id="editProfileBtn">프로필 수정</button>
+                        <button type="button" class="popover-item popover-item-danger" id="logoutBtn">로그아웃</button>
+                    </div>
+
+                    <button type="button" class="withdraw-link" id="withdrawBtn">탈퇴하기</button>
+                </div>
+
+                <!-- 마이페이지-5: 어플 사용일자 계산 -->
+                <div class="streak-badge" id="streakBadge">
+                    <span class="streak-emoji" aria-hidden="true">🩹</span>
+                    <span id="streakText">함께한 시간을 세는 중이에요...</span>
+                </div>
+            </section>
+
+            <!-- 마이페이지-1: 활동 요약(찜한 활동/상담사) -->
+            <section class="wish-row">
+                <a class="wish-card" href="wishlist.html?type=activity" id="wishActivityCard">
+                    <span class="wish-label">찜한 활동</span>
+                    <span class="wish-heart" aria-hidden="true">
+                        <img src="../assets/img/favorite.svg" alt="" width="16" height="16">
+                    </span>
+                </a>
+                <a class="wish-card" href="wishlist.html?type=counselor" id="wishCounselorCard">
+                    <span class="wish-label">찜한 상담사</span>
+                    <span class="wish-heart" aria-hidden="true">
+                        <img src="../assets/img/favorite.svg" alt="" width="16" height="16">
+                    </span>
+                </a>
+            </section>
+        </div>
+
+        <main class="content">
+            <!-- 도움말 -->
+            <section class="help-section">
+                <h2 class="section-title">도움말</h2>
+                <ul class="help-list" id="helpList">
+                    <!-- 마이페이지-2: 상담소/지원기관 -> 실제 웹사이트로 다이렉트 연결 -->
+                    <li>
+                        <a class="help-item" href="https://www.mentalhealth.go.kr" target="_blank" rel="noopener" data-help="center">
+                            <span>상담소 바로가기</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="help-item" href="https://www.women1366.kr" target="_blank" rel="noopener" data-help="org">
+                            <span>지원 기관 바로가기</span>
+                        </a>
+                    </li>
+                    <!-- 마이페이지-3 -->
+                    <li>
+                        <a class="help-item" href="tel:1366" data-help="emergency-call">
+                            <span>여성 긴급전화 바로가기</span>
+                        </a>
+                    </li>
+                    <!-- 마이페이지-4 -->
+                    <li>
+                        <a class="help-item" href="https://www.mogef.go.kr" target="_blank" rel="noopener" data-help="gov-site">
+                            <span>정부 안내 홈페이지 바로가기</span>
+                        </a>
+                    </li>
+                    <li>
+                        <button type="button" class="help-item" id="feedbackBtn">
+                            <span>서비스에 대한 의견 남기기</span>
+                        </button>
+                    </li>
+                    <!-- FAQ 아코디언 -->
+                    <li class="faq-item">
+                        <button type="button" class="help-item faq-toggle" data-faq="what">
+                            <span>어떤 서비스인가요?</span>
+                        </button>
+                        <p class="faq-answer hidden" id="faq-what">
+                            마음이 지치는 날, 감정을 기록하고 작은 루틴을 쌓으며 회복해가는 셀프케어 서비스예요.
+                            혼자 힘들 땐 상담사·지원기관과도 연결해드려요.
+                        </p>
+                    </li>
+                    <li class="faq-item">
+                        <button type="button" class="help-item faq-toggle" data-faq="withdraw-data">
+                            <span>탈퇴 후에도 정보가 남나요?</span>
+                        </button>
+                        <p class="faq-answer hidden" id="faq-withdraw-data">
+                            아니요. 탈퇴 시 회원가입 시 입력한 정보와 서비스 이용 기록은 모두 함께 삭제되며 복구되지 않아요.
+                        </p>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- 하단 네비게이션 -->
+        <nav class="bottom-navigation" aria-label="주요 메뉴">
+
+          <a href="./emotion.html" class="nav-item">
+            <img
+              src="../assets/img/Favorite_fill.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">감정</span>
+          </a>
+
+          <a href="./react.html" class="nav-item">
+            <img
+              src="../assets/img/react-icon.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">활동</span>
+          </a>
+
+          <a href="./routine.html" class="nav-item nav-main-item">
+            <span class="nav-main-circle">
+              <img
+                src="../assets/img/time_progress-icon.png"
+                alt=""
+                class="nav-main-icon"
+              />
+            </span>
+            <span class="nav-label">루틴</span>
+          </a>
+
+          <a href="../../counseling/html/counseling.html" class="nav-item">
+            <img
+              src="../assets/img/counseling-icon.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">상담</span>
+          </a>
+
+          <a href="./mypage.html" class="nav-item active">
+            <img
+              src="../assets/img/profile-icon.svg"
+              alt=""
+              class="nav-icon"
+            />
+            <span class="nav-label">마이</span>
+          </a>
+
+        </nav>
+    </div>
+
+    <!-- 탈퇴 확인 모달 -->
+    <div class="modal-overlay hidden" id="withdrawModal">
+        <div class="modal-card">
+            <p class="modal-title">정말 탈퇴하시겠어요?</p>
+            <p class="modal-desc">탈퇴 시 계정과 이용 기록이 모두 삭제되며 복구할 수 없어요.</p>
+            <div class="modal-btn-row">
+                <button type="button" class="btn modal-btn-cancel" id="withdrawCancelBtn">취소</button>
+                <button type="button" class="btn modal-btn-confirm" id="withdrawConfirmBtn">탈퇴하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 의견 남기기 모달 -->
+    <div class="modal-overlay hidden" id="feedbackModal">
+        <div class="modal-card">
+            <p class="modal-title">서비스에 대한 의견을 남겨주세요</p>
+            <textarea class="feedback-textarea" id="feedbackTextarea" placeholder="불편했던 점이나 바라는 점을 자유롭게 적어주세요"></textarea>
+            <div class="modal-btn-row">
+                <button type="button" class="btn modal-btn-cancel" id="feedbackCancelBtn">취소</button>
+                <button type="button" class="btn modal-btn-confirm" id="feedbackSubmitBtn">보내기</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="../js/mypage.js"></script>
+</body>
+</html>

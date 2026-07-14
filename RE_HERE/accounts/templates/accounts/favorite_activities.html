@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>찜한 활동</title>
+</head>
+
+<body>
+    <header>
+        <button
+            type="button"
+            onclick="history.back();"
+        >
+            뒤로가기
+        </button>
+
+        <h1>찜한 활동</h1>
+    </header>
+
+    <main>
+        {% for favorite in favorites %}
+            <article class="activity-card">
+                <h2>
+                    {{ favorite.activity.title }}
+                </h2>
+
+                <!-- 실제 상세 URL 구조에 맞게 조절 -->
+                <a
+                    href="{% url 're_acts:activity_detail' favorite.activity.id %}"
+                >
+                    자세히 보기
+                </a>
+
+                <!-- 현재 페이지에서 찜 해제 -->
+                <form
+                    method="post"
+                    action="{% url 're_acts:toggle_favorite' favorite.activity.id %}"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    <button type="submit">
+                        ♥ 찜 해제
+                    </button>
+                </form>
+            </article>
+        {% empty %}
+            <section class="empty-state">
+                <p>아직 찜한 활동이 없어요.</p>
+
+                <a href="{% url 're_acts:activity_list' %}">
+                    조금 더 찾아보러 가기
+                </a>
+            </section>
+        {% endfor %}
+    </main>
+</body>
+</html>

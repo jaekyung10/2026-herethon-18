@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="../css/signup.css">
+    <link rel="stylesheet" href="../css/common.css">
+    <title>회원가입 페이지</title>
+</head>
+<body>
+    <div class="main-container">
+        <form class="signup-container card" id="signupForm" novalidate>
+            <div class="info-container">
+                <p class="info-title">가입을 위해 필요한 정보를 입력해주세요</p>
+                <p class="info-text">
+                    가입 시 사용된 개인 정보는 탈퇴와 함께 폐기 처분 됩니다.
+                </p>
+            </div>
+
+            <div class="input-container">
+                <div class="phone-row">
+                    <input
+                        class="field phone-number-input"
+                        id="phoneInput"
+                        type="tel"
+                        inputmode="numeric"
+                        placeholder="전화번호"
+                        autocomplete="off"
+                    >
+                    <button type="button" class="btn btn-secondary duplicate-check-button" id="duplicateCheckBtn">
+                        중복확인 하기
+                    </button>
+                </div>
+                <p class="helper-text number-check-alert" id="phoneHelper">
+                    * 전화번호 중복 여부를 확인해주세요.
+                </p>
+
+                <input
+                    class="field password-input"
+                    id="passwordInput"
+                    type="password"
+                    placeholder="비밀번호"
+                    autocomplete="new-password"
+                >
+            </div>
+        </form>
+
+        <div class="submit-row">
+            <button type="button" class="btn btn-primary signup-button" id="submitBtn" disabled>완료</button>
+        </div>
+    </div>
+
+    <!-- sign-1 예외처리: 필수 입력 누락 / 중복 전화번호 안내 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- sign-1: 정보 저장 성공 -> 온보딩 이동 전 전환 화면 (최종 가입완료 안내는 onboarding.html에서 처리) -->
+    <div class="overlay hidden" id="successOverlay"></div>
+
+    <script src="../js/signup.js"></script>
+</body>
+</html>
