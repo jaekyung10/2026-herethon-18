@@ -1,0 +1,83 @@
+{% extends "manager_dashboard/base.html" %}
+
+{% block title %}
+  상담사 신고 관리
+{% endblock %}
+
+{% block content %}
+  <h2>상담사 신고 관리</h2>
+
+  <div style="margin-bottom: 20px;">
+    <a
+      href="{% url 'manager_dashboard:report_list' %}"
+      class="button secondary"
+    >
+      전체
+    </a>
+
+    {% for value, label in report_status_choices %}
+      <a
+        href="?status={{ value }}"
+        class="button secondary"
+      >
+        {{ label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>상담사</th>
+        <th>신고자</th>
+        <th>신고 사유</th>
+        <th>프로필</th>
+        <th>처리 상태</th>
+        <th>접수 일시</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for report in reports %}
+        <tr>
+          <td>{{ report.id }}</td>
+
+          <td>
+            <a
+              href="{% url 'manager_dashboard:report_detail' report.id %}"
+            >
+              {{ report.counselor.name }}
+            </a>
+          </td>
+
+          <td>
+            {{ report.reporter|default:"탈퇴한 사용자" }}
+          </td>
+
+          <td>{{ report.get_reason_display }}</td>
+
+          <td>
+            {% if report.counselor.is_active %}
+              공개
+            {% else %}
+              비공개
+            {% endif %}
+          </td>
+
+          <td>{{ report.get_status_display }}</td>
+
+          <td>
+            {{ report.created_at|date:"Y-m-d H:i" }}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7">
+            조건에 해당하는 신고가 없습니다.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

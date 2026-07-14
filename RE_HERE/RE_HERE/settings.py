@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'counseling',
     're_acts',
     'dashboard',
+    "manager_dashboard",
 ]
 
 LOGIN_URL = "accounts:login"

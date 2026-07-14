@@ -1,0 +1,136 @@
+{% extends "manager_dashboard/base.html" %}
+
+{% block title %}
+  신고 상세
+{% endblock %}
+
+{% block content %}
+  <h2>신고 상세</h2>
+
+  <div class="card">
+    <p>
+      <strong>신고 대상:</strong>
+      {{ report.counselor.name }} 상담사
+    </p>
+
+    <p>
+      <strong>신고자:</strong>
+      {{ report.reporter|default:"탈퇴한 사용자" }}
+    </p>
+
+    <p>
+      <strong>신고 사유:</strong>
+      {{ report.get_reason_display }}
+    </p>
+
+    <p>
+      <strong>상세 내용:</strong>
+    </p>
+
+    <div
+      style="
+        padding: 16px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+        white-space: pre-wrap;
+      "
+    >{{ report.detail|default:"상세 내용 없음" }}</div>
+
+    <p>
+      <strong>접수 일시:</strong>
+      {{ report.created_at|date:"Y-m-d H:i" }}
+    </p>
+
+    <p>
+      <strong>신고 상태:</strong>
+      {{ report.get_status_display }}
+    </p>
+
+    <p>
+      <strong>상담사 프로필 상태:</strong>
+
+      {% if report.counselor.is_active %}
+        공개
+      {% else %}
+        비공개
+      {% endif %}
+    </p>
+  </div>
+
+  {% if report.status == "pending" %}
+    <div class="card" style="margin-top: 20px;">
+      <h3>신고 처리</h3>
+
+      <form
+        method="post"
+        action="{% url 'manager_dashboard:resolve_report' report.id %}"
+      >
+        {% csrf_token %}
+
+        <label for="resolve-note">
+          관리자 처리 메모
+        </label>
+
+        <textarea
+          id="resolve-note"
+          name="admin_note"
+          rows="4"
+          style="width: 100%; margin: 10px 0 16px;"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="button danger"
+          onclick="return confirm('상담사 프로필을 비공개 처리하시겠습니까?');"
+        >
+          프로필 비공개 및 조치 완료
+        </button>
+      </form>
+
+      <hr style="margin: 24px 0;">
+
+      <form
+        method="post"
+        action="{% url 'manager_dashboard:dismiss_report' report.id %}"
+      >
+        {% csrf_token %}
+
+        <label for="dismiss-note">
+          반려 사유
+        </label>
+
+        <textarea
+          id="dismiss-note"
+          name="admin_note"
+          rows="4"
+          style="width: 100%; margin: 10px 0 16px;"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="button secondary"
+          onclick="return confirm('신고를 반려 처리하시겠습니까?');"
+        >
+          신고 반려
+        </button>
+      </form>
+    </div>
+  {% else %}
+    <div class="card" style="margin-top: 20px;">
+      <p>
+        <strong>처리 관리자:</strong>
+        {{ report.processed_by|default:"확인 불가" }}
+      </p>
+
+      <p>
+        <strong>처리 일시:</strong>
+        {{ report.processed_at|date:"Y-m-d H:i" }}
+      </p>
+
+      <p>
+        <strong>관리자 메모:</strong>
+        {{ report.admin_note|default:"없음" }}
+      </p>
+    </div>
+  {% endif %}
+{% endblock %}
