@@ -372,7 +372,7 @@ img {
 
 .result-label {
     font-size: 13px;
-    color: var(--ink-500);
+    color: var(--ink-900);
     text-align: center;
 }
 
@@ -390,10 +390,43 @@ img {
     background-color: var(--surface-200);
     border-radius: 20px;
     padding: 20px;
+    margin-bottom: 48px;
     text-align: center;
     font-size: 13px;
     line-height: 1.7;
     color: var(--ink-700);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    white-space: pre-line; /* description 문자열 안의 \n 줄바꿈을 그대로 살려서 렌더링 */
+}
+
+/* 반창고 결과 화면 배경: 온보딩(.overlay)/게이트(.gate-overlay)와 동일한 형식의
+   화면(390px 프레임) 정중앙 원형 그라디언트. 톤만 하늘색 계열로 교체 */
+.result-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* 뒤로가기 버튼(z-index:5)보다 아래에 두어 클릭이 가려지지 않도록 함 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle 120px at 50% 35%, #D1EDFF 0%, #D1EDFF 10%, #F6F6F6 100%);
+    animation: fade-in 0.3s ease;
+}
+
+.bandage.bandage--photo {
+    width: auto;
+    height: auto;
+    max-width: 320px;
+    margin-bottom: 24px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.18));
+    transform: none;
+}
+
+.bandage.bandage--photo::after {
+    content: none;
 }
 
 /* =====================================================
