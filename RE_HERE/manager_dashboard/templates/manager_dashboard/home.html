@@ -1,0 +1,88 @@
+{% extends "manager_dashboard/base.html" %}
+
+{% block title %}
+  관리자 대시보드
+{% endblock %}
+
+{% block content %}
+  <h2>관리자 대시보드</h2>
+
+  <div
+    style="
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    "
+  >
+    <div class="card">
+      <h3>처리 대기 신고</h3>
+      <strong>{{ pending_report_count }}건</strong>
+    </div>
+
+    <div class="card">
+      <h3>조치 완료 신고</h3>
+      <strong>{{ resolved_report_count }}건</strong>
+    </div>
+
+    <div class="card">
+      <h3>비공개 상담사</h3>
+      <strong>{{ hidden_counselor_count }}명</strong>
+    </div>
+
+    <div class="card">
+      <h3>전체 사용자</h3>
+      <strong>{{ total_user_count }}명</strong>
+    </div>
+  </div>
+
+  <h3>최근 접수된 신고</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>상담사</th>
+        <th>신고자</th>
+        <th>사유</th>
+        <th>상태</th>
+        <th>접수일</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for report in recent_reports %}
+        <tr>
+          <td>
+            <a
+              href="{% url 'manager_dashboard:report_detail' report.id %}"
+            >
+              {{ report.counselor.name }}
+            </a>
+          </td>
+
+          <td>
+            {{ report.reporter|default:"탈퇴한 사용자" }}
+          </td>
+
+          <td>
+            {{ report.get_reason_display }}
+          </td>
+
+          <td>
+            {{ report.get_status_display }}
+          </td>
+
+          <td>
+            {{ report.created_at|date:"Y-m-d H:i" }}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5">
+            접수된 신고가 없습니다.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

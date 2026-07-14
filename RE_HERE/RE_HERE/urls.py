@@ -22,6 +22,7 @@ from accounts import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("manager/", include("manager_dashboard.urls"),),
     path("", include("accounts.urls")),
     path("counseling/", include("counseling.urls")),
     path("re-acts/", include("re_acts.urls")),

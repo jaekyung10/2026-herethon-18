@@ -1,3 +1,5 @@
+<!-- counseling/templates/counseling/counselor_list.html -->
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -10,6 +12,36 @@
       max-width: 720px;
       margin: 0 auto;
       padding: 24px;
+    }
+
+    .page-header {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      text-align: center;
+    }
+
+    .back-link {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      color: #333333;
+      font-size: 36px;
+      line-height: 1;
+      text-decoration: none;
     }
 
     .filter-group {
@@ -94,7 +126,17 @@
 </head>
 
 <body>
-  <h1>상담사 선택</h1>
+  <div class="page-header">
+    <a
+        href="{% url 'dashboard:dashboard' %}"
+        class="back-link"
+        aria-label="홈 대시보드로 돌아가기"
+    >
+        ‹
+    </a>
+
+    <h1>상담사 선택</h1>
+  </div>
 
   <p>
     자신의 마음을 편안하게 털어놓아보면,

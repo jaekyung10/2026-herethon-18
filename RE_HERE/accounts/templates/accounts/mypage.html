@@ -1,3 +1,5 @@
+<!-- accounts/templates/accounts/mypage.html -->
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -9,22 +11,128 @@
         content="width=device-width, initial-scale=1.0"
     >
     <title>마이페이지</title>
+
+    <style>
+        body {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        .page-header {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .back-link {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            color: #333333;
+            font-size: 36px;
+            line-height: 1;
+            text-decoration: none;
+        }
+
+        .profile-section {
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background-color: #dddddd;
+        }
+
+        .profile-section h2 {
+            margin: 0 0 12px;
+        }
+
+        .usage-days {
+            color: #555555;
+        }
+
+        .favorite-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .favorite-card {
+            display: flex;
+            flex: 1;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            padding: 18px;
+            border-radius: 14px;
+            background-color: #ffffff;
+            color: #333333;
+            text-decoration: none;
+        }
+
+        .help-section {
+            padding: 20px;
+            border-radius: 16px;
+            background-color: #ffffff;
+        }
+
+        .help-section h2 {
+            margin-top: 0;
+        }
+
+        .help-section a {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeeee;
+            color: #333333;
+            text-decoration: none;
+        }
+
+        .help-section a:last-child {
+            border-bottom: none;
+        }
+    </style>
 </head>
 
 <body>
-    <header>
-        <button
-            type="button"
-            onclick="history.back();"
+    <header class="page-header">
+        <a
+            href="{% url 'dashboard:dashboard' %}"
+            class="back-link"
+            aria-label="홈 대시보드로 돌아가기"
         >
-            뒤로가기
-        </button>
+            ‹
+        </a>
 
         <h1>마이페이지</h1>
     </header>
 
     <main>
-        <!-- 프로필 -->
         <section class="profile-section">
             <div class="profile-image">
                 <!-- 기본 프로필 이미지는 프론트에서 연결 -->
@@ -37,7 +145,6 @@
             </div>
         </section>
 
-        <!-- 찜 목록 -->
         <section class="favorite-section">
             <a
                 href="{% url 'accounts:favorite_activity_list' %}"
@@ -56,7 +163,6 @@
             </a>
         </section>
 
-        <!-- 도움말 -->
         <section class="help-section">
             <h2>도움말</h2>
 
@@ -76,7 +182,6 @@
                 여성 긴급전화 바로가기
             </a>
 
-            <!-- 기획에서 확정한 정부 홈페이지 주소를 넣기 -->
             <a
                 href="#"
                 target="_blank"
@@ -85,7 +190,6 @@
                 정부 안내 홈페이지 바로가기
             </a>
 
-            <!-- 구글폼 등의 URL이 확정되면 주소 넣기 -->
             <a
                 href="#"
                 target="_blank"
