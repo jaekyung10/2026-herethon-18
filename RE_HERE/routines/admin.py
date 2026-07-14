@@ -1,10 +1,130 @@
 from django.contrib import admin
-from .models import (
-    RoutineRecord,
-    EmotionTag,
-)
+from .models import (RoutineRecord, EmotionTag, Routine, Emotion, Bandage, EmotionTag,)
 
-admin.site.register(RoutineRecord)
-admin.site.register(EmotionTag)
 
-# Register your models here.
+class RoutineRecordInline(admin.TabularInline):
+    """루틴 상세 페이지에서 최근 기록을 함께 확인하기 위한 인라인"""
+    model = RoutineRecord
+    extra = 0
+    fields = ("date", "is_completed", "completed_at")
+    readonly_fields = ("completed_at",)
+    ordering = ("-date",)
+
+
+@admin.register(Routine)
+class RoutineAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "user",
+        "title",
+        "start_time",
+        "order",
+        "is_active",
+        "ended_on",
+    )
+    list_filter = (
+        "is_active",
+        "start_time",
+    )
+    search_fields = (
+        "title",
+        "user__username",
+    )
+    list_select_related = ("user",)
+    list_editable = (
+        "order",
+        "is_active",
+    )
+    ordering = ("user", "start_time")
+    inlines = [RoutineRecordInline] 
+
+@admin.register(RoutineRecord)
+class RoutineRecordAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "routine",
+        "get_user",
+        "date",
+        "is_completed",
+        "completed_at",
+    )
+    list_filter = (
+        "is_completed",
+        "date",
+    )
+    search_fields = (
+        "routine__title",
+        "routine__user__username",
+    )
+    list_select_related = ("routine", "routine__user")
+    ordering = ("-date",)
+    date_hierarchy = "date"
+ 
+    @admin.display(description="사용자")
+    def get_user(self, obj):
+        return obj.routine.user
+ 
+ 
+@admin.register(Emotion)
+class EmotionAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "code",
+        "color",
+        "order",
+        "is_active",
+    )
+    list_filter = ("is_active",)
+    search_fields = (
+        "name",
+        "code",
+    )
+    list_editable = (
+        "order",
+        "is_active",
+    )
+    ordering = ("order", "id")
+
+
+@admin.register(Bandage)
+class BandageAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "combination_key",
+        "is_active",
+    )
+    list_filter = ("is_active",)
+    search_fields = (
+        "name",
+        "combination_key",
+    )
+    ordering = ("name",)
+ 
+ 
+@admin.register(EmotionTag)
+class EmotionTagAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "user",
+        "date",
+        "bandage",
+        "created_at",
+    )
+    list_filter = (
+        "date",
+        "bandage",
+    )
+    search_fields = (
+        "user__username",
+        "bandage__name",
+    )
+    list_select_related = ("user", "bandage")
+    filter_horizontal = ("emotions",)
+    ordering = ("-date",)
+    date_hierarchy = "date"
+
+
+
+

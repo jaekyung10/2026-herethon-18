@@ -148,3 +148,35 @@ class EmotionTag(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.date}"
+    
+# Box 모델은 아직 만들지 않음 (색상 로직 미정)
+# 대신 WeeklyBox만 만들어서 "이번 주 상자를 이미 열었는지" 기록만 남긴다.
+
+class WeeklyBox(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="weekly_boxes",
+    )
+    week_start = models.DateField(verbose_name="주 시작일(월요일)")
+
+    # TODO: 색상 로직 정해지면 여기에 box = models.ForeignKey(Box, ...) 추가 예정
+    color_name = models.CharField(
+        max_length=30,
+        blank=True,
+        default="",
+        verbose_name="상자 색 (임시, 미정)",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "week_start"],
+                name="unique_weekly_box_per_user_week",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.week_start}"

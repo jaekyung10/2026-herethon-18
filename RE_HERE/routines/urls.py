@@ -49,20 +49,11 @@ urlpatterns = [
     ),
 
     # 감정 태깅 결과
-    path(
-        "emotion/result/<int:emotion_tag_id>/",
-        views.emotion_result,
-        name="emotion_result",
-    ),
-
-    path(
-    "<int:routine_id>/toggle/",
-    views.routine_toggle,
-    name="routine_toggle",
-),
-path(
-    "emotion/weekly/",
-    views.weekly_bandage_collection,
-    name="weekly_bandage_collection",
-),
+    path("emotion/result/<int:emotion_tag_id>/",views.emotion_result,name="emotion_result",),
+    path("<int:routine_id>/toggle/", views.routine_toggle, name="routine_toggle",),
+    path("emotion/weekly/", views.weekly_bandage_collection, name="weekly_bandage_collection",),
+    
+    path("weekly-box/intro/", views.weekly_box_intro, name="weekly_box_intro"),
+    path("weekly-box/loading/", views.weekly_box_loading, name="weekly_box_loading"),
+    path("weekly-box/result/", views.weekly_box_result, name="weekly_box_result"),
 ]
