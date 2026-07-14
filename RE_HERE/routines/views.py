@@ -284,6 +284,7 @@ def emotion_tagging(request):
                     "emotions": emotions,
                     "achievement_rate": achievement_rate,
                     "selected_ids": [],
+                    "is_unlocked": True,
                 },
             )
 
@@ -329,6 +330,7 @@ def emotion_tagging(request):
                     "emotions": emotions,
                     "achievement_rate": achievement_rate,
                     "selected_ids": selected_ids,
+                    "is_unlocked": True,
                 },
             )
 
