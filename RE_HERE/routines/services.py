@@ -2,8 +2,9 @@ from datetime import timedelta, date
 from django.conf import settings
 from django.db.models import Q
 from django.utils import timezone
+from collections import Counter
 
-from .models import Routine, RoutineRecord, WeeklyBox
+from .models import Routine, RoutineRecord, WeeklyBox, EmotionTag
 
 def get_today():
     test_date = getattr(settings, "DEBUG_TEST_DATE", None)
@@ -103,25 +104,85 @@ def get_weekly_summary(user, reference_date=None):
     return weekly_summary
 
 def get_or_create_weekly_box(user, reference_date=None):
-    """
-    reference_date가 포함된 주(월요일 시작)의 상자를 조회하거나 생성한다.
-
-    이미 해당 주에 상자가 만들어져 있다면 그대로 반환하고,
-    없다면 새로 생성한다.
-
-    색상 결정 로직은 아직 미정이라 color_name은 빈 값으로 둔다.
-    (TODO: 이번 주 EmotionTag/Bandage 조합을 기준으로 색상을 매칭하는 로직 추가 예정)
-    """
-
     reference_date = reference_date or get_today()
 
     week_start = reference_date - timedelta(
         days=reference_date.weekday()
     )
 
-    weekly_box, _ = WeeklyBox.objects.get_or_create(
+    week_end = week_start + timedelta(days=6)
+
+    existing = WeeklyBox.objects.filter(
         user=user,
         week_start=week_start,
+    ).first()
+
+    if existing:
+        return existing
+
+    # 그 주에 태깅된 감정들의 color(hex)를 세어서 가장 많이 나온 색 계산
+    week_tags = EmotionTag.objects.filter(
+        user=user,
+        date__range=(week_start, week_end),
+    ).prefetch_related("emotions")
+
+    color_counter = Counter()
+    color_name_lookup = {}
+
+
+    for tag in week_tags:
+        for emotion in tag.emotions.all():
+            if emotion.color:
+                color_counter[emotion.color] += 1
+                if emotion.color_name:
+                    color_name_lookup[emotion.color] = emotion.color_name
+
+    if color_counter:
+        dominant_color = color_counter.most_common(1)[0][0]
+        dominant_color_name = color_name_lookup.get(dominant_color, "")
+    else:
+        dominant_color = ""
+        dominant_color_name = ""
+
+    return WeeklyBox.objects.create(
+        user=user,
+        week_start=week_start,
+        color_code=dominant_color,
+        color_name=dominant_color_name,
     )
 
-    return weekly_box
+def get_recent_weekly_boxes(user, reference_date=None, count=5):
+    """
+    reference_date가 포함된 주를 기준으로,
+    이미 만들어진 WeeklyBox를 과거순으로 최대 count개 조회한다.
+    (아직 열리지 않은 미래 주는 포함하지 않는다)
+
+    각 box에는 탭에 표시할 label(예: "이번 주", "1주 전")을 추가로 붙여서 반환한다.
+    """
+
+    reference_date = reference_date or get_today()
+
+    current_week_start = reference_date - timedelta(
+        days=reference_date.weekday()
+    )
+
+    boxes = list(
+        WeeklyBox.objects.filter(
+            user=user,
+            week_start__lte=current_week_start,
+        )
+        .order_by("-week_start")[:count]
+    )
+
+    # 과거 -> 최신 순으로 뒤집어서, 화면에서 왼쪽이 과거 / 오른쪽이 최신이 되도록 함
+    boxes.reverse()
+
+    for box in boxes:
+        weeks_diff = (current_week_start - box.week_start).days // 7
+
+        if weeks_diff == 0:
+            box.label = "이번 주"
+        else:
+            box.label = f"{weeks_diff}주 전"
+
+    return boxes

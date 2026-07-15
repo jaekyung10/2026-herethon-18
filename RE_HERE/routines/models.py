@@ -79,6 +79,14 @@ class Emotion(models.Model):
         default="#D9D9D9",
         verbose_name="색상",
     )
+
+    color_name = models.CharField(
+        max_length=20,
+        blank=True,
+        default="",
+        verbose_name="색상 이름",
+    )
+
     order = models.PositiveIntegerField(
         default=0,
         verbose_name="정렬 순서",
@@ -160,13 +168,20 @@ class WeeklyBox(models.Model):
     )
     week_start = models.DateField(verbose_name="주 시작일(월요일)")
 
-    # TODO: 색상 로직 정해지면 여기에 box = models.ForeignKey(Box, ...) 추가 예정
+    color_code = models.CharField(
+        max_length=20,
+        blank=True,
+        default="",
+        verbose_name="상자 색 (hex 코드)",
+    )
+    
     color_name = models.CharField(
         max_length=30,
         blank=True,
         default="",
-        verbose_name="상자 색 (임시, 미정)",
+        verbose_name="상자 색 이름",
     )
+
 
     created_at = models.DateTimeField(auto_now_add=True)
 

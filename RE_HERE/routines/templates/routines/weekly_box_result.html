@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>이번 주 상자</title>
+</head>
+<body>
+
+<a href="{% url 'routines:routine_today' %}">뒤로가기</a>
+
+<h1>SUNDAY</h1>
+<p>{{ selected_box.week_start|date:"d . F Y" }}</p>
+
+<!-- 주간 히스토리 탭: 최근 상자들을 링크로 나열, 클릭하면 그 주 결과를 보여줌 -->
+<ul>
+    {% for box in recent_boxes %}
+        <li>
+            <a href="?week={{ box.week_start|date:'Y-m-d' }}">
+                {% if box.week_start == selected_week_start %}[{{ box.label }}]{% else %}{{ box.label }}{% endif %}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+<p>
+    이번 주는
+    {% if selected_box.color_name %}
+        <strong>{{ selected_box.color_name }}</strong>
+    {% else %}
+        <strong>OO색</strong>
+    {% endif %}
+    상자에 담아드렸어요.
+</p>
+<p>다음 한 주도 잘 부탁드려요!</p>
+
+<a href="{% url 'routines:routine_list' %}">홈으로 돌아가기</a>
+
+</body>
+</html>
