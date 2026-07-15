@@ -1,26 +1,53 @@
+:root {
+    --color-bg-top: #F6F4F0;
+    --color-bg-bottom: #EEE8E0;
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-dark: #212121;
+    --color-gray-dark: #646464;
+    --color-gray-middle: #848484;
+    --color-gray-light: #D9D9D9;
+}
+
 .home {
     width: 100%;
     min-height: 2306px;
     padding-bottom: 90px;
+    background: #F6F4F0;
 }
+
+/* ========================================
+   상단 진행률
+======================================== */
+
+/* ========================================
+   홈 상단 진행률 영역
+======================================== */
 
 .home-intro {
     position: relative;
     width: 100%;
-    height: 430px;
+    height: 438px;
+    overflow: hidden;
     text-align: center;
+
+    background: #F6F4F0;
 }
 
+/* 상단 문구 */
 .home-intro__text {
     position: absolute;
     top: 54px;
     left: 48px;
+
     width: 294px;
     height: 87px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
+    margin: 0;
 
     font-size: 16px;
     font-weight: 400;
@@ -29,29 +56,64 @@
     text-align: center;
 }
 
+/* 56% 전체 영역 */
 .home-progress {
     position: absolute;
-    top: 145px;
-    left: 71px;
-    width: 263px;
-    height: 115px;
+    top: 107px;
+    left: 87px;
+
+    width: 205px;
+    height: 205px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
+    isolation: isolate;
+}
+
+/* 피그마의 주황색 블러 원 */
+.home-progress__glow {
+    position: absolute;
+    z-index: 0;
+
+    top: 50%;
+    left: 50%;
+
+    width: 225px;
+    height: 225px;
+
+    border-radius: 50%;
+
+    background-color: rgba(242, 98, 57, 0.15);
+
+    filter: blur(30px);
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
 }
 
 .home-progress__number {
-    font-size: 150px;
+    position: relative;
+    z-index: 1;
+
+    display: block;
+
+    font-size: 142px;
     font-weight: 800;
-    line-height: 38px;
-    letter-spacing: -0.32px;
+    line-height: 1;
+    letter-spacing: -6px;
 }
 
 .home-progress__unit {
+    position: relative;
+    z-index: 1;
+
     align-self: center;
-    margin-top: 100px;
-    margin-left: 4px;
+
+    margin-top: 92px;
+    margin-left: 5px;
 
     font-size: 32px;
     font-weight: 900;
@@ -59,10 +121,12 @@
     letter-spacing: -0.32px;
 }
 
+/* 진행률 아래 안내 문구 */
 .home-progress__text {
     position: absolute;
     top: 276px;
     left: 86px;
+
     width: 218px;
     height: 31px;
 
@@ -70,13 +134,16 @@
     align-items: center;
     justify-content: center;
 
+    margin: 0;
+
     font-size: 11px;
     font-weight: 400;
-    line-height: 38px;
+    line-height: 31px;
     letter-spacing: -0.32px;
     text-align: center;
 }
 
+/* 노랑·주황 버튼 영역 */
 .home-action-buttons {
     position: absolute;
     top: 349px;
@@ -87,72 +154,109 @@
     gap: 8px;
 }
 
+/* 공통 버튼 */
 .action-chip {
     height: 30px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 0 10px;
+    padding: 0 8px;
 
     border: 0;
     border-radius: 15px;
-    background-color: #848484;
 
-    font-size: 10px;
+    color: #212121;
+
+    font-size: 8px;
     font-weight: 600;
-    line-height: 38px;
+    line-height: 30px;
     letter-spacing: -0.32px;
+
     white-space: nowrap;
+    cursor: pointer;
 }
 
-.action-chip:first-child {
+/* 왼쪽 노란 버튼 */
+.action-chip--yellow {
     width: 127px;
+    background-color: #FFD53D;
 }
 
-.action-chip:nth-child(2) {
-    width: 112px;
+/* 오른쪽 주황 버튼 */
+.action-chip--orange {
+    width: 113px;
+    background-color: #F26239;
 }
 
 .action-chip__icon {
-    margin-right: 3px;
-    font-size: 10px;
+    flex-shrink: 0;
+
+    margin-right: 4px;
+
+    font-size: 9px;
+    line-height: 1;
 }
 
+/* 기존 말줄임 제거 */
+.action-chip__text {
+    display: block;
+    overflow: visible;
+
+    font-size: inherit;
+    line-height: inherit;
+
+    text-overflow: clip;
+    white-space: nowrap;
+}
+
+/* 밴드 안내 문구 */
 .home-band-message {
     position: absolute;
     top: 391px;
     left: 34px;
-    width: 263px;
+
+    width: 320px;
     height: 31px;
 
     display: flex;
     align-items: center;
 
+    margin: 0;
+
     font-size: 15px;
     font-weight: 600;
-    line-height: 38px;
+    line-height: 31px;
     letter-spacing: -0.32px;
     text-align: left;
+    white-space: nowrap;
 }
 
 .home-band-message strong {
+    margin: 0 2px;
+
     font-size: 20px;
     font-weight: 800;
-    line-height: 38px;
+    line-height: 31px;
 }
+
+
+/* ========================================
+   밴드 모양
+======================================== */
 
 .home-band-visual {
     position: relative;
     width: 100%;
     height: 475px;
     overflow: hidden;
-    background-color: #D9D9D9;
+    background: #EEE8E0;
 }
 
 .band-shape {
     position: absolute;
-    background-color: #848484;
+    background-color: var(--color-gray-middle);
 }
 
 .band-shape--bar-left {
@@ -160,7 +264,6 @@
     left: 23px;
     width: 204.6px;
     height: 63.56px;
-
     border-radius: 40px;
     transform: rotate(41.05deg);
     transform-origin: center;
@@ -185,22 +288,33 @@
 .band-shape--bar-bottom {
     top: 363px;
     left: 110px;
+
     width: 257px;
     height: 80px;
+
     border-radius: 40px;
 }
 
+
+/* ========================================
+   연속 루틴 / 달력
+======================================== */
+
 .streak-section {
     position: relative;
+
     width: 100%;
     height: 680px;
-    background-color: #EDEDED;
+
+    background: #F6F4F0;
 }
 
 .streak-heading {
     position: absolute;
+
     top: 53px;
     left: 36px;
+
     display: flex;
     align-items: center;
 }
@@ -213,8 +327,8 @@
 }
 
 .streak-heading__text {
-    margin-top: 25px;
-    margin-left: 4px;
+    margin: 25px 0 0 4px;
+
     font-size: 24px;
     font-weight: 600;
     line-height: 38px;
@@ -223,8 +337,10 @@
 
 .calendar-header {
     position: absolute;
+
     top: 166px;
     left: 36px;
+
     width: 318px;
 
     display: flex;
@@ -239,27 +355,36 @@
 }
 
 .month-button {
+    height: 32px;
+
     display: flex;
     align-items: center;
-    height: 32px;
+
     padding: 0;
+
     border: 0;
-    background: none;
+    background: transparent;
 
     font-size: 20px;
     font-weight: 400;
     line-height: 38px;
     letter-spacing: -0.32px;
+
+    cursor: pointer;
 }
 
 .month-button__arrow {
     margin-left: 4px;
+
     font-size: 18px;
     line-height: 1;
 }
 
 .calendar-year {
     height: 32px;
+
+    margin: 0;
+
     font-size: 32px;
     font-weight: 600;
     line-height: 38px;
@@ -268,6 +393,7 @@
 
 .calendar-date {
     width: 70px;
+
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -275,6 +401,7 @@
 
 .calendar-date__day {
     width: 100%;
+
     font-size: 16px;
     font-weight: 400;
     line-height: 32px;
@@ -284,6 +411,7 @@
 
 .calendar-date__number {
     width: 100%;
+
     font-size: 32px;
     font-weight: 600;
     line-height: 32px;
@@ -293,15 +421,19 @@
 
 .calendar {
     position: absolute;
+
     top: 274px;
     left: 30px;
+
     width: 330px;
 }
 
 .calendar__weekdays {
     display: grid;
+
     grid-template-columns: repeat(7, 46.06px);
     column-gap: 1px;
+
     margin-bottom: 8px;
 }
 
@@ -309,14 +441,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-size: 12px;
     font-weight: 400;
     line-height: 18px;
+
     color: #999999;
 }
 
 .calendar__days {
     display: grid;
+
     grid-template-columns: repeat(7, 46.06px);
     column-gap: 1px;
     row-gap: 4.6px;
@@ -325,54 +460,74 @@
 .calendar-day {
     width: 46.06px;
     height: 46.06px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     padding: 0;
-    border: 2px solid #D9D9D9;
+
+    border: 2px solid var(--color-gray-light);
     border-radius: 50%;
+
     background-color: transparent;
+    color: #999999;
 
     font-size: 12px;
     font-weight: 400;
-    color: #999999;
+
+    cursor: pointer;
 }
 
 .calendar-day:empty {
+    border-color: var(--color-gray-light);
+
     background-color: transparent;
-    border-color: #D9D9D9;
 }
 
 .calendar-day--done {
-    border-color: #646464;
-    background-color: #646464;
-    color: #D9D9D9;
+    border-color: var(--color-gray-dark);
+
+    background-color: var(--color-gray-dark);
+    color: var(--color-gray-light);
 }
 
 .calendar-day--light {
-    border-color: #D9D9D9;
-    background-color: #D9D9D9;
+    border-color: var(--color-gray-light);
+
+    background-color: var(--color-gray-light);
     color: #999999;
 }
 
 .calendar-day--today {
-    border-color: #212121;
-    background-color: #212121;
+    border-color: var(--color-orange);
+
+    background-color: var(--color-orange);
     color: #FFFFFF;
+
     font-weight: 600;
 }
 
+
+/* ========================================
+   주간 루틴 통계
+======================================== */
+
 .weekly-routine {
     width: 100%;
+
     padding: 0 0 70px 36px;
-    background-color: #EDEDED;
+
     overflow: hidden;
+
+    background: #F6F4F0;
 }
 
 .weekly-routine__title {
     width: 329px;
-    margin-bottom: 28px;
+
+    margin: 0 0 28px;
+
     font-size: 20px;
     font-weight: 600;
     line-height: 38px;
@@ -389,61 +544,73 @@
 }
 
 .routine-bar-row {
-    display: flex;
-    align-items: center;
     width: 100%;
     height: 55px;
+
+    display: flex;
+    align-items: center;
+
     margin-bottom: 8px;
 }
 
 .routine-bar {
     height: 55px;
+
     display: flex;
     align-items: center;
+
     flex-shrink: 0;
+
     border-radius: 15px;
 }
 
 .routine-bar--89 {
     width: 298px;
-    background-color: #646464;
+
+    background-color: #212121;
 }
 
 .routine-bar--63 {
     width: 232px;
+
     background-color: rgba(100, 100, 100, 0.8);
 }
 
 .routine-bar--37 {
     width: 174px;
+
     background-color: rgba(127, 127, 127, 0.6);
 }
 
 .routine-bar--8 {
     width: 37px;
-    background-color: #D9D9D9;
+
+    background-color: var(--color-gray-light);
 }
 
 .routine-bar__icon {
     width: 17px;
     height: 32px;
-    margin-left: 18px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     flex-shrink: 0;
+
+    margin-left: 18px;
+
     font-size: 10px;
 }
 
 .routine-bar__text {
     width: 100px;
     height: 32px;
-    margin-left: 9px;
 
     display: flex;
     align-items: center;
+
+    margin-left: 9px;
 
     font-size: 10px;
     font-weight: 500;
@@ -454,8 +621,8 @@
 }
 
 .routine-bar-row__percent {
-    margin-left: 6px;
     margin-top: 20px;
+    margin-left: 6px;
 
     font-size: 10px;
     font-weight: 400;
@@ -469,17 +636,27 @@
     margin-left: 11px;
 }
 
+
+/* ========================================
+   추천 루틴
+======================================== */
+
 .routine-recommend {
     position: relative;
+
     width: 100%;
     min-height: 340px;
+
     padding: 54px 36px 130px;
-    background-color: #EDEDED;
+
+    background: #F6F4F0;
 }
 
 .routine-recommend__title {
     width: 329px;
+
     margin: 0;
+
     font-size: 20px;
     font-weight: 600;
     line-height: 38px;
@@ -488,7 +665,9 @@
 
 .routine-recommend__description {
     width: 329px;
-    margin-top: 34px;
+
+    margin: 34px 0 0;
+
     font-size: 15px;
     font-weight: 500;
     line-height: 25px;
@@ -503,14 +682,17 @@
 .routine-recommend__link-area {
     width: 329px;
     height: 32px;
+
     display: flex;
     align-items: center;
     justify-content: flex-end;
+
     margin-top: 22px;
 }
 
 .routine-recommend__link-text {
     color: #494949;
+
     font-size: 12px;
     font-weight: 500;
     line-height: 25px;
@@ -523,98 +705,133 @@
 .routine-recommend__arrow-link {
     width: 16px;
     height: 25px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     margin-left: 3px;
     padding: 0;
+
     border: 0;
+
     background: transparent;
     color: #494949;
 
     font-size: 16px;
     line-height: 25px;
+
     cursor: pointer;
 }
 
+
+/* ========================================
+   하단 내비게이션
+======================================== */
+
 .bottom-navigation {
     position: fixed;
+    z-index: 20;
+
     left: 50%;
     bottom: 10px;
-    transform: translateX(-50%);
+
     width: calc(390px - 32px);
     height: 55px;
-    padding: 7px 14px 5px;
-    border-radius: 20px;
-    background-color: #3c3c3c;
+
     display: flex;
-    justify-content: space-between;
     align-items: flex-end;
-    z-index: 20;
+    justify-content: space-between;
+
+    padding: 7px 14px 5px;
+
+    border-radius: 20px;
+
+    background-color: #3C3C3C;
+
+    transform: translateX(-50%);
 }
 
 .nav-item {
     position: relative;
+
     width: 50px;
     height: 48px;
-    color: #ffffff;
-    text-decoration: none;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
+
     gap: 3px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+
     transform: translateY(-3px);
 }
 
 .nav-icon {
     width: 24px;
     height: 24px;
+
     object-fit: contain;
 }
 
 .nav-label {
+    color: #FFFFFF;
+
     font-size: 8px;
     line-height: 10px;
-    color: #ffffff;
 }
 
-/* 가운데 루틴 버튼 */
 .nav-main-item {
     overflow: visible;
 }
 
 .nav-main-circle {
     position: absolute;
+
     left: 50%;
     bottom: 15px;
+
     width: 62px;
     height: 62px;
-    transform: translateX(-50%);
-    border: 5px solid #3c3c3c;
-    border-radius: 50%;
-    background-color: #ffffff;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    border: 5px solid #3C3C3C;
+    border-radius: 50%;
+
+    background-color: #FFFFFF;
+
+    transform: translateX(-50%);
 }
 
 .nav-main-icon {
     width: 48px;
     height: 48px;
+
     object-fit: contain;
 }
 
 .nav-main-item .nav-label {
     position: absolute;
+
     bottom: 0;
 }
 
 
+/* ========================================
+   모달
+======================================== */
+
 .modal {
     position: fixed;
     z-index: 100;
+
     inset: 0;
 
     display: flex;
@@ -630,7 +847,9 @@
 
 .modal__backdrop {
     position: absolute;
+
     inset: 0;
+
     background-color: rgba(0, 0, 0, 0.72);
 }
 
@@ -639,108 +858,173 @@
     z-index: 1;
 
     width: 100%;
-    max-width: 378px;
-    min-height: 614px;
-    padding: 22px 18px 18px;
-    border-radius: 38px;
-    background-color: #EDEDED;
+    max-width: 392px;
+    height: 504px;
+
+    padding: 13px 20px 15px;
+
+    border-radius: 30px;
+
+    background: #F6F4F0;
+
+    overflow: hidden;
 }
 
 .routine-modal__header {
+    height: 34px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 15px;
+
+    padding: 0 4px 0 12px;
 }
 
 .routine-modal__header h2 {
     margin: 0;
-    font-size: 27px;
+
+    font-size: 20px;
     font-weight: 700;
-    line-height: 38px;
+    line-height: 30px;
     letter-spacing: -0.32px;
 }
 
 .routine-modal__close {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     padding: 0;
+
     border: 0;
+
     background-color: transparent;
+
     cursor: pointer;
 }
 
 .routine-modal__close-icon {
-    width: 27px;
-    height: 27px;
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
 }
 
 .routine-modal__divider {
     width: 100%;
-    height: 2px;
-    margin-top: 13px;
+    height: 1px;
+
+    margin-top: 2px;
+
     background-color: #212121;
 }
 
 .routine-modal__list {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: 15px 18px 0;
+
+    gap: 10px;
+
+    padding: 10px 4px 55px;
 }
 
 .routine-option {
     width: 100%;
-    height: 73px;
+    height: 60px;
+
     display: flex;
     align-items: center;
 
-    padding: 0 18px;
-    border: 0;
-    border-radius: 18px;
-    background-color: #B2B2B2;
+    padding: 0 16px;
+
+    border: 1px solid #212121;
+    border-radius: 15px;
+
+    background-color: transparent;
+    color: #212121;
+
     text-align: left;
+
     cursor: pointer;
 }
 
 .routine-option--selected {
-    background-color: #8C8C8C;
+    border-color: var(--color-orange);
+
+    background-color: var(--color-orange);
+    color: #212121;
 }
 
 .routine-option__icon {
+    width: 16px;
+    height: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     flex-shrink: 0;
-    width: 20px;
-    margin-right: 14px;
-    font-size: 13px;
-    text-align: center;
+
+    margin-right: 12px;
+
+    font-size: 10px;
 }
 
 .routine-option__text {
-    font-size: 11px;
+    overflow: hidden;
+
+    font-size: 10px;
     font-weight: 500;
     line-height: 21px;
     letter-spacing: -0.32px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .routine-modal__submit {
     position: absolute;
-    left: 26px;
-    right: 26px;
-    bottom: 27px;
-    height: 71px;
+
+    left: 20px;
+    right: 20px;
+    bottom: 15px;
+
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
 
     border: 0;
-    border-radius: 18px;
-    background-color: #3D3D3D;
+    border-radius: 10px;
+
+    background-color: #2D2D2D;
     color: #FFFFFF;
 
-    font-size: 16px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 21px;
     letter-spacing: -0.32px;
+
     cursor: pointer;
+}
+
+
+/* ========================================
+   작은 화면 대응
+======================================== */
+
+@media (max-width: 389px) {
+    .bottom-navigation {
+        width: calc(100% - 32px);
+    }
+
+    .routine-modal {
+        max-width: calc(100vw - 20px);
+    }
 }

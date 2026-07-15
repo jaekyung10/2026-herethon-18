@@ -1,37 +1,133 @@
+:root {
+    --routine-bg: #F6F4F0;
+    --routine-orange: #F26239;
+    --routine-yellow: #FFD53D;
+    --routine-dark: #2F2F2F;
+    --routine-guide: rgba(0, 0, 0, 0.3);
+}
+
 body {
     margin: 0;
+    background-color: #3D3D3D;
 }
 
 .routine-page {
     position: relative;
+
     width: 390px;
     height: 845px;
+
     margin: 0 auto;
+
     overflow: hidden;
-    background-color: #FFFFFF;
+
+    background-color: var(--routine-bg);
 }
+
+
+/* ========================================
+   배경 컬러 블러
+======================================== */
+
+.routine-glow {
+    position: absolute;
+    z-index: 0;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* 왼쪽 위 주황색 */
+.routine-glow--orange-top {
+    top: 86px;
+    left: -141px;
+
+    width: 205px;
+    height: 205px;
+
+    background-color: #F26239;
+
+    filter: blur(40px);
+
+    opacity: 1;
+}
+
+
+/* 왼쪽 위 노란색 */
+.routine-glow--yellow-top {
+    top: 29px;
+    left: -94px;
+
+    width: 205px;
+    height: 205px;
+
+    background-color: #FFD53D;
+
+    filter: blur(40px);
+
+    opacity: 0.82;
+}
+
+/* 오른쪽 아래 주황색 */
+.routine-glow--orange-bottom {
+    top: 533px;
+    left: 292px;
+
+    width: 312px;
+    height: 312px;
+
+    background-color: rgba(242, 98, 57, 0.72);
+    filter: blur(80px);
+}
+
+/* 오른쪽 아래 노란색 */
+.routine-glow--yellow-bottom {
+    top: 597px;
+    left: 240px;
+
+    width: 205px;
+    height: 205px;
+
+    background-color: rgba(255, 213, 61, 0.75);
+    filter: blur(80px);
+}
+
+
+/* ========================================
+   헤더
+======================================== */
 
 .routine-header {
     position: relative;
     z-index: 30;
+
     width: 100%;
     height: 105px;
 }
 
 .routine-date {
     position: absolute;
+
     top: 31px;
     left: 32px;
+
     display: flex;
     flex-direction: column;
 }
 
-.routine-date__day,
-.routine-date__year {
-    width: 136px;
-    height: 31px;
+.routine-date__top {
     display: flex;
     align-items: center;
+}
+
+.routine-date__day,
+.routine-date__year {
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+
     font-family: Pretendard, sans-serif;
     font-size: 32px;
     font-weight: 400;
@@ -39,47 +135,85 @@ body {
     letter-spacing: -0.32px;
 }
 
+.routine-date__day {
+    width: auto;
+}
+
+.routine-date__year {
+    width: 136px;
+}
+
+.routine-date__leaf {
+    margin-left: 8px;
+
+    font-size: 22px;
+    line-height: 1;
+}
+
 .routine-next {
     position: absolute;
+
     top: 26px;
     left: 314px;
+
     width: 54px;
     height: 54px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: 50%;
-    background-color: #D9D9D9;
+
+    background-color: var(--routine-dark);
+
     text-decoration: none;
 }
 
 .routine-next__image {
     width: 22px;
     height: 22px;
+
     display: block;
+
     object-fit: contain;
+
+    filter: brightness(0) invert(1);
 }
+
+
+/* ========================================
+   시계 전체
+======================================== */
 
 .routine-clock {
     position: absolute;
+
     inset: 0;
+
+    z-index: 5;
+
     width: 390px;
     height: 845px;
+
     overflow: hidden;
+
     touch-action: none;
     user-select: none;
 }
 
 .routine-clock__wheel {
     position: absolute;
+
     top: 115px;
     left: 43px;
+
     width: 595px;
     height: 595px;
 
-    transform-origin: 297.5px 297.5px;
     transform: rotate(0deg);
+    transform-origin: 297.5px 297.5px;
+
     cursor: grab;
     touch-action: none;
     will-change: transform;
@@ -89,93 +223,136 @@ body {
     cursor: grabbing;
 }
 
-.routine-clock__wheel>* {
+.routine-clock__wheel > * {
     pointer-events: none;
 }
 
+
+/* ========================================
+   시계 원
+======================================== */
+
 .routine-clock__circle {
     position: absolute;
+
     border-radius: 50%;
-    aspect-ratio: 1 / 1;
+
     box-sizing: border-box;
 }
 
 .routine-clock__circle--outer {
     top: 0;
     left: 0;
+
     width: 595px;
     height: 595px;
-    background-color: rgba(217, 217, 217, 0.2);
+
+    background-color: rgba(255, 255, 255, 0.34);
 }
 
 .routine-clock__circle--middle {
     top: 58.5px;
     left: 58.5px;
+
     width: 478px;
     height: 478px;
-    background-color: rgba(217, 217, 217, 0.3);
+
+    background-color: rgba(255, 255, 255, 0.46);
 }
 
 .routine-clock__circle--inner {
     top: 102px;
     left: 102px;
+
     width: 391px;
     height: 391px;
-    background-color: #D9D9D9;
+
+    background-color: rgba(255, 255, 255, 0.65);
 }
+
+
+/* ========================================
+   활동 원호
+======================================== */
 
 .routine-arcs {
     position: absolute;
     z-index: 6;
+
     top: 0;
     left: 0;
+
     width: 595px;
     height: 595px;
+
     overflow: visible;
 }
 
 .routine-arc-svg {
     fill: none;
+
     stroke-linecap: round;
+
     transform-origin: 297.5px 297.5px;
 }
 
+/* 주황 활동 */
 .routine-arc-svg--top {
-    stroke: #A2A2A2;
+    stroke: var(--routine-orange);
     stroke-width: 55;
+
     stroke-dasharray: 47 313;
+
     transform: rotate(218deg);
 }
 
+/* 노랑 활동 */
 .routine-arc-svg--left {
-    stroke: #A2A2A2;
+    stroke: var(--routine-yellow);
     stroke-width: 55;
+
     stroke-dasharray: 35 325;
+
     transform: rotate(158deg);
 }
 
+/* 완료 활동 */
 .routine-arc-svg--completed {
-    stroke: #6D6D6D;
+    stroke: var(--routine-dark);
     stroke-width: 55;
+
     stroke-dasharray: 47 313;
+
     transform: rotate(111deg);
 }
+
+
+/* ========================================
+   가이드 선 및 숫자
+======================================== */
 
 .clock-guide {
     position: absolute;
     z-index: 4;
+
     top: 0;
     left: 297px;
+
     width: 1px;
     height: 129px;
-    background-color: rgba(0, 0, 0, 0.3);
+
+    background-color: var(--routine-guide);
+
+    transform:
+        rotate(calc(var(--index) * 30deg));
+
     transform-origin: 50% 297.5px;
-    transform: rotate(calc(var(--index) * 30deg));
 }
 
 .clock-number {
     position: absolute;
     z-index: 10;
+
     width: 76px;
     height: 31px;
 
@@ -189,41 +366,59 @@ body {
     line-height: 38px;
     letter-spacing: -0.32px;
     text-align: center;
+
     color: #000000;
+
     will-change: transform;
 }
+
+
+/* ========================================
+   바늘과 시간
+======================================== */
 
 .clock-hand {
     position: absolute;
     z-index: 20;
+
     top: 412px;
     left: 20px;
+
     width: 332px;
     height: 2px;
 
     background-color: #000000;
+
     transform: rotate(-45deg);
     transform-origin: right center;
-    pointer-events: nSne;
+
+    pointer-events: none;
 }
 
 .clock-hand-center {
     position: absolute;
     z-index: 21;
+
     top: 405px;
     left: 344px;
+
     width: 15px;
     height: 15px;
+
     border-radius: 50%;
-    background-color: #2D2D2D;
+
+    background-color: var(--routine-dark);
+
     pointer-events: none;
 }
 
 .routine-current-time {
     position: absolute;
     z-index: 25;
+
     top: 652px;
     left: 15px;
+
     width: 136px;
     height: 31px;
 
@@ -236,13 +431,21 @@ body {
     font-weight: 400;
     line-height: 38px;
     letter-spacing: -0.32px;
+
     color: #000000;
+
     pointer-events: none;
 }
+
+
+/* ========================================
+   DONE / TODO
+======================================== */
 
 .routine-state-text {
     position: absolute;
     z-index: 12;
+
     width: 52px;
     height: 22px;
 
@@ -255,27 +458,80 @@ body {
     font-weight: 400;
     line-height: 18px;
     letter-spacing: -0.32px;
+
     color: #6D6D6D;
+
     pointer-events: none;
 }
 
 .routine-state-text--done {
     top: 451px;
     left: 221px;
+
     transform: rotate(9deg);
 }
 
 .routine-state-text--todo {
     top: 503px;
     left: 200px;
+
     transform: rotate(12deg);
 }
+
+/* ========================================
+   DONE / TODO
+======================================== */
+
+.routine-state-text {
+    position: absolute;
+    z-index: 12;
+
+    width: 58px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Inter, Pretendard, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: -0.32px;
+
+    color: #6D6D6D;
+
+    pointer-events: none;
+}
+
+/* 완료 원호 바로 아래 */
+.routine-state-text--done {
+    top: 455px;
+    left: 238px;
+
+    transform: rotate(9deg);
+}
+
+/* 바깥쪽 원 하단 */
+.routine-state-text--todo {
+    top: 510px;
+    left: 205px;
+
+    transform: rotate(12deg);
+}
+
+
+/* ========================================
+   우측 메뉴
+======================================== */
 
 .routine-menu {
     position: absolute;
     z-index: 30;
+
     top: 687px;
     left: 313px;
+
     width: 62px;
     height: 62px;
 
@@ -284,53 +540,105 @@ body {
     justify-content: center;
 
     padding: 0;
+
     border: 0;
     border-radius: 50%;
-    background-color: #6D6D6D;
+
+    background-color: var(--routine-dark);
+
+    box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.22);
+
     cursor: pointer;
 }
 
 .routine-menu__image {
     width: 30px;
     height: 30px;
+
     display: block;
+
     object-fit: contain;
 }
+
+
+/* ========================================
+   하단 상태 바
+======================================== */
 
 .routine-status {
     position: absolute;
     z-index: 40;
-    top: 771px;
+
+    top: 766px;
     left: 15px;
+
     width: 360px;
-    height: 61px;
+    height: 70px;
 
     display: flex;
     align-items: center;
     justify-content: space-around;
 
-    padding: 0 8px;
-    border-radius: 15px;
-    background-color: rgba(217, 217, 217, 0.1);
+    padding: 0 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 25px;
+
+    background-color: rgba(255, 255, 255, 0.48);
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.2);
+
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 }
 
 .routine-status__item {
     position: relative;
+
     width: 48px;
     height: 48px;
+
     flex-shrink: 0;
+
+    padding: 0;
+    border: 0;
     border-radius: 50%;
-    background-color: rgba(217, 217, 217, 0.5);
+
+    background-color: #FFFFFF;
 }
 
+/* 첫 번째 완료 활동 */
 .routine-status__item--done {
-    width: 53px;
-    height: 20px;
-    border-radius: 30px;
-    background-color: #9B9B9B;
-    transform: rotate(-44.43deg);
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background-color: #2F2F2F;
 }
 
+/* 흰색이 일부 잘린 파이 형태 */
+.routine-status__item--done-first {
+    background:
+        conic-gradient(
+            from 45deg,
+            #FFFFFF 0deg 45deg,
+            #2F2F2F 45deg 360deg
+        );
+}
+
+.routine-status__item--done-second {
+    background:
+        conic-gradient(
+            from 79deg,
+            #FFFFFF 0deg 30deg,
+            #2F2F2F 30deg 360deg
+        );
+}
+
+/* 현재 선택된 루틴 */
 .routine-status__item--current {
     width: 69px;
     height: 69px;
@@ -338,31 +646,65 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: 15px;
-    background-color: #D9D9D9;
+
+    background-color: #2F2F2F;
+
+    cursor: pointer;
 }
 
+/* 56% 진행률 원 */
 .routine-status__current-circle {
+    position: relative;
+    z-index: 2;
+
     width: 48px;
     height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
     border-radius: 50%;
-    background-color: #FBFBFB;
+
+    background:
+        conic-gradient(
+            from 290deg,
+            #FFFFFF 0% 44%,
+            #F26239 44% 100%
+        );
+}
+
+.routine-status__percent {
+    position: relative;
+    z-index: 3;
+
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+
+    color: #000000;
 }
 
 .routine-status__pointer {
     position: absolute;
+
     top: -15px;
     left: 50%;
+
     width: 25px;
     height: 25px;
-    border-radius: 2px;
-    background-color: #D9D9D9;
-    transform: translateX(-50%) rotate(45deg);
-}
 
-.routine-status__current-circle {
-    position: relative;
-    z-index: 2;
+    border-radius: 2px;
+
+    background-color: #2F2F2F;
+
+    transform:
+        translateX(-50%)
+        rotate(45deg);
 }
 
 @media (max-width: 389px) {

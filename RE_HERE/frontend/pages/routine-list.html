@@ -3,7 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>루틴 페이지 목록</title>
 
@@ -27,7 +30,10 @@
             </a>
 
             <div class="routine-list-header__date">
-                <strong class="routine-list-header__day">SUNDAY</strong>
+                <strong class="routine-list-header__day">
+                    SUNDAY
+                </strong>
+
                 <span class="routine-list-header__full-date">
                     24. May 2026
                 </span>
@@ -35,11 +41,29 @@
         </header>
 
         <section class="routine-list-content">
+
+            <p class="routine-list-mood">
+                <span
+                    class="routine-list-mood__icon"
+                    aria-hidden="true"
+                >
+                    🌿
+                </span>
+
+                <span class="routine-list-mood__text">
+                    초록빛 마음
+                </span>
+            </p>
+
             <div class="routine-list-title">
                 <div class="routine-list-title__left">
-                    <span class="routine-list-title__check">V</span>
+                    <span class="routine-list-title__check">
+                        √
+                    </span>
+
                     <h1>TO DO LIST</h1>
                 </div>
+
                 <button
                     type="button"
                     class="routine-list-title__setting"
@@ -53,11 +77,17 @@
                 </button>
             </div>
 
-            <article class="routine-card">
+            <article
+                class="
+                    routine-card
+                    routine-card--selected
+                "
+            >
                 <div class="routine-card__content">
                     <p class="routine-card__time">
                         PM - 8:30 ~ 8:00
                     </p>
+
                     <h2 class="routine-card__name">
                         채소 들어간 저녁 차려 먹기
                     </h2>
@@ -71,6 +101,7 @@
                     <p class="routine-card__time">
                         PM - 8:00 ~ 9:30
                     </p>
+
                     <h2 class="routine-card__name">
                         따뜻한 물에 반신욕 하기
                     </h2>
@@ -84,6 +115,7 @@
                     <p class="routine-card__time">
                         PM - 10:00 ~ 12:00
                     </p>
+
                     <h2 class="routine-card__name">
                         자정 전에 취침하기
                     </h2>
@@ -102,11 +134,17 @@
                 <h2>이미 완료한 활동들</h2>
             </div>
 
-            <article class="routine-card routine-card--completed">
+            <article
+                class="
+                    routine-card
+                    routine-card--completed
+                "
+            >
                 <div class="routine-card__content">
                     <p class="routine-card__time">
                         PM - 10:00 ~ 12:00
                     </p>
+
                     <h2 class="routine-card__name">
                         자정 전에 취침하기
                     </h2>
@@ -117,4 +155,5 @@
         </section>
     </main>
 </body>
+
 </html>

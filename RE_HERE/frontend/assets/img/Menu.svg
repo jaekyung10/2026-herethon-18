@@ -1,19 +1,5 @@
 <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="34" height="34" fill="#1E1E1E" style="fill:#1E1E1E;fill:color(display-p3 0.1176 0.1176 0.1176);fill-opacity:1;"/>
-<path d="M-4552 -871C-4552 -872.105 -4551.1 -873 -4550 -873H6932C6933.1 -873 6934 -872.105 6934 -871V5527C6934 5528.1 6933.1 5529 6932 5529H-4550C-4551.1 5529 -4552 5528.1 -4552 5527V-871Z" fill="#444444" style="fill:#444444;fill:color(display-p3 0.2667 0.2667 0.2667);fill-opacity:1;"/>
-<path d="M-4550 -873V-872H6932V-873V-874H-4550V-873ZM6934 -871H6933V5527H6934H6935V-871H6934ZM6932 5529V5528H-4550V5529V5530H6932V5529ZM-4552 5527H-4551V-871H-4552H-4553V5527H-4552ZM-4550 5529V5528C-4550.55 5528 -4551 5527.55 -4551 5527H-4552H-4553C-4553 5528.66 -4551.66 5530 -4550 5530V5529ZM6934 5527H6933C6933 5527.55 6932.55 5528 6932 5528V5529V5530C6933.66 5530 6935 5528.66 6935 5527H6934ZM6932 -873V-872C6932.55 -872 6933 -871.552 6933 -871H6934H6935C6935 -872.657 6933.66 -874 6932 -874V-873ZM-4550 -873V-874C-4551.66 -874 -4553 -872.657 -4553 -871H-4552H-4551C-4551 -871.552 -4550.55 -872 -4550 -872V-873Z" fill="white" fill-opacity="0.1" style="fill:white;fill-opacity:0.1;"/>
-<g clip-path="url(#clip0_0_1)">
-<rect width="390" height="845" transform="translate(-328 -702)" fill="white" style="fill:white;fill-opacity:1;"/>
-<circle opacity="0.2" cx="12.5" cy="-289.5" r="297.5" fill="#D9D9D9" style="fill:#D9D9D9;fill:color(display-p3 0.8510 0.8510 0.8510);fill-opacity:1;"/>
-<path d="M23 -111L23 8" stroke="black" stroke-opacity="0.3" style="stroke:black;stroke-opacity:0.3;" stroke-linecap="round"/>
-<circle cx="16" cy="16" r="31" fill="#6D6D6D" style="fill:#6D6D6D;fill:color(display-p3 0.4287 0.4287 0.4287);fill-opacity:1;"/>
-</g>
-<path d="M7.08398 9.91669H26.9173" stroke="white" style="stroke:white;stroke-opacity:1;" stroke-width="2" stroke-linecap="round"/>
-<path d="M7.08398 17H26.9173" stroke="white" style="stroke:white;stroke-opacity:1;" stroke-width="2" stroke-linecap="round"/>
-<path d="M7.08398 24.0833H26.9173" stroke="white" style="stroke:white;stroke-opacity:1;" stroke-width="2" stroke-linecap="round"/>
-<defs>
-<clipPath id="clip0_0_1">
-<rect width="390" height="845" fill="white" style="fill:white;fill-opacity:1;" transform="translate(-328 -702)"/>
-</clipPath>
-</defs>
+<path d="M7.08398 9.91669H26.9173" stroke="#EDEDED" style="stroke:#EDEDED;stroke:color(display-p3 0.9304 0.9304 0.9304);stroke-opacity:1;" stroke-width="2" stroke-linecap="round"/>
+<path d="M7.08398 17H26.9173" stroke="#EDEDED" style="stroke:#EDEDED;stroke:color(display-p3 0.9304 0.9304 0.9304);stroke-opacity:1;" stroke-width="2" stroke-linecap="round"/>
+<path d="M7.08398 24.0833H26.9173" stroke="#EDEDED" style="stroke:#EDEDED;stroke:color(display-p3 0.9304 0.9304 0.9304);stroke-opacity:1;" stroke-width="2" stroke-linecap="round"/>
 </svg>
