@@ -1,20 +1,20 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
 from django.views.decorators.http import require_POST
-from datetime import timedelta
+from datetime import timedelta, date
 
 from .forms import RoutineForm
 from .models import (Bandage, Emotion, EmotionTag, Routine, RoutineRecord, WeeklyBox)
-from .services import (get_routines_for_date, get_weekly_summary, get_or_create_weekly_box,)
+from .services import (get_routines_for_date, get_weekly_summary, get_or_create_weekly_box, 
+                       get_today, get_recent_weekly_boxes, get_day_completion_status)
 
 MAX_ROUTINE_COUNT = 10
 
 # 루틴 목록
 @login_required
 def routine_list(request):
-    today = timezone.localdate()
+    today = get_today()
 
     routines = Routine.objects.filter(
         user=request.user,
@@ -381,7 +381,7 @@ def emotion_result(request, emotion_tag_id):
 @login_required
 @require_POST
 def routine_toggle(request, routine_id):
-    today = timezone.localdate()
+    today = get_today()
 
     routine = get_object_or_404(
         Routine,
@@ -402,7 +402,7 @@ def routine_toggle(request, routine_id):
 
 @login_required
 def weekly_bandage_collection(request):
-    today = timezone.localdate()
+    today = get_today()
 
     # 이번 주 월요일
     current_week_start = today - timedelta(
@@ -443,7 +443,7 @@ def weekly_bandage_collection(request):
 @login_required
 def weekly_box_intro(request):
     """5번 화면: 일요일 완료 안내 스플래시"""
-    today = timezone.localdate()
+    today = get_today()
 
     #관리자 제외 일요일에만 접근 가능
     if today.weekday() != 6 and not request.user.is_superuser:
@@ -459,7 +459,7 @@ def weekly_box_intro(request):
 @login_required
 def weekly_box_loading(request):
     """6번 화면: 상자 포장 연출, 몇 초 후 자동으로 결과 화면 이동"""
-    today = timezone.localdate()
+    today = get_today()
 
     if today.weekday() != 6 and not request.user.is_superuser:
         return redirect("routines:routine_list")
@@ -472,22 +472,37 @@ def weekly_box_loading(request):
 
 @login_required
 def weekly_box_result(request):
-    """7번 화면: 이번 주 상자 결과"""
-    today = timezone.localdate()
-    week_start = today - timedelta(days=today.weekday())
+    """7번 화면: 이번 주 상자 결과 (+ 지난 주간 탭으로 과거 상자 조회)"""
+    today = get_today()
+    current_week_start = today - timedelta(days=today.weekday())
 
-    weekly_box = get_object_or_404(
+    # ?week=YYYY-MM-DD 로 과거 주를 선택할 수 있음. 없으면 이번 주.
+    selected_week_param = request.GET.get("week")
+
+    if selected_week_param:
+        try:
+            selected_week_start = date.fromisoformat(selected_week_param)
+        except ValueError:
+            selected_week_start = current_week_start
+    else:
+        selected_week_start = current_week_start
+
+    selected_box = get_object_or_404(
         WeeklyBox,
         user=request.user,
-        week_start=week_start,
+        week_start=selected_week_start,
     )
+
+    recent_boxes = get_recent_weekly_boxes(request.user, today)
 
     return render(
         request,
         "routines/weekly_box_result.html",
         {
             "today": today,
-            "week_start": week_start,
-            "weekly_box": weekly_box,
+            "week_start": current_week_start,
+            "selected_box": selected_box,
+            "selected_week_start": selected_week_start,
+            "recent_boxes": recent_boxes,
         },
     )
