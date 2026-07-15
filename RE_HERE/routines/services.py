@@ -1,9 +1,15 @@
-from datetime import timedelta
-
+from datetime import timedelta, date
+from django.conf import settings
 from django.db.models import Q
 from django.utils import timezone
 
 from .models import Routine, RoutineRecord, WeeklyBox
+
+def get_today():
+    test_date = getattr(settings, "DEBUG_TEST_DATE", None)
+    if settings.DEBUG and test_date:
+        return date.fromisoformat(test_date)
+    return timezone.localdate()
 
 
 def get_routines_for_date(user, target_date):
@@ -69,7 +75,7 @@ def get_weekly_summary(user, reference_date=None):
     월요일부터 일요일까지 완료 상태를 반환한다.
     """
 
-    reference_date = reference_date or timezone.localdate()
+    reference_date = reference_date or get_today()
 
     monday = reference_date - timedelta(
         days=reference_date.weekday()
@@ -107,7 +113,7 @@ def get_or_create_weekly_box(user, reference_date=None):
     (TODO: 이번 주 EmotionTag/Bandage 조합을 기준으로 색상을 매칭하는 로직 추가 예정)
     """
 
-    reference_date = reference_date or timezone.localdate()
+    reference_date = reference_date or get_today()
 
     week_start = reference_date - timedelta(
         days=reference_date.weekday()
