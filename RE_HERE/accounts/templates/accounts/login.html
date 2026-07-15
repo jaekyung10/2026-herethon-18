@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{% static 'accounts/css/login.css' %}">
     <title>로그인 페이지</title>
 </head>
-<body>
+<body data-error="{% if form.non_field_errors %}{{ form.non_field_errors.0 }}{% endif %}">
     <div class="main-container">
         <form class="login-container card" id="loginForm" method="post" novalidate>
             {% csrf_token %}
@@ -19,7 +19,7 @@
 
             <div class="input-container">
                 <input
-                    class="field phone-number-input {% if form.phone_number.errors or form.non_field_errors %}is-error{% endif %}"
+                    class="field phone-number-input"
                     id="phoneInput"
                     name="phone_number"
                     type="tel"
@@ -30,7 +30,7 @@
                 >
 
                 <input
-                    class="field password-input {% if form.non_field_errors %}is-error{% endif %}"
+                    class="field password-input"
                     id="passwordInput"
                     name="password"
                     type="password"
@@ -38,7 +38,7 @@
                     autocomplete="current-password"
                 >
                 <!-- sign-2 예외처리: 전화번호/비밀번호 불일치 안내 -->
-                <p class="helper-text login-alert {% if not form.non_field_errors %}hidden{% endif %}" id="loginHelper">{{ form.non_field_errors.0 }}</p>
+                <p class="helper-text is-error hidden" id="loginHelper"></p>
             </div>
         </form>
 
@@ -46,8 +46,6 @@
             <button type="submit" form="loginForm" class="btn btn-primary login-button" id="submitBtn">완료</button>
         </div>
     </div>
-
-    <div class="toast" id="toast"></div>
 
     <script src="{% static 'accounts/js/login.js' %}"></script>
 </body>

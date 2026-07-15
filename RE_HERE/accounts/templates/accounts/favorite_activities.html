@@ -7,54 +7,54 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
     <link rel="stylesheet" href="{% static 'accounts/css/favorites.css' %}">
-    <title>내가 찜한 상담사</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/favorites-list.css' %}">
+    <title>내가 찜한 활동</title>
 </head>
 <body>
-    <div class="modal-overlay">
-        <div class="modal-card">
-            <div class="modal-header-row">
-                <h1 class="modal-heading">내가 찜한 상담사</h1>
-                <a href="{% url 'accounts:mypage' %}" class="modal-close-btn" aria-label="닫기">
+    <div class="favorites-page">
+        <div class="fav-modal-card">
+            <div class="fav-modal-header-row">
+                <h1 class="fav-modal-heading">내가 찜한 활동</h1>
+                <a href="{% url 'accounts:mypage' %}" class="fav-modal-close-btn" aria-label="닫기">
                     <img src="{% static 'accounts/assets/img/Close_square.svg' %}" alt="" width="20" height="20">
                 </a>
             </div>
-            <hr class="modal-divider">
+            <hr class="fav-modal-divider">
 
             {% if favorites %}
                 <ul class="fav-list">
                     {% for fav in favorites %}
                         <li class="fav-row fav-row-counselor">
-                            <a class="fav-row-link" href="{% url 'counseling:counselor_detail' fav.counselor.id %}">
-                                {% if fav.counselor.profile_image %}
-                                    <img class="fav-thumb" src="{{ fav.counselor.profile_image.url }}" alt="">
-                                {% else %}
-                                    <span class="fav-thumb"></span>
-                                {% endif %}
-                                <span class="fav-counselor-body">
-                                    <span class="fav-title">{{ fav.counselor.name }}</span>
-                                    <span class="fav-tag-row">
-                                        <span class="fav-tag">{{ fav.counselor.category.name }}</span>
-                                        {% if fav.counselor.region %}
-                                            <span class="fav-tag">{{ fav.counselor.region }}</span>
-                                        {% endif %}
+                            <div class="fav-row-top">
+                                <a class="fav-row-link" href="{% url 're_acts:activity_detail' fav.activity.id %}">
+                                    {% if fav.activity.image %}
+                                        <img class="fav-thumb" src="{{ fav.activity.image.url }}" alt="">
+                                    {% else %}
+                                        <span class="fav-thumb"></span>
+                                    {% endif %}
+                                    <span class="fav-counselor-body">
+                                        <span class="fav-title">{{ fav.activity.title }}</span>
+                                        <span class="fav-tag-row">
+                                            <span class="fav-tag">{{ fav.activity.get_category_display }}</span>
+                                        </span>
                                     </span>
-                                </span>
-                            </a>
-                            <form method="post" action="{% url 'counseling:toggle_counselor_favorite' fav.counselor.id %}" class="fav-heart-form">
-                                {% csrf_token %}
-                                <input type="hidden" name="next" value="{% url 'accounts:favorite_counselor_list' %}">
-                                <button type="submit" class="fav-heart-btn" aria-label="찜 해제">
-                                    <img src="{% static 'accounts/assets/img/Favorite_fill.svg' %}" alt="" width="20" height="20">
-                                </button>
-                            </form>
-                            <span class="fav-mode-badge">{{ fav.counselor.get_counseling_mode_display }}</span>
+                                </a>
+                                <form method="post" action="{% url 're_acts:toggle_favorite' fav.activity.id %}" class="fav-heart-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'accounts:favorite_activity_list' %}">
+                                    <button type="submit" class="fav-heart-btn" aria-label="찜 해제">
+                                        <img src="{% static 'accounts/assets/img/Favorite_fill.svg' %}" alt="" width="20" height="20">
+                                    </button>
+                                </form>
+                            </div>
+                            <span class="fav-mode-badge">{% if fav.activity.is_recruiting %}모집중{% else %}모집마감{% endif %}</span>
                         </li>
                     {% endfor %}
                 </ul>
             {% else %}
-                <p class="empty-state">아직 찜한 상담사가 없어요.<br>마음에 드는 상담사를 찜해보세요.</p>
+                <p class="empty-state">아직 찜한 활동이 없어요.<br>마음에 드는 활동을 찜해보세요.</p>
             {% endif %}
         </div>
-    </div>
+    </div><!-- /.favorites-page -->
 </body>
 </html>

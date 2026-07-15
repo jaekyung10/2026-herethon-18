@@ -366,7 +366,7 @@ button {
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    padding: 13px;
+    padding: 12px;
     flex: 1;
     transition: opacity 0.15s ease;
 }
@@ -491,9 +491,9 @@ button {
     position: absolute;
     bottom: 0;
 }
-/* ---------- 탈퇴 모달 v2 (X 닫기 + 굵은 질문 + 단일 버튼 디자인) ---------- */
+/* ---------- 탈퇴 모달 ---------- */
 .modal-card-v2 {
-    text-align: left;
+    text-align: center;
 }
 
 .modal-header-row {
@@ -503,7 +503,7 @@ button {
 }
 
 .modal-heading {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
     color: #000000;
 }
@@ -525,10 +525,11 @@ button {
 .modal-divider {
     border: none;
     border-top: 2px solid #000000;
-    margin: 12px 0 28px;
+    margin: 4px 0 28px;
 }
 
 .modal-question {
+    text-align: left;
     font-size: 18px;
     font-weight: 800;
     color: #000000;
@@ -537,16 +538,19 @@ button {
 }
 
 .modal-subtext {
-    margin-top: 10px;
-    font-size: 12px;
+    margin-top: -8px;
+    font-size: 8px;
     color: var(--text-sub);
     text-align: center;
     line-height: 1.5;
 }
 
 .modal-confirm-solo {
-    margin-top: 36px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
     background-color: var(--accent);
-    color: #FFFFFF;
-    width: 100%;
+    color: #333333;
+    border-radius: 50px;
+    align-self: center;
 }

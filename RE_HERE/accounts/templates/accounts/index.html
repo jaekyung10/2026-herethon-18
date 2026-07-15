@@ -11,12 +11,11 @@
 <body>
     <div class="main-container">
         <div class="welcome-container">
-            <p><strong>RE : HERE</strong>에<br>오신 것을 환영합니다</p>
+            <p>Welcome to. <br><strong>RE : HERE</strong></p>
         </div>
-
         <div class="entry-container">
-            <a href="{% url 'accounts:signup' %}" class="signup-button">회원가입</a>
-            <a href="{% url 'accounts:login' %}" class="login-button">로그인</a>
+            <a class="signup-button" href="{% url 'accounts:signup' %}"><p>회원가입</p></a>
+            <a class="login-button" href="{% url 'accounts:login' %}"><p>로그인</p></a>
         </div>
     </div>
 </body>

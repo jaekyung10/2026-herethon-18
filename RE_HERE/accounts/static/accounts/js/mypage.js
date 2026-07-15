@@ -16,6 +16,11 @@
     const feedbackCancelBtn = document.getElementById('feedbackCancelBtn');
     const feedbackSubmitBtn = document.getElementById('feedbackSubmitBtn');
 
+    const wishActivityCard = document.getElementById('wishActivityCard');
+    const wishCounselorCard = document.getElementById('wishCounselorCard');
+    const favoritesModal = document.getElementById('favoritesModal');
+    const favoritesModalBody = document.getElementById('favoritesModalBody');
+
     const backBtn = document.getElementById('backBtn');
     const toast = document.getElementById('toast');
     let toastTimer = null;
@@ -33,10 +38,12 @@
 
     function openModal(modalEl) {
         modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
     }
 
     function closeModal(modalEl) {
         modalEl.classList.add('hidden');
+        document.body.style.overflow = '';
     }
 
     // ------------------------------------------------------------------
@@ -106,6 +113,56 @@
         }
         closeModal(feedbackModal);
         showToast('의견 저장 기능은 아직 준비 중이에요.');
+    });
+
+    // ------------------------------------------------------------------
+    // 마이페이지-1: 찜한 활동 / 찜한 상담사 -> 모달로 열기
+    // favorite_activity_list / favorite_counselor_list 뷰(전체 페이지)를 그대로 fetch해서
+    // 그 안의 .modal-card 내용만 꺼내 favoritesModalBody에 넣는 방식.
+    // (뷰/템플릿은 그대로 두고, JS가 프론트에서만 "모달처럼" 보이게 처리)
+    // ------------------------------------------------------------------
+    async function openFavoritesModal(url) {
+        favoritesModalBody.innerHTML = '';
+        openModal(favoritesModal);
+
+        try {
+            const res = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            });
+
+            if (!res.ok) throw new Error('요청 실패');
+
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const modalCard = doc.querySelector('.fav-modal-card');
+
+            if (!modalCard) throw new Error('fav-modal-card 없음');
+
+            favoritesModalBody.innerHTML = modalCard.innerHTML;
+        } catch (err) {
+            closeModal(favoritesModal);
+            showToast('목록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.');
+        }
+    }
+
+    wishActivityCard.addEventListener('click', (e) => {
+        e.preventDefault();
+        openFavoritesModal(wishActivityCard.href);
+    });
+
+    wishCounselorCard.addEventListener('click', (e) => {
+        e.preventDefault();
+        openFavoritesModal(wishCounselorCard.href);
+    });
+
+    // favoritesModalBody 안에서 fetch로 가져온 콘텐츠의 닫기 버튼(.fav-modal-close-btn)을 클릭하면
+    // 원래는 accounts:mypage로 페이지 이동하는 링크지만, 모달 안에서는 페이지 이동 대신 모달만 닫음
+    favoritesModalBody.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('.fav-modal-close-btn');
+        if (closeBtn) {
+            e.preventDefault();
+            closeModal(favoritesModal);
+        }
     });
 
     // ------------------------------------------------------------------
