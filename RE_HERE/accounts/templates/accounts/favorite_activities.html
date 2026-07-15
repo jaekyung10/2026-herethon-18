@@ -1,167 +1,60 @@
-<!-- accounts/templates/accounts/favorite_activities.html -->
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-    <title>찜한 활동</title>
-
-    <style>
-        body {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 24px;
-            font-family: Arial, sans-serif;
-            background-color: #f7f7f7;
-        }
-
-        .page-header {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 48px;
-            margin-bottom: 24px;
-        }
-
-        .page-header h1 {
-            margin: 0;
-            font-size: 24px;
-            text-align: center;
-        }
-
-        .back-link {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
-            color: #333333;
-            font-size: 36px;
-            line-height: 1;
-            text-decoration: none;
-        }
-
-        .activity-card {
-            padding: 20px;
-            margin-bottom: 16px;
-            border-radius: 16px;
-            background-color: #ffffff;
-            border: 1px solid #dddddd;
-        }
-
-        .activity-card h2 {
-            margin-top: 0;
-            margin-bottom: 16px;
-            font-size: 20px;
-        }
-
-        .detail-link {
-            display: inline-block;
-            margin-right: 12px;
-            color: #333333;
-        }
-
-        .favorite-form {
-            display: inline-block;
-            margin-top: 16px;
-        }
-
-        .favorite-button {
-            padding: 8px 12px;
-            border: none;
-            border-radius: 8px;
-            background-color: #eeeeee;
-            color: #333333;
-            cursor: pointer;
-        }
-
-        .empty-state {
-            margin-top: 60px;
-            color: #777777;
-            text-align: center;
-            line-height: 1.6;
-        }
-
-        .find-link {
-            display: inline-block;
-            margin-top: 12px;
-            color: #333333;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/favorites.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/favorites-list.css' %}">
+    <title>내가 찜한 활동</title>
 </head>
-
 <body>
-    <header class="page-header">
-        <a
-            href="{% url 'accounts:mypage' %}"
-            class="back-link"
-            aria-label="마이페이지로 돌아가기"
-        >
-            ‹
-        </a>
-
-        <h1>찜한 활동</h1>
-    </header>
-
-    <main>
-        {% for favorite in favorites %}
-            <article class="activity-card">
-                <h2>
-                    {{ favorite.activity.title }}
-                </h2>
-
-                <a
-                    href="{% url 're_acts:activity_detail' favorite.activity.id %}"
-                    class="detail-link"
-                >
-                    자세히 보기
+    <div class="favorites-page">
+        <div class="fav-modal-card">
+            <div class="fav-modal-header-row">
+                <h1 class="fav-modal-heading">내가 찜한 활동</h1>
+                <a href="{% url 'accounts:mypage' %}" class="fav-modal-close-btn" aria-label="닫기">
+                    <img src="{% static 'accounts/assets/img/Close_square.svg' %}" alt="" width="20" height="20">
                 </a>
+            </div>
+            <hr class="fav-modal-divider">
 
-                <form
-                    method="post"
-                    action="{% url 're_acts:toggle_favorite' favorite.activity.id %}"
-                    class="favorite-form"
-                >
-                    {% csrf_token %}
-
-                    <input
-                        type="hidden"
-                        name="next"
-                        value="{{ request.get_full_path }}"
-                    >
-
-                    <button
-                        type="submit"
-                        class="favorite-button"
-                    >
-                        ♥ 찜 해제
-                    </button>
-                </form>
-            </article>
-
-        {% empty %}
-            <section class="empty-state">
-                <p>
-                    아직 찜한 활동이 없어요.
-                </p>
-
-                <a
-                    href="{% url 're_acts:activity_list' %}"
-                    class="find-link"
-                >
-                    조금 더 찾아보러 가기
-                </a>
-            </section>
-        {% endfor %}
-    </main>
+            {% if favorites %}
+                <ul class="fav-list">
+                    {% for fav in favorites %}
+                        <li class="fav-row fav-row-counselor">
+                            <div class="fav-row-top">
+                                <a class="fav-row-link" href="{% url 're_acts:activity_detail' fav.activity.id %}">
+                                    {% if fav.activity.image %}
+                                        <img class="fav-thumb" src="{{ fav.activity.image.url }}" alt="">
+                                    {% else %}
+                                        <span class="fav-thumb"></span>
+                                    {% endif %}
+                                    <span class="fav-counselor-body">
+                                        <span class="fav-title">{{ fav.activity.title }}</span>
+                                        <span class="fav-tag-row">
+                                            <span class="fav-tag">{{ fav.activity.get_category_display }}</span>
+                                        </span>
+                                    </span>
+                                </a>
+                                <form method="post" action="{% url 're_acts:toggle_favorite' fav.activity.id %}" class="fav-heart-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'accounts:favorite_activity_list' %}">
+                                    <button type="submit" class="fav-heart-btn" aria-label="찜 해제">
+                                        <img src="{% static 'accounts/assets/img/Favorite_fill.svg' %}" alt="" width="20" height="20">
+                                    </button>
+                                </form>
+                            </div>
+                            <span class="fav-mode-badge">{% if fav.activity.is_recruiting %}모집중{% else %}모집마감{% endif %}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-state">아직 찜한 활동이 없어요.<br>마음에 드는 활동을 찜해보세요.</p>
+            {% endif %}
+        </div>
+    </div><!-- /.favorites-page -->
 </body>
 </html>

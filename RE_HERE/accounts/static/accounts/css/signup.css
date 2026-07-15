@@ -1,0 +1,235 @@
+:root {
+    --bg-card: #EDEDED;
+    --bg-pill: #D9D9D9;
+    --text-main: #333333;
+    --text-sub: #8C8C8C;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+}
+
+/* ---------- 공통 스타일 ---------- */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px 12px;
+    width: 100%;
+}
+
+.field {
+    width: 100%;
+    background-color: var(--bg-pill);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 10pt;
+    color: var(--text-main);
+    outline: none;
+    font-family: inherit;
+}
+
+.field::placeholder {
+    font-weight: 100;
+    align-items: center;
+    font-size: 10px;
+    color: #000;
+}
+
+.field.is-error {
+    outline: 1.5px solid #E0837A;
+}
+
+.btn {
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn:active {
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background-color: #666666;
+    color: #000;
+    font-weight: 600;
+    padding: 16px;
+    width: 100%;
+}
+
+.btn-primary:disabled {
+    background-color: #C2C2C2;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: #666666;
+    color: #fff;
+    font-weight: 300;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+.helper-text {
+    font-size: 8px;
+    color: #000;
+    margin-top: 6px;
+}
+
+.helper-text.is-error {
+    color: #D9695E;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #FFFFFF 0%, #F6F6F6 55%, #EDEDED 100%);
+    z-index: 50;
+}
+
+.overlay p {
+    font-size: 15px;
+    font-weight: 500;
+    color: #4D4D4D;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%) translateY(12px);
+    background-color: #3D3D3D;
+    color: #fff;
+    font-size: 13px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+    max-width: 320px;
+    text-align: center;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- signup page ---------- */
+body {
+    background-color: #F6F6F6 !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    letter-spacing: -0.32px;
+    min-height: 100vh;
+    width: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 24px 80px;
+    gap: 16px;
+}
+
+.signup-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-container {
+    margin: 8px auto;
+}
+
+.info-title {
+    margin-top: -8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+}
+
+.info-text {
+    font-size: 8px;
+    color: #000;
+    margin-top: 0px;
+    margin-bottom: -12px;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name-input {
+    margin-top: -8px;
+    width: auto;
+    padding: 4px auto;
+    border-radius: 20px;
+}
+
+.phone-row {
+    display: flex;
+    gap: 8px;
+}
+
+.phone-number-input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px auto;
+    border-radius: 20px;
+}
+
+.duplicate-check-button {
+    font-size: 10px;
+    border-radius: 20px;
+}
+
+.number-check-alert {
+    margin-top: -4px;
+    margin-bottom: -4px;
+    margin-left: 4px;
+    text-align: left;
+}
+
+.number-check-alert.is-error {
+    color: #D9695E;
+}
+
+.number-check-alert.is-success {
+    color: #5E9E7A;
+}
+
+.password-input {
+    width: auto;
+    padding: 4px auto;
+    border-radius: 20px;
+}
+
+.submit-row {
+    display: flex;
+    justify-content: center;
+}
+
+.signup-button {
+    width: auto;
+    min-width: 128px;
+    padding: 12px 28px;
+    border-radius: 20px;
+}

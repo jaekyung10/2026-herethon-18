@@ -1,0 +1,262 @@
+:root {
+    --bg-card: #EDEDED;
+    --bg-pill: #D9D9D9;
+    --text-main: #333333;
+    --text-sub: #8C8C8C;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+}
+
+/* ---------- 공통 스타일 (signup.css와 동일한 컴포넌트 규칙) ---------- */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px 12px;
+    width: 100%;
+}
+
+.field {
+    width: 100%;
+    background-color: var(--bg-pill);
+    border: none;
+    border-radius: 8px;
+    padding: 16px 16px;
+    text-align: center;
+    font-size: 10pt;
+    color: var(--text-main);
+    outline: none;
+    font-family: inherit;
+}
+
+.field::placeholder {
+    font-weight: 100;
+    align-items: center;
+    font-size: 10px;
+    color: #000;
+}
+
+.field.is-error {
+    outline: 1.5px solid #E0837A;
+}
+
+.btn {
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn:active {
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background-color: #666666;
+    color: #000;
+    font-weight: 600;
+    padding: 16px;
+    width: 100%;
+}
+
+.btn-primary:disabled {
+    background-color: #C2C2C2;
+    cursor: not-allowed;
+}
+
+.helper-text {
+    font-size: 8px;
+    color: #000;
+    text-align: left;
+    margin-top: -4px;
+    margin-left: 4px;
+}
+
+.helper-text.is-error {
+    color: #D9695E;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%) translateY(12px);
+    background-color: #3D3D3D;
+    color: #fff;
+    font-size: 13px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+    max-width: 320px;
+    text-align: center;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 모달 (가입 정보 없음 안내) ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 100;
+    padding: 24px;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 320px;
+    background-color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 24px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.modal-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.modal-btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.modal-btn-row .btn {
+    padding: 13px;
+    flex: 1;
+    width: auto;
+    font-weight: 600;
+}
+
+.modal-btn-cancel {
+    background-color: #EDEDED;
+    color: var(--text-main);
+}
+
+.modal-btn-confirm {
+    background-color: #666666;
+    color: #FFFFFF;
+}
+
+/* ---------- 온보딩-6: 로그인 완료 오버레이 (onboarding.css .overlay 참고) ---------- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle 200px at center, #D9D9D9 0%, #E8E8E8 45%, #F6F6F6 100%);
+    z-index: 90;
+}
+
+.overlay p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+}
+
+/* ---------- login page ---------- */
+body {
+    background-color: #F6F6F6 !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    letter-spacing: -0.32px;
+    min-height: 100vh;
+    width: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 24px 80px;
+    gap: 16px;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-container p {
+    font-size: 18px;
+    margin: 8px auto;
+    font-weight: 600;
+    color: #000;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phone-number-input,
+.password-input {
+    width: auto;
+    padding: 4px auto;
+    border-radius: 12px;
+}
+
+.login-alert {
+    margin-top: 0;
+    text-align: left;
+    margin-left: 4px;
+}
+
+.submit-row {
+    display: flex;
+    justify-content: center;
+}
+
+.login-button {
+    width: auto;
+    min-width: 128px;
+    padding: 12px 28px;
+    border-radius: 20px;
+}
+
+.signup-link-row {
+    display: flex;
+    justify-content: center;
+}
+
+.signup-link {
+    font-size: 12px;
+    color: var(--text-sub);
+}
+
+.signup-link strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
