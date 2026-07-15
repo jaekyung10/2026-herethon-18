@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import (RoutineRecord, EmotionTag, Routine, Emotion, Bandage, EmotionTag,)
+from .models import (RoutineRecord, Routine, Emotion, Bandage, EmotionTag, WeeklyBox)
 
 
 class RoutineRecordInline(admin.TabularInline):
@@ -126,5 +126,21 @@ class EmotionTagAdmin(admin.ModelAdmin):
     date_hierarchy = "date"
 
 
-
+@admin.register(WeeklyBox)
+class WeeklyBoxAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "user",
+        "week_start",
+        "color_code",
+        "created_at",
+    )
+    list_filter = (
+        "week_start",
+    )
+    search_fields = (
+        "user__username",
+    )
+    list_select_related = ("user",)
+    ordering = ("-week_start",)
 
