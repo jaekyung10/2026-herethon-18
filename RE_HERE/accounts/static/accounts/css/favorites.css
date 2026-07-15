@@ -1,0 +1,18 @@
+/* ---------- 찜 목록을 "단독 페이지"로 열었을 때(JS 없이 URL 직접 접근)의 배경/레이아웃 ---------- */
+
+body {
+    background-color: #F6F6F6 !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.favorites-page {
+    width: 390px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F6F6F6;
+    padding: 24px;
+}

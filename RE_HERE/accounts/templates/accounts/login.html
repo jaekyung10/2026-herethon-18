@@ -1,41 +1,52 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>로그인</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/login.css' %}">
+    <title>로그인 페이지</title>
 </head>
-<body>
+<body data-error="{% if form.non_field_errors %}{{ form.non_field_errors.0 }}{% endif %}">
+    <div class="main-container">
+        <form class="login-container card" id="loginForm" method="post" novalidate>
+            {% csrf_token %}
+            <div class="info-container">
+                <p>RE : HERE 에 오신 것을 환영합니다.</p>
+            </div>
 
-<h1>(서비스명)에 오신 것을 환영합니다.</h1>
+            <div class="input-container">
+                <input
+                    class="field phone-number-input"
+                    id="phoneInput"
+                    name="phone_number"
+                    type="tel"
+                    inputmode="numeric"
+                    placeholder="전화번호"
+                    autocomplete="off"
+                    value="{{ form.phone_number.value|default:'' }}"
+                >
 
-<form method="post">
-    {% csrf_token %}
+                <input
+                    class="field password-input"
+                    id="passwordInput"
+                    name="password"
+                    type="password"
+                    placeholder="비밀번호"
+                    autocomplete="current-password"
+                >
+                <!-- sign-2 예외처리: 전화번호/비밀번호 불일치 안내 -->
+                <p class="helper-text is-error hidden" id="loginHelper"></p>
+            </div>
+        </form>
 
-    <input
-        type="text"
-        name="phone_number"
-        placeholder="전화번호"
-        required
-    >
+        <div class="submit-row">
+            <button type="submit" form="loginForm" class="btn btn-primary login-button" id="submitBtn">완료</button>
+        </div>
+    </div>
 
-    <br><br>
-
-    <input
-        type="password"
-        name="password"
-        placeholder="비밀번호"
-        required
-    >
-
-    <br><br>
-
-    <button type="submit">완료</button>
-
-</form>
-
-{% if form.errors %}
-    {{ form.errors }}
-{% endif %}
-
+    <script src="{% static 'accounts/js/login.js' %}"></script>
 </body>
 </html>

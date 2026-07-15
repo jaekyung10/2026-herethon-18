@@ -1,28 +1,45 @@
-<form method="post">
-{% csrf_token %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/onboarding.css' %}">
+    <title>온보딩 페이지</title>
+</head>
+<body>
+    <div class="bg-glow" aria-hidden="true"></div>
 
-<label>
-        <input type="radio" name="answer" value="1">
-        침대 밖으로 나가기 조차 버거워요.(무기력/방전)
-    </label><br>
+    <div class="main-container">
+        <p class="survey-notice">
+            <strong>서비스 이용 전</strong><br>
+            몇 가지 질문에 대답이 필요해요!
+        </p>
 
-    <label>
-        <input type="radio" name="answer" value="2">
-        집 안에서 사소하게 움직일 힘은 있어요.(집안 활동 가능)
-    </label><br>
+        <div class="question-container" id="questionContainer">
+            <p class="question-title">Q3. &quot;나에게 가장 포근한 위로를 주는<br>감각은 무엇인가요?&quot;</p>
 
-    <label>
-        <input type="radio" name="answer" value="3">
-        가볍게 집 근처나 바깥 바람을 쐬고 싶어요.(외출 가능)
-    </label><br>
+            {% if error_message %}
+                <p class="helper-text is-error">{{ error_message }}</p>
+            {% endif %}
 
-    <label>
-        <input type="radio" name="answer" value="4">
-        땀을 흘리거나 무언가에 온전히 몰두하고 싶어요.(활동적)
-    </label><br>
-
-    <button type="submit">다음</button>
-
-    {% if error_message %}
-    <p>{{ error_message }}</p>
-{% endif %}
+            <form method="post" class="option-list">
+                {% csrf_token %}
+                <button type="submit" name="answer" value="1" class="option-button{% if selected_answer == 1 %} is-selected{% endif %}">
+                    조용히 사색하는 시간 <span class="desc">(일기 쓰기, 명상, 독서 등 내면 채우기)</span>
+                </button>
+                <button type="submit" name="answer" value="2" class="option-button{% if selected_answer == 2 %} is-selected{% endif %}">
+                    손으로 사부작거리는 몰입 <span class="desc">(청소, 요리, 반려식물 돌보기 등 무언가 정돈하기)</span>
+                </button>
+                <button type="submit" name="answer" value="3" class="option-button{% if selected_answer == 3 %} is-selected{% endif %}">
+                    몸을 움직이는 건강한 자극 <span class="desc">(가벼운 산책, 스트레칭, 샤워 등 몸 깨우기)</span>
+                </button>
+                <button type="submit" name="answer" value="4" class="option-button{% if selected_answer == 4 %} is-selected{% endif %}">
+                    따뜻한 시선과 온기 나누기 <span class="desc">(식물/동물 교감, 소소한 연대, 누군가에게 작은 친절 베풀기)</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
