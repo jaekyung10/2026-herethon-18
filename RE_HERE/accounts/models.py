@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
+from routines.models import MIND_TYPE_CHOICES
+
 
 
 class UserProfile(models.Model):
@@ -14,3 +16,11 @@ class UserProfile(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    mind_type = models.CharField(
+        max_length=10,
+        choices=MIND_TYPE_CHOICES,
+        blank=True,
+        default="",
+        verbose_name="마음 유형",
+    )

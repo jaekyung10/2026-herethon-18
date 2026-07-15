@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>루틴 세팅</title>
+</head>
+<body>
+
+<p>{{ username }}님께 추천할 만한</p>
+<p>루틴으로 세팅해드릴게요!</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">확인</button>
+</form>
+
+</body>
+</html>

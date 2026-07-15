@@ -20,9 +20,8 @@ urlpatterns = [
     path( "mypage/favorites/activities/", views.favorite_activity_list, name="favorite_activity_list", ),
     path( "mypage/favorites/counselors/", views.favorite_counselor_list, name="favorite_counselor_list",
     ),
-    path(
-        "mypage/support/",
-        views.support_guide,
-        name="support_guide",
-    ),
+    path("mypage/support/", views.support_guide, name="support_guide",),
+    path("onboarding/mind-type/", views.mind_type_reveal, name="mind_type_reveal"),
+    path("onboarding/routine-setup/", views.routine_setup, name="routine_setup"),
+
 ]
