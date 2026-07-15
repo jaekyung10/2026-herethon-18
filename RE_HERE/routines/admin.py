@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import (RoutineRecord, Routine, Emotion, Bandage, EmotionTag, WeeklyBox)
+from .models import (RoutineRecord, Routine, Emotion, Bandage, EmotionTag, WeeklyBox, RoutineTemplate)
 
 
 class RoutineRecordInline(admin.TabularInline):
@@ -143,4 +143,28 @@ class WeeklyBoxAdmin(admin.ModelAdmin):
     )
     list_select_related = ("user",)
     ordering = ("-week_start",)
+
+@admin.register(RoutineTemplate)
+class RoutineTemplateAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "mind_type",
+        "title",
+        "start_time",
+        "order",
+        "is_active",
+    )
+    list_filter = (
+        "mind_type",
+        "is_active",
+    )
+    search_fields = (
+        "title",
+    )
+    list_editable = (
+        "order",
+        "is_active",
+    )
+    ordering = ("mind_type", "order")
+
 

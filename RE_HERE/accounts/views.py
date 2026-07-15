@@ -6,10 +6,12 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.utils import timezone
 
+from collections import Counter
 from .forms import SignUpForm, LoginForm
 from .models import UserProfile
 from counseling.models import CounselorFavorite
 from re_acts.models import ReActFavorite
+from routines.models import Routine, RoutineTemplate
 
 
 def index(request):
@@ -66,6 +68,7 @@ def signup(request):
     )
 
 
+#사용자 유형 분류
 def get_onboarding_user(request):
     user_id = request.session.get("onboarding_user_id")
 
@@ -74,6 +77,25 @@ def get_onboarding_user(request):
 
     return User.objects.filter(id=user_id).first()
 
+
+ANSWER_INDEX_TO_MIND_TYPE = {
+    1: "green",
+    2: "sky",
+    3: "wind",
+    4: "sun",
+}
+
+def determine_mind_type(profile):
+    answers = [profile.question1, profile.question2, profile.question3]
+    counter = Counter(answers)
+
+    max_count = max(counter.values())
+    candidates = sorted(
+        answer for answer, count in counter.items() if count == max_count
+    )
+    chosen_answer = candidates[0]
+
+    return ANSWER_INDEX_TO_MIND_TYPE[chosen_answer]
 
 # 온보딩 1
 def onboarding1(request):
@@ -171,6 +193,7 @@ def onboarding3(request):
         if answer in {"1", "2", "3", "4"}:
             profile.question3 = int(answer)
             profile.is_onboarding_completed = True
+            profile.mind_type = determine_mind_type(profile)
             profile.save()
 
             return redirect("accounts:signup_complete")
@@ -183,7 +206,6 @@ def onboarding3(request):
                 "selected_answer": profile.question3,
             },
         )
-
     return render(
         request,
         "accounts/onboarding3.html",
@@ -191,6 +213,71 @@ def onboarding3(request):
             "selected_answer": profile.question3,
         },
     )
+
+    
+# 마음 유형 공개
+def mind_type_reveal(request):
+    user = get_onboarding_user(request)
+
+    if user is None:
+        return redirect("accounts:signup")
+
+    profile = UserProfile.objects.get(user=user)
+
+    if not profile.mind_type:
+        return redirect("accounts:onboarding3")
+
+    return render(
+        request,
+        "accounts/mindtype_reveal.html",
+        {
+            "username": user.username,
+            "mind_type_label": profile.get_mind_type_display(),
+        },
+    )
+
+
+
+# 유형별 기본 루틴 세팅
+def routine_setup(request):
+    user = get_onboarding_user(request)
+
+    if user is None:
+        return redirect("accounts:signup")
+
+    profile = UserProfile.objects.get(user=user)
+
+    if not profile.mind_type:
+        return redirect("accounts:onboarding3")
+
+    if request.method == "POST":
+        # 이미 루틴이 생성된 적 없다면, 유형별 기본 루틴을 그대로 복사해서 만들어준다
+        if not Routine.objects.filter(user=user).exists():
+            templates = RoutineTemplate.objects.filter(
+                mind_type=profile.mind_type,
+                is_active=True,
+            ).order_by("order")
+
+            for index, template in enumerate(templates):
+                Routine.objects.create(
+                    user=user,
+                    title=template.title,
+                    start_time=template.start_time,
+                    order=index,
+                )
+
+        request.session.pop("onboarding_user_id", None)
+        return redirect("accounts:index")
+
+    return render(
+        request,
+        "accounts/routine_setup.html",
+        {
+            "username": user.username,
+            "mind_type_label": profile.get_mind_type_display(),
+        },
+    )
+
 
 
 # 회원가입 및 온보딩 완료 후
@@ -215,10 +302,8 @@ def signup_complete(request):
         return redirect("accounts:onboarding3")
 
     if request.method == "POST":
-        # 온보딩용 세션 제거 후 첫 화면으로 이동
-        request.session.pop("onboarding_user_id", None)
-        return redirect("accounts:index")
-
+        return redirect("accounts:mindtype_reveal")
+    
     return render(
         request,
         "accounts/signup_complete.html",

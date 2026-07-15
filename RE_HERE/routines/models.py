@@ -3,6 +3,47 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 
+MIND_TYPE_CHOICES = [
+    ("green", "초록빛"),
+    ("sky", "하늘빛"),
+    ("wind", "바람빛"),
+    ("sun", "햇살빛"),
+]
+
+class RoutineTemplate(models.Model):
+    """
+    마음 유형(mind_type)별 기본(고정) 루틴.
+    온보딩 완료 시 유저의 mind_type에 맞는 템플릿을 그대로 복사해서
+    Routine을 만들어준다. admin에서 자유롭게 추가/수정 가능.
+    """
+    mind_type = models.CharField(
+        max_length=10,
+        choices=MIND_TYPE_CHOICES,
+        verbose_name="마음 유형",
+    )
+    title = models.CharField(
+        max_length=100,
+        verbose_name="루틴명",
+    )
+    start_time = models.TimeField(
+        verbose_name="시작 시간",
+    )
+    order = models.PositiveIntegerField(
+        default=0,
+        verbose_name="정렬 순서",
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="사용 여부",
+    )
+
+    class Meta:
+        ordering = ["mind_type", "order"]
+
+    def __str__(self):
+        return f"[{self.get_mind_type_display()}] {self.title}"
+
+
 class Routine(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
