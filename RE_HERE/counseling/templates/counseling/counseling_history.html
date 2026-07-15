@@ -4,6 +4,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
@@ -21,56 +22,79 @@
   <div class="app-container">
 
     <!-- 상단 헤더 -->
-    <header class="page-header">
+    <header class="counseling-header">
+
+      <!-- 뒤로가기 -->
       <a
         href="{% url 'counseling:counselor_list' %}"
-        class="back-link"
+        class="back-button"
         aria-label="상담사 목록으로 돌아가기"
       >
-        ‹
+        <img
+          src="{% static 'counseling/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
       </a>
 
-      <h1>내 이전 상담 기록</h1>
+      <!-- 제목과 날짜 -->
+      <div class="header-title-area">
+        <h1 class="page-title">상담</h1>
+
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+      </div>
+
     </header>
 
-    <!-- 상담 기록 목록 -->
+    <!-- 상담 기록 영역 -->
     <main class="history-main">
 
-      {% for reservation in reservations %}
+      <h2 class="history-title">
+        내 이전 상담 기록
+      </h2>
 
-        <article class="reservation-card">
+      <section class="history-list">
 
-          <h3 class="counselor-name">
-            {{ reservation.counselor.name }} 상담사
-          </h3>
+        {% for reservation in reservations %}
 
-          <p class="time">
-            상담 시간:<br />
-            {{ reservation.start_at|date:"Y.m.d H:i" }}
-            ~
-            {{ reservation.end_at|date:"H:i" }}
-          </p>
+          <article class="reservation-card">
 
-          <span class="status">
-            {{ reservation.get_status_display }}
-          </span>
+            <h3 class="counselor-name">
+              {{ reservation.counselor.name }} 상담사
+            </h3>
 
-          {% if reservation.message %}
-            <div class="message-content">
-              {{ reservation.message }}
-            </div>
-          {% endif %}
+            <p class="time">
+              상담 시간:<br />
 
-        </article>
+              {{ reservation.start_at|date:"Y.m.d H:i" }}
+              ~
+              {{ reservation.end_at|date:"H:i" }}
+            </p>
 
-      {% empty %}
+            <span class="status">
+              {{ reservation.get_status_display }}
+            </span>
 
-        <div class="empty">
-          아직 상담 기록이 없어요.<br />
-          상담사 목록에서 원하는 상담사를 찾아보세요.
-        </div>
+            {% if reservation.message %}
+              <div class="message-content">
+                {{ reservation.message }}
+              </div>
+            {% endif %}
 
-      {% endfor %}
+          </article>
+
+        {% empty %}
+
+          <div class="empty">
+            아직 상담 기록이 없어요.<br />
+            상담사 목록에서 원하는 상담사를 찾아보세요.
+          </div>
+
+        {% endfor %}
+
+      </section>
 
     </main>
 
