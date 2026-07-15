@@ -1,10 +1,72 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
-<h1>회원가입</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">완료</button>
-</form>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/signup.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
+    <title>회원가입 페이지</title>
+</head>
+<body>
+    <div class="main-container">
+        <form class="signup-container card" id="signupForm" method="post" novalidate>
+            {% csrf_token %}
+            <div class="info-container">
+                <p class="info-title">가입을 위해 필요한 정보를 입력해주세요</p>
+                <p class="info-text">
+                    가입 시 사용된 개인 정보는 탈퇴와 함께 폐기 처분 됩니다.
+                </p>
+            </div>
 
+            <div class="input-container">
+                <input
+                    class="field name-input {% if form.username.errors %}is-error{% endif %}"
+                    id="usernameInput"
+                    name="username"
+                    type="text"
+                    placeholder="이름을 입력해주세요"
+                    value="{{ form.username.value|default:'' }}"
+                >
+                {% if form.username.errors %}
+                    <p class="helper-text is-error">{{ form.username.errors.0 }}</p>
+                {% endif %}
+
+                <div class="phone-row">
+                    <input
+                        class="field phone-number-input {% if form.phone_number.errors %}is-error{% endif %}"
+                        id="phoneInput"
+                        name="phone_number"
+                        type="tel"
+                        inputmode="numeric"
+                        placeholder="전화번호"
+                        autocomplete="off"
+                        value="{{ form.phone_number.value|default:'' }}"
+                    >
+                </div>
+                <p class="helper-text number-check-alert {% if form.phone_number.errors %}is-error{% endif %}" id="phoneHelper">
+                    {% if form.phone_number.errors %}{{ form.phone_number.errors.0 }}{% else %}* 전화번호는 '-' 없이 숫자 11자리로 입력해주세요.{% endif %}
+                </p>
+
+                <input
+                    class="field password-input"
+                    id="passwordInput"
+                    name="password"
+                    type="password"
+                    placeholder="비밀번호"
+                    autocomplete="new-password"
+                >
+            </div>
+        </form>
+
+        <div class="submit-row">
+            <button type="submit" form="signupForm" class="btn btn-primary signup-button" id="submitBtn">완료</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="{% static 'accounts/js/signup.js' %}"></script>
+</body>
 </html>

@@ -1,211 +1,183 @@
-<!-- accounts/templates/accounts/mypage.html -->
-
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/mypage.css' %}">
     <title>마이페이지</title>
-
-    <style>
-        body {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 24px;
-            font-family: Arial, sans-serif;
-            background-color: #f7f7f7;
-        }
-
-        .page-header {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 48px;
-            margin-bottom: 24px;
-        }
-
-        .page-header h1 {
-            margin: 0;
-            font-size: 24px;
-            text-align: center;
-        }
-
-        .back-link {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
-            color: #333333;
-            font-size: 36px;
-            line-height: 1;
-            text-decoration: none;
-        }
-
-        .profile-section {
-            padding: 24px;
-            margin-bottom: 20px;
-            border-radius: 16px;
-            background-color: #ffffff;
-            text-align: center;
-        }
-
-        .profile-image {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background-color: #dddddd;
-        }
-
-        .profile-section h2 {
-            margin: 0 0 12px;
-        }
-
-        .usage-days {
-            color: #555555;
-        }
-
-        .favorite-section {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .favorite-card {
-            display: flex;
-            flex: 1;
-            justify-content: space-between;
-            align-items: center;
-            box-sizing: border-box;
-            padding: 18px;
-            border-radius: 14px;
-            background-color: #ffffff;
-            color: #333333;
-            text-decoration: none;
-        }
-
-        .help-section {
-            padding: 20px;
-            border-radius: 16px;
-            background-color: #ffffff;
-        }
-
-        .help-section h2 {
-            margin-top: 0;
-        }
-
-        .help-section a {
-            display: block;
-            padding: 12px 0;
-            border-bottom: 1px solid #eeeeee;
-            color: #333333;
-            text-decoration: none;
-        }
-
-        .help-section a:last-child {
-            border-bottom: none;
-        }
-    </style>
 </head>
-
 <body>
-    <header class="page-header">
-        <a
-            href="{% url 'dashboard:dashboard' %}"
-            class="back-link"
-            aria-label="홈 대시보드로 돌아가기"
-        >
-            ‹
-        </a>
+    <div class="main-container">
 
-        <h1>마이페이지</h1>
-    </header>
+        <button type="button" class="back-button" id="backBtn" aria-label="뒤로가기">
+            <img src="{% static 'accounts/assets/img/back.svg' %}" alt="" width="20" height="20">
+        </button>
 
-    <main>
-        <section class="profile-section">
-            <div class="profile-image">
-                <!-- 기본 프로필 이미지는 프론트에서 연결 -->
+        <header class="page-header">
+            <h1 class="page-title">마이페이지</h1>
+        </header>
+
+        <div class="profile-card">
+            <section class="profile-section">
+                <button type="button" class="avatar-btn" id="avatarBtn" aria-label="프로필 사진 변경">
+                    <img class="avatar-img hidden" id="avatarImg" alt="">
+                    <span class="avatar-placeholder" id="avatarPlaceholder"></span>
+                </button>
+
+                <div class="name-row">
+                    <p class="profile-name" id="profileName">{{ display_name }}</p>
+                </div>
+
+                <div class="utility-row">
+                    <button type="button" class="icon-btn settings-btn" id="settingsBtn" aria-label="설정">
+                        <img src="{% static 'accounts/assets/img/settings.svg' %}" alt="" width="20" height="20">
+                    </button>
+
+                    <div class="popover hidden" id="settingsPopover">
+                        <button type="button" class="popover-item" id="editProfileBtn">프로필 수정</button>
+                        <a class="popover-item popover-item-danger" id="logoutBtn" href="{% url 'accounts:logout' %}">로그아웃</a>
+                    </div>
+
+                    <button type="button" class="withdraw-link" id="withdrawBtn">탈퇴하기</button>
+                </div>
+
+                <!-- 마이페이지-5: views.mypage에서 계산한 usage_days를 그대로 출력 -->
+                <div class="streak-badge" id="streakBadge">
+                    <span class="streak-emoji" aria-hidden="true">🩹</span>
+                    <span id="streakText">{{ usage_days }}일째 함께하고 있어요!</span>
+                </div>
+            </section>
+
+            <!-- 마이페이지-1: 찜한 활동/상담사 -->
+            <section class="wish-row">
+                <a class="wish-card" href="{% url 'accounts:favorite_activity_list' %}" id="wishActivityCard">
+                    <span class="wish-label">찜한 활동</span>
+                    <span class="wish-heart" aria-hidden="true">
+                        <img src="{% static 'accounts/assets/img/favorite.svg' %}" alt="" width="16" height="16">
+                    </span>
+                </a>
+                <a class="wish-card" href="{% url 'accounts:favorite_counselor_list' %}" id="wishCounselorCard">
+                    <span class="wish-label">찜한 상담사</span>
+                    <span class="wish-heart" aria-hidden="true">
+                        <img src="{% static 'accounts/assets/img/favorite.svg' %}" alt="" width="16" height="16">
+                    </span>
+                </a>
+            </section>
+        </div>
+
+        <main class="content">
+            <section class="help-section">
+                <h2 class="section-title">도움말</h2>
+                <ul class="help-list" id="helpList">
+                    <!-- 마이페이지-2/3/4: 상담소/지원기관/여성긴급전화/정부기관 안내는 support_guide 페이지로 분리 -->
+                    <li>
+                        <a class="help-item" href="{% url 'accounts:support_guide' %}">
+                            <span>상담소·지원기관 안내</span>
+                        </a>
+                    </li>
+                    <li>
+                        <button type="button" class="help-item" id="feedbackBtn">
+                            <span>서비스에 대한 의견 남기기</span>
+                        </button>
+                    </li>
+                    <li class="faq-item">
+                        <button type="button" class="help-item faq-toggle" data-faq="what">
+                            <span>어떤 서비스인가요?</span>
+                        </button>
+                        <p class="faq-answer hidden" id="faq-what">
+                            마음이 지치는 날, 감정을 기록하고 작은 루틴을 쌓으며 회복해가는 셀프케어 서비스예요.
+                            혼자 힘들 땐 상담사·지원기관과도 연결해드려요.
+                        </p>
+                    </li>
+                    <li class="faq-item">
+                        <button type="button" class="help-item faq-toggle" data-faq="withdraw-data">
+                            <span>탈퇴 후에도 정보가 남나요?</span>
+                        </button>
+                        <p class="faq-answer hidden" id="faq-withdraw-data">
+                            아니요. 탈퇴 시 회원가입 시 입력한 정보와 서비스 이용 기록은 모두 함께 삭제되며 복구되지 않아요.
+                        </p>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- TODO: 감정/루틴 앱의 urls.py가 만들어지면 href를 {% url %}로 교체하고,
+             활성 아이콘(예: emotion-fill.svg)이 있으면 아래 활동/상담/마이 탭과 같은 방식으로 전환 로직을 추가해주세요 -->
+        <nav class="bottom-navigation" aria-label="주요 메뉴">
+          <a href="#" class="nav-item">
+            <img src="{% static 'accounts/assets/img/favorite.svg' %}" alt="" class="nav-icon" />
+            <span class="nav-label">감정</span>
+          </a>
+
+          <a href="{% url 're_acts:activity_list' %}" class="nav-item{% if request.resolver_match.app_name == 're_acts' %} active{% endif %}">
+            {% if request.resolver_match.app_name == 're_acts' %}
+              <img src="{% static 'accounts/assets/img/order-fill.svg' %}" alt="" class="nav-icon" />
+            {% else %}
+              <img src="{% static 'accounts/assets/img/Order.svg' %}" alt="" class="nav-icon" />
+            {% endif %}
+            <span class="nav-label">활동</span>
+          </a>
+
+          <a href="#" class="nav-item nav-main-item">
+            <span class="nav-main-circle">
+              <img src="{% static 'accounts/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon" />
+            </span>
+            <span class="nav-label">루틴</span>
+          </a>
+
+          <a href="{% url 'counseling:counselor_list' %}" class="nav-item{% if request.resolver_match.app_name == 'counseling' %} active{% endif %}">
+            {% if request.resolver_match.app_name == 'counseling' %}
+              <img src="{% static 'accounts/assets/img/counsiling-fill.svg' %}" alt="" class="nav-icon" />
+            {% else %}
+              <img src="{% static 'accounts/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon" />
+            {% endif %}
+            <span class="nav-label">상담</span>
+          </a>
+
+          <a href="{% url 'accounts:mypage' %}" class="nav-item{% if request.resolver_match.app_name == 'accounts' %} active{% endif %}">
+            {% if request.resolver_match.app_name == 'accounts' %}
+              <img src="{% static 'accounts/assets/img/profile-fill-icon.svg' %}" alt="" class="nav-icon" />
+            {% else %}
+              <img src="{% static 'accounts/assets/img/profile-icon.svg' %}" alt="" class="nav-icon" />
+            {% endif %}
+            <span class="nav-label">마이</span>
+          </a>
+        </nav>
+    </div>
+
+    <!-- 탈퇴 확인 모달: 아직 accounts.views에 탈퇴 처리 뷰가 없어 확인만 하고 안내 토스트를 띄웁니다 -->
+    <div class="modal-overlay hidden" id="withdrawModal">
+        <div class="modal-card modal-card-v2">
+            <div class="modal-header-row">
+                <p class="modal-heading">서비스 탈퇴하기</p>
+                <button type="button" class="modal-close-btn" id="withdrawCloseBtn" aria-label="닫기">
+                    <img src="{% static 'accounts/assets/img/Close_square.svg' %}" alt="" width="20" height="20">
+                </button>
             </div>
+            <hr class="modal-divider">
+            <p class="modal-question">정말로 서비스를<br>탈퇴하시겠습니까?</p>
+            <p class="modal-subtext">가입 시 사용된 개인 정보는 탈퇴와 함께 폐기 처분 됩니다.</p>
+            <button type="button" class="btn modal-btn-confirm modal-confirm-solo" id="withdrawConfirmBtn">탈퇴하기</button>
+        </div>
+    </div>
 
-            <h2>{{ display_name }}</h2>
-
-            <div class="usage-days">
-                💊 {{ usage_days }}일째 함께하고 있어요!
+    <!-- 의견 남기기 모달: 아직 accounts.views에 피드백 저장 뷰가 없어 확인만 하고 안내 토스트를 띄웁니다 -->
+    <div class="modal-overlay hidden" id="feedbackModal">
+        <div class="modal-card">
+            <p class="modal-title">서비스에 대한 의견을 남겨주세요</p>
+            <textarea class="feedback-textarea" id="feedbackTextarea" placeholder="불편했던 점이나 바라는 점을 자유롭게 적어주세요"></textarea>
+            <div class="modal-btn-row">
+                <button type="button" class="btn modal-btn-cancel" id="feedbackCancelBtn">취소</button>
+                <button type="button" class="btn modal-btn-confirm" id="feedbackSubmitBtn">보내기</button>
             </div>
-        </section>
+        </div>
+    </div>
 
-        <section class="favorite-section">
-            <a
-                href="{% url 'accounts:favorite_activity_list' %}"
-                class="favorite-card"
-            >
-                <span>찜한 활동</span>
-                <span>♡</span>
-            </a>
+    <div class="toast" id="toast"></div>
 
-            <a
-                href="{% url 'accounts:favorite_counselor_list' %}"
-                class="favorite-card"
-            >
-                <span>찜한 상담사</span>
-                <span>♡</span>
-            </a>
-        </section>
-
-        <section class="help-section">
-            <h2>도움말</h2>
-
-            <a
-                href="{% url 'accounts:support_guide' %}#counseling-centers"
-            >
-                상담소 바로가기
-            </a>
-
-            <a
-                href="{% url 'accounts:support_guide' %}#support-organizations"
-            >
-                지원기관 바로가기
-            </a>
-
-            <a href="tel:1366">
-                여성 긴급전화 바로가기
-            </a>
-
-            <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                정부 안내 홈페이지 바로가기
-            </a>
-
-            <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                서비스에 대한 의견 남기기
-            </a>
-
-            <a href="#">
-                어떤 서비스인가요?
-            </a>
-
-            <a href="#">
-                탈퇴 후에도 정보가 남나요?
-            </a>
-        </section>
-    </main>
+    <script src="{% static 'accounts/js/mypage.js' %}"></script>
 </body>
 </html>

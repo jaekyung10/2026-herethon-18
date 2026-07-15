@@ -1,4 +1,23 @@
-<h1>RE:HERE</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/entry.css' %}">
+    <title>RE : HERE</title>
+</head>
+<body>
+    <div class="main-container">
+        <div class="welcome-container">
+            <p><strong>RE : HERE</strong>에<br>오신 것을 환영합니다</p>
+        </div>
 
-<a href="{% url 'accounts:signup' %}">회원가입</a>
-<a href="{% url 'accounts:login' %}">로그인</a>
+        <div class="entry-container">
+            <a href="{% url 'accounts:signup' %}" class="signup-button">회원가입</a>
+            <a href="{% url 'accounts:login' %}" class="login-button">로그인</a>
+        </div>
+    </div>
+</body>
+</html>

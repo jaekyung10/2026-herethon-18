@@ -1,6 +1,29 @@
-<h1>가입이 완료되었습니다.</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/onboarding.css' %}">
+    <title>가입 완료</title>
+</head>
+<body>
+    <div class="main-container">
+        <div class="overlay" id="completeOverlay">
+            <p>가입이 완료되었습니다!</p>
+        </div>
+    </div>
 
-<form method="post">
-{% csrf_token %}
-<button type="submit">처음 화면으로 이동</button>
-</form>
+    <!-- 1.4초 후 자동으로 POST 제출 -> views.signup_complete가 온보딩 세션을 정리하고 index로 이동시킵니다 -->
+    <form method="post" id="completeForm" class="hidden">
+        {% csrf_token %}
+    </form>
+
+    <script>
+        setTimeout(function () {
+            document.getElementById('completeForm').submit();
+        }, 1400);
+    </script>
+</body>
+</html>

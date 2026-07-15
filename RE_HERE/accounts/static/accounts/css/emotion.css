@@ -1,0 +1,819 @@
+/* ---------- base reset (from common.css) ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F6F6F6 !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: -0.32px;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    font-family: inherit;
+    background: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------- emotion accent palette ----------
+   TODO(design): 실제 서비스 팔레트/톤으로 교체.
+   각 색은 [감정 동그라미] 선택지 + [반창고] 결과물에서 함께 사용됨 */
+:root {
+    --emo-yellow: #F4C95D;   /* 설렘 */
+    --emo-sky:    #8FC1E3;   /* 평온 */
+    --emo-red:    #E0685F;   /* 화남 */
+    --emo-indigo: #5C6BC0;   /* 슬픔 */
+    --emo-purple: #9575CD;   /* 불안 */
+    --emo-green:  #81C784;   /* 희망 */
+    --emo-gray:   #ABABAB;   /* 무기력 */
+    --emo-pink:   #E8A0BF;   /* 고마움 */
+    --emo-orange: #F2985C;   /* 놀람 */
+    --emo-brown:  #B08968;   /* 지루함 */
+
+    --ink-900: #222222;
+    --ink-700: #4D4D4D;
+    --ink-500: #8C8C8C;
+    --surface-200: #EDEDED;
+    --surface-300: #D9D9D9;
+
+    --bottom-nav-height: 64px;
+}
+
+/* ---------- page shell ---------- */
+.main-container {
+    position: relative;
+    letter-spacing: -0.32px;
+    height: 100vh;
+    width: 390px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.back-button {
+    position: absolute;
+    top: 24px;
+    left: 8px;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-900);
+    border: none;
+    cursor: pointer;
+}
+
+.step-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 64px 24px calc(96px + var(--bottom-nav-height));
+    animation: fade-in 0.25s ease;
+}
+
+/* 주간 상자 결과 화면만 상단 정렬 + 날짜 헤더를 뒤로가기 버튼과 같은 높이로 */
+.step-container.is-top-aligned {
+    justify-content: flex-start;
+    padding-top: 20px;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   화면 하단 고정 액션 버튼 (완료 / 반창고 만들기 / 홈으로 돌아가기)
+   "홈으로 돌아가기" 버튼과 동일한 위치/스타일을 공유하는 공통 바
+   ===================================================== */
+.bottom-action-bar {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: calc(var(--bottom-nav-height) + 20px + env(safe-area-inset-bottom));
+    z-index: 6;
+}
+
+/* =====================================================
+   1) 게이트(잠금) 화면 - 오늘 달성률 80% 미만일 때
+   ※ 명세서 표에는 없으나 시안(감정탭.png) 기준으로 추가한 화면.
+      실제 임계값/문구는 확정 필요 - 아래 GATE_THRESHOLD 참고.
+   ===================================================== */
+.gate-message {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(50% + 162px); /* 링 중심에서 도트 바깥 끝(138px) + 여백(24px) */
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.5;
+}
+
+.gate-message.is-unlocked {
+    color: var(--ink-900);
+}
+
+.gate-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle 200px at 50% 50%, #D9D9D9 0%, #E8E8E8 45%, #F6F6F6 100%);
+    animation: fade-in 0.3s ease;
+}
+
+/* =====================================================
+   게이트/선택 화면 공통: 링을 화면(사용 가능 영역) 정중앙에 절대 위치로
+   고정하는 스테이지. 위/아래 텍스트 길이가 달라도(게이트엔 안내문만,
+   선택엔 안내문+하단 문구까지) 링 위치가 절대 어긋나지 않도록
+   메시지들도 이 스테이지를 기준으로 링에서 고정 거리만큼 떨어뜨려 배치함.
+   ===================================================== */
+.ring-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+}
+
+.dot-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* 실제 도트가 도는 반지름(120px) + 도트 반지름(18px)에 맞춰 박스도 키움 */
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dot-ring--glow {
+    background: radial-gradient(circle 100px at 50% 50%, #D9D9D9 0%, #E8E8E8 55%, #F6F6F6 100%);
+}
+
+.dot-ring__item {
+    /* 짝수 배치를 위한 절반 스텝 오프셋: i=0이 정확히 12시 방향에 오지 않고,
+       맨 위(0deg)를 기준으로 대칭으로 두 개씩 짝지어 배치되도록 회전시킴 */
+    --angle: calc(var(--i) * (360deg / var(--count)) + (180deg / var(--count)));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--surface-300);
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle))
+        translateY(-120px)
+        rotate(calc(var(--angle) * -1));
+}
+
+.dot-ring--selectable .dot-ring__item {
+    background-color: var(--dot-color, var(--surface-300));
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    opacity: 0.85;
+}
+
+.dot-ring--selectable .dot-ring__item:active {
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle))
+        translateY(-120px)
+        rotate(calc(var(--angle) * -1))
+        scale(0.94);
+}
+
+.dot-ring__item.is-selected {
+    opacity: 1;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 3px var(--dot-color, var(--ink-900));
+}
+
+.dot-ring__center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--ink-700);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dot-ring__center strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-top: 2px;
+}
+
+/* =====================================================
+   2) 감정 동그라미 선택 화면 (감정 태깅-2)
+   ===================================================== */
+.select-message {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(50% + 162px); /* 게이트 화면의 .gate-message와 동일한 오프셋 -> 링 위치 완전히 동일 */
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.select-footer-message {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + 162px); /* 링 아래로 같은 거리만큼 고정 -> 텍스트 길이가 달라져도 링은 안 움직임 */
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.5;
+    margin-top: 20px;
+}
+
+.btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--ink-900);
+    color: #FFFFFF;
+}
+
+.btn-primary:disabled {
+    background-color: var(--surface-300);
+    color: #FFFFFF;
+    cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) { opacity: 0.85; }
+
+/* =====================================================
+   3) 반창고 제조중 (로딩)
+   ===================================================== */
+.loading-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.loading-dots {
+    display: flex;
+    gap: 20px;
+}
+
+.loading-dots span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--ink-700);
+    animation: dot-bounce 1.1s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dot-bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+    40% { transform: translateY(-8px); opacity: 1; }
+}
+
+.loading-label {
+    font-size: 13px;
+    color: var(--ink-500);
+}
+
+/* =====================================================
+   4) 반창고 결과 (감정 태깅-3/4/5)
+   ===================================================== */
+.result-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* 주간 상자 결과: 세로 중앙정렬 없이 위에서부터 자연스럽게 흐르는 레이아웃 */
+.week-result-step {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bandage {
+    width: 108px;
+    height: 268px;
+    border-radius: 60px;
+    transform: rotate(24deg);
+    margin-bottom: 40px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    position: relative;
+}
+
+.bandage::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.35);
+    mix-blend-mode: soft-light;
+}
+
+.result-label {
+    font-size: 13px;
+    color: var(--ink-900);
+    text-align: center;
+}
+
+.result-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink-900);
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 24px;
+}
+
+.result-card {
+    width: 100%;
+    background-color: var(--surface-200);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 48px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-700);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    white-space: pre-line; /* description 문자열 안의 \n 줄바꿈을 그대로 살려서 렌더링 */
+}
+
+/* 반창고 결과 화면 배경: 온보딩(.overlay)/게이트(.gate-overlay)와 동일한 형식의
+   화면(390px 프레임) 정중앙 원형 그라디언트. 톤만 하늘색 계열로 교체 */
+.result-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* 뒤로가기 버튼(z-index:5)보다 아래에 두어 클릭이 가려지지 않도록 함 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle 120px at 50% 35%, #D1EDFF 0%, #D1EDFF 10%, #F6F6F6 100%);
+    animation: fade-in 0.3s ease;
+}
+
+.bandage.bandage--photo {
+    width: auto;
+    height: auto;
+    max-width: 320px;
+    margin-bottom: 24px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.18));
+    transform: none;
+}
+
+.bandage.bandage--photo::after {
+    content: none;
+}
+
+/* =====================================================
+   5) 일주일 종료 안내 (전체 오버레이)
+   ===================================================== */
+.week-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle 200px at 50% 50%, #D9D9D9 0%, #E8E8E8 45%, #F6F6F6 100%);
+    animation: fade-in 0.3s ease;
+}
+
+.week-overlay__text {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-700);
+}
+
+.week-overlay__text strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-bottom: 10px;
+}
+
+/* =====================================================
+   6) 상자에 담는 중 (연출용 일러스트)
+   반창고(도형)들이 점점 커지며 떨어지고, 박스는 화면 하단
+   중앙에 크게 배치해 상단 일부만 보이도록 처리 (overflow:hidden
+   인 .main-container에 의해 자연스럽게 잘려 보임)
+   ===================================================== */
+.pack-shape {
+    position: absolute;
+    border-radius: 999px;
+    animation: pack-fall 1.7s ease-in forwards;
+    opacity: 0;
+}
+
+/* --fall-distance: 각 도형이 위치한 top 값 기준으로,
+   실제로 하단 박스 상단면에 닿는 지점까지 이동하는 거리(px).
+   시작 위치가 낮을수록(박스에 가까울수록) 값이 작아짐 */
+.pack-shape--circle-lg { width: 120px; height: 120px; top: 12%; right: 14%; background: var(--emo-yellow); animation-delay: 0s;    --fall-distance: 600px; }
+.pack-shape--circle-sm { width: 76px;  height: 76px;  top: 22%; left: 10%;  background: var(--emo-sky);    animation-delay: 0.15s; --fall-distance: 520px; }
+.pack-shape--pill-a    { width: 172px; height: 62px;  top: 28%; left: 26%;  background: var(--emo-pink);   animation-delay: 0.3s;  --fall-distance: 470px; }
+.pack-shape--pill-b    { width: 136px; height: 54px;  top: 40%; left: 14%;  background: var(--emo-green);  animation-delay: 0.45s; --fall-distance: 370px; }
+
+.pack-box {
+    position: absolute;
+    left: 50%;
+    bottom: -170px;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    border-radius: 32px;
+    background: var(--surface-200);
+    border: 1.5px solid var(--surface-300);
+}
+
+@keyframes pack-fall {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    15%  { opacity: 1; transform: translateY(0) scale(1.4); }
+    85%  { opacity: 1; transform: translateY(var(--fall-distance)) scale(0.55); }
+    100% { opacity: 0; transform: translateY(var(--fall-distance)) scale(0.4); }
+}
+
+/* =====================================================
+   7) 주간 상자 결과
+   ===================================================== */
+.week-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.week-header__day {
+    margin-left: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--ink-900);
+}
+
+.week-header__date {
+    font-size: 12px;
+    color: var(--ink-900);
+    margin-top: 0px;
+}
+
+/* 둥근 트랙 배경 */
+.week-tabs {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #E2E2E2; 
+    border-radius: 28px;
+    padding: 0 16px;
+    margin-top: 20px;
+    width: 100%;
+    height: 56px; /* 트랙 기본 높이 */
+}
+
+/* 개별 탭 버튼 */
+.week-tabs button {
+    position: relative;
+    flex: 1;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    overflow: visible; /* 말풍선 꼬리가 삐져나오도록 */
+}
+
+/* 개별 탭 내부의 작은 상자 (미니 캘린더 카드 블록) */
+.week-tabs .tab-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 36px;
+    background-color: #FFFFFF; /* 비활성 상태의 외곽 카드 */
+    border-radius: 6px;
+    transition: all 0.25s ease-out;
+}
+
+/* 카드 내부의 핵심 미니 상자 색상 공간 */
+.week-tabs .tab-card__inner {
+    width: 28px;
+    height: 36px;
+    background-color: #FFFFFF; /* 기본은 흰색상자 */
+    border-radius: 3px;
+    transition: all 0.25s ease-out;
+}
+
+/* [중요] 선택/활성화된 탭 카드 스타일 */
+.week-tabs button.is-active {
+    z-index: 10;
+}
+
+.week-tabs button.is-active .tab-card {
+    width: 58px;
+    height: 72px; /* 트랙 위아래로 확장되는 큰 카드 */
+    background-color: #7D7D7D; /* 어두운 회색 메인 카드 */
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    transform: translateY(0px);
+}
+
+.week-tabs button.is-active .tab-card__inner {
+    width: 34px;
+    height: 46px;
+    border-radius: 4px;
+    /* 상자 컬러나 그라디언트는 JS에서 element.style.background로 직접 주입됩니다 */
+}
+
+/* 카드 하단 말풍선 삼각형 꼬리 추가 */
+.week-tabs button.is-active::after {
+    content: "";
+    position: absolute;
+    bottom: -14px; /* 트랙 밑으로 돌출 위치 */
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 7px 0 7px;
+    border-style: solid;
+    border-color: #7D7D7D transparent transparent transparent;
+    z-index: 11;
+}
+
+/* 하단 텍스트 라벨 라인 */
+.week-tabs__labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 26px; /* 말풍선 꼬리 공간 확보 */
+    padding: 0 16px;
+}
+
+.week-tabs__labels span {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #A0A0A0;
+    transition: color 0.2s ease;
+}
+
+.week-tabs__labels span.is-active {
+    color: #000000;
+    font-weight: 700;
+}
+
+/* 메인 대형 결과 상자 디자인 */
+.week-box {
+    width: 160px;
+    height: 200px;
+    border-radius: 8px;
+    margin: 40px auto 28px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+}
+
+.week-box.is-empty {
+    background-color: var(--surface-200) !important;
+    border: 1.5px dashed var(--surface-300);
+    box-shadow: none;
+}
+
+.week-message {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-700);
+    margin-bottom: 8px;
+}
+
+.week-message strong { color: var(--ink-900); }
+
+/* =====================================================
+   테스트용 트리거 패널 (dev-only)
+   ===================================================== */
+.test-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 100;
+    background-color: #FF7A59;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 999px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    cursor: pointer;
+    border: none;
+}
+
+.test-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 60px;
+    z-index: 100;
+    width: 260px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    padding: 16px;
+    font-size: 12px;
+}
+
+.test-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--ink-900);
+}
+
+.test-panel__header button {
+    border: none;
+    color: var(--ink-500);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.test-panel__group {
+    margin-bottom: 14px;
+}
+
+.test-panel__group p,
+.test-panel__group label {
+    font-size: 11px;
+    color: var(--ink-500);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.test-panel__group input[type="range"] {
+    width: 100%;
+}
+
+.test-panel__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.test-panel__buttons button {
+    text-align: left;
+    border: 1px solid var(--surface-300);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--ink-900);
+    cursor: pointer;
+    background-color: #FAFAFA;
+}
+
+.test-panel__buttons button:active {
+    background-color: var(--surface-200);
+}
+
+/* =========================
+   하단 네비게이션
+========================= */
+
+.bottom-navigation {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: calc(390px - 32px);
+    height: 55px;
+    padding: 7px 14px 5px;
+    border-radius: 20px;
+    background-color: #3c3c3c;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 20;
+}
+
+.nav-item {
+    position: relative;
+    width: 50px;
+    height: 48px;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    transform: translateY(-3px);
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.nav-label {
+    font-size: 8px;
+    line-height: 10px;
+    color: #ffffff;
+}
+
+/* 가운데 루틴 버튼 */
+.nav-main-item {
+    overflow: visible;
+}
+
+.nav-main-circle {
+    position: absolute;
+    left: 50%;
+    bottom: 15px;
+    width: 62px;
+    height: 62px;
+    transform: translateX(-50%);
+    border: 5px solid #3c3c3c;
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-main-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-main-item .nav-label {
+    position: absolute;
+    bottom: 0;
+}
