@@ -1,47 +1,116 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/css/emotion_tagging.css' %}">
     <title>감정 태깅</title>
 </head>
 <body>
+    <div class="main-container">
 
-<h1>감정 태깅</h1>
+        <!-- 뒤로가기: 게이트/선택 화면 공통 (기존 emotion.js renderGate/renderSelect 모두 backBtn 노출) -->
+        <a href="{% url 'routines:routine_today' %}" class="back-button" id="backBtn" aria-label="뒤로가기">
+            <img src="{% static 'routines/assets/img/back.svg' %}" alt="" width="20" height="20">
+        </a>
 
-<a href="{% url 'routines:routine_today' %}">뒤로가기</a>
+        <div class="step-container" id="stepContainer">
+            {% if is_unlocked %}
 
-{% if is_unlocked %}
+                <!-- 감정 태깅-2: 감정 동그라미 선택 -->
+                <form method="post" id="emotionForm">
+                    {% csrf_token %}
 
-    <form method="post">
-        {% csrf_token %}
+                    <div class="ring-stage">
+                        <p class="select-message">오늘 하루도 루틴을 수행하시느라<br>수고하셨습니다</p>
 
-        {% for emotion in emotions %}
-            <input
-            type="checkbox"
-            name="emotions"
-            value="{{ emotion.id }}"
-        >
-    {% endfor %}
+                        <div class="dot-ring dot-ring--selectable">
+                            {% for emotion in emotions %}
+                                <label
+                                    class="dot-ring__item{% if emotion.id|stringformat:'s' in selected_ids %} is-selected{% endif %}"
+                                    style="--count:{{ emotions|length }}; --i:{{ forloop.counter0 }}; --dot-color:{{ emotion.color }};"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        name="emotions"
+                                        value="{{ emotion.id }}"
+                                        class="dot-ring__input hidden"
+                                        {% if emotion.id|stringformat:'s' in selected_ids %}checked{% endif %}
+                                    >
+                                </label>
+                            {% endfor %}
+                        </div>
 
-        <button type="submit">
-            완료
-        </button>
-    </form>
+                        <p class="select-footer-message">오늘 하루의 기분을 나타내는 색을<br>골라 담아주세요!</p>
+                    </div>
 
-{% else %}
+                    <div class="bottom-action-bar" id="completeBar">
+                        <button type="submit" class="btn btn-primary" id="completeBtn" disabled>완료</button>
+                    </div>
 
-    <p>
-        루틴의 80% 이상을<br>
-        달성하면 작성할 수 있어요.
-    </p>
+                    <!-- 감정 태깅-3: 반창고 제조중 (프론트 전용 연출, 서버에는 별도 화면/URL 없음) -->
+                    <div class="loading-step hidden" id="loadingStep">
+                        <div class="loading-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <p class="loading-label">반창고 제조중...</p>
+                    </div>
+                </form>
 
-    <div>
-        현재 달성률<br>
-        <strong>{{ achievement_rate }}%</strong>
+            {% else %}
+
+                <!-- 게이트(잠금) 화면 -->
+                <div class="ring-stage">
+                    <p class="gate-message">
+                        루틴의 80% 이상을<br>
+                        달성하면 작성할 수 있어요.
+                    </p>
+
+                    <div class="dot-ring dot-ring--glow">
+                        {% for i in "0123456789" %}
+                            <div class="dot-ring__item" style="--count:10; --i:{{ forloop.counter0 }};"></div>
+                        {% endfor %}
+                        <div class="dot-ring__center">
+                            현재 달성률<br>
+                            <strong>{{ achievement_rate }}%</strong>
+                        </div>
+                    </div>
+                </div>
+
+            {% endif %}
+        </div>
+
+        <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
+        <nav class="bottom-navigation" aria-label="주요 메뉴">
+            <a href="{% url 'routines:emotion_tagging' %}" class="nav-item active">
+                <img src="{% static 'routines/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">감정</span>
+            </a>
+            <a href="{% url 're_acts:activity_list' %}" class="nav-item">
+                <img src="{% static 'routines/assets/img/order.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">활동</span>
+            </a>
+            <a href="{% url 'routines:routine_today' %}" class="nav-item nav-main-item">
+                <span class="nav-main-circle">
+                    <img src="{% static 'routines/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
+                </span>
+                <span class="nav-label">루틴</span>
+            </a>
+            <!-- TODO: counseling 앱 목록 뷰의 url name 확인 후 교체 -->
+            <a href="#" class="nav-item">
+                <img src="{% static 'routines/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">상담</span>
+            </a>
+            <a href="{% url 'accounts:mypage' %}" class="nav-item">
+                <img src="{% static 'routines/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">마이</span>
+            </a>
+        </nav>
     </div>
 
-{% endif %}
-
-
+    <script src="{% static 'routines/js/emotion_tagging.js' %}"></script>
 </body>
 </html>
