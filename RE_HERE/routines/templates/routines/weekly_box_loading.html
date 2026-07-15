@@ -1,18 +1,60 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/css/weekly_box_loading.css' %}">
     <title>반창고 제조중</title>
 </head>
 <body>
+    <div class="main-container">
 
-<p>이번 주 반창고들을 상자에 담는 중...</p>
+        <div class="step-container" id="stepContainer">
+            <div class="week-overlay">
+                <div class="pack-shape pack-shape--circle-lg"></div>
+                <div class="pack-shape pack-shape--circle-sm"></div>
+                <div class="pack-shape pack-shape--pill-a"></div>
+                <div class="pack-shape pack-shape--pill-b"></div>
+                <div class="pack-box"></div>
+            </div>
+        </div>
 
-<script>
-    setTimeout(function () {
-        window.location.href = "{% url 'routines:weekly_box_result' %}";
-    }, 2000);
-</script>
+        <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
+        <nav class="bottom-navigation" aria-label="주요 메뉴">
+            <a href="{% url 'routines:emotion_tagging' %}" class="nav-item active">
+                <img src="{% static 'routines/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">감정</span>
+            </a>
+            <a href="{% url 're_acts:activity_list' %}" class="nav-item">
+                <img src="{% static 'routines/assets/img/order.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">활동</span>
+            </a>
+            <a href="{% url 'routines:routine_today' %}" class="nav-item nav-main-item">
+                <span class="nav-main-circle">
+                    <img src="{% static 'routines/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
+                </span>
+                <span class="nav-label">루틴</span>
+            </a>
+            <!-- TODO: counseling 앱 목록 뷰의 url name 확인 후 교체 -->
+            <a href="#" class="nav-item">
+                <img src="{% static 'routines/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">상담</span>
+            </a>
+            <a href="{% url 'accounts:mypage' %}" class="nav-item">
+                <img src="{% static 'routines/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">마이</span>
+            </a>
+        </nav>
+    </div>
 
+    <script>
+        // 기존 backend 스켈레톤의 리다이렉트 로직 그대로 유지 (2초 후 이동)
+        setTimeout(function () {
+            window.location.href = "{% url 'routines:weekly_box_result' %}";
+        }, 2000);
+    </script>
 </body>
 </html>

@@ -1,40 +1,102 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/css/weekly_box_result.css' %}">
     <title>이번 주 상자</title>
 </head>
 <body>
+    <div class="main-container">
 
-<a href="{% url 'routines:routine_today' %}">뒤로가기</a>
+        <!-- 기존 barebone 스켈레톤의 뒤로가기 링크(routine_today)를 그대로 유지 -->
+        <a href="{% url 'routines:routine_today' %}" class="back-button" aria-label="뒤로가기">
+            <img src="{% static 'routines/assets/img/back.svg' %}" alt="" width="20" height="20">
+        </a>
 
-<h1>SUNDAY</h1>
-<p>{{ selected_box.week_start|date:"d . F Y" }}</p>
+        <div class="step-container is-top-aligned" id="stepContainer">
+            <div class="week-result-step">
 
-<!-- 주간 히스토리 탭: 최근 상자들을 링크로 나열, 클릭하면 그 주 결과를 보여줌 -->
-<ul>
-    {% for box in recent_boxes %}
-        <li>
-            <a href="?week={{ box.week_start|date:'Y-m-d' }}">
-                {% if box.week_start == selected_week_start %}[{{ box.label }}]{% else %}{{ box.label }}{% endif %}
+                <div class="week-header">
+                    <p class="week-header__day">SUNDAY</p>
+                    <p class="week-header__date">{{ selected_box.week_start|date:"d . F Y" }}</p>
+                </div>
+
+                <!-- 주간 히스토리 탭: 최근 상자들을 링크로 나열, 클릭하면 그 주 결과를 보여줌 -->
+                <div class="week-tabs">
+                    {% for box in recent_boxes %}
+                        <a
+                            href="?week={{ box.week_start|date:'Y-m-d' }}"
+                            class="{% if box.week_start == selected_week_start %}is-active{% endif %}"
+                        >
+                            <div class="tab-card">
+                                <div
+                                    class="tab-card__inner{% if not box.color_code %} is-empty{% endif %}"
+                                    {% if box.color_code %}style="background-color: {{ box.color_code }};"{% endif %}
+                                ></div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+                <div class="week-tabs__labels">
+                    {% for box in recent_boxes %}
+                        <span class="{% if box.week_start == selected_week_start %}is-active{% endif %}">
+                            {{ box.label }}
+                        </span>
+                    {% endfor %}
+                </div>
+
+                <div
+                    class="week-box{% if not selected_box.color_code %} is-empty{% endif %}"
+                    {% if selected_box.color_code %}style="background-color: {{ selected_box.color_code }};"{% endif %}
+                ></div>
+
+                <p class="week-message">
+                    이번 주는
+                    {% if selected_box.color_name %}
+                        <strong>{{ selected_box.color_name }}</strong>
+                    {% else %}
+                        <strong>OO색</strong>
+                    {% endif %}
+                    상자에 담아드렸어요.<br>
+                    다음 한 주도 잘 부탁드려요!
+                </p>
+            </div>
+        </div>
+
+        <div class="bottom-action-bar">
+            <a href="{% url 'routines:routine_list' %}" class="btn btn-primary">홈으로 돌아가기</a>
+        </div>
+
+        <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
+        <nav class="bottom-navigation" aria-label="주요 메뉴">
+            <a href="{% url 'routines:emotion_tagging' %}" class="nav-item active">
+                <img src="{% static 'routines/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">감정</span>
             </a>
-        </li>
-    {% endfor %}
-</ul>
-
-
-<p>
-    이번 주는
-    {% if selected_box.color_name %}
-        <strong>{{ selected_box.color_name }}</strong>
-    {% else %}
-        <strong>OO색</strong>
-    {% endif %}
-    상자에 담아드렸어요.
-</p>
-<p>다음 한 주도 잘 부탁드려요!</p>
-
-<a href="{% url 'routines:routine_list' %}">홈으로 돌아가기</a>
-
+            <a href="{% url 're_acts:activity_list' %}" class="nav-item">
+                <img src="{% static 'routines/assets/img/order.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">활동</span>
+            </a>
+            <a href="{% url 'routines:routine_today' %}" class="nav-item nav-main-item">
+                <span class="nav-main-circle">
+                    <img src="{% static 'routines/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
+                </span>
+                <span class="nav-label">루틴</span>
+            </a>
+            <!-- TODO: counseling 앱 목록 뷰의 url name 확인 후 교체 -->
+            <a href="#" class="nav-item">
+                <img src="{% static 'routines/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">상담</span>
+            </a>
+            <a href="{% url 'accounts:mypage' %}" class="nav-item">
+                <img src="{% static 'routines/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
+                <span class="nav-label">마이</span>
+            </a>
+        </nav>
+    </div>
 </body>
 </html>

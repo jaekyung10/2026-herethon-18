@@ -1,0 +1,39 @@
+/* =====================================================
+   6) 상자에 담는 중 (연출용 일러스트)
+   반창고(도형)들이 점점 커지며 떨어지고, 박스는 화면 하단
+   중앙에 크게 배치해 상단 일부만 보이도록 처리 (overflow:hidden
+   인 .main-container에 의해 자연스럽게 잘려 보임)
+   ===================================================== */
+.pack-shape {
+    position: absolute;
+    border-radius: 999px;
+    animation: pack-fall 1.7s ease-in forwards;
+    opacity: 0;
+}
+
+/* --fall-distance: 각 도형이 위치한 top 값 기준으로,
+   실제로 하단 박스 상단면에 닿는 지점까지 이동하는 거리(px).
+   시작 위치가 낮을수록(박스에 가까울수록) 값이 작아짐 */
+.pack-shape--circle-lg { width: 120px; height: 120px; top: 12%; right: 14%; background: var(--emo-yellow); animation-delay: 0s;    --fall-distance: 600px; }
+.pack-shape--circle-sm { width: 76px;  height: 76px;  top: 22%; left: 10%;  background: var(--emo-sky);    animation-delay: 0.15s; --fall-distance: 520px; }
+.pack-shape--pill-a    { width: 172px; height: 62px;  top: 28%; left: 26%;  background: var(--emo-pink);   animation-delay: 0.3s;  --fall-distance: 470px; }
+.pack-shape--pill-b    { width: 136px; height: 54px;  top: 40%; left: 14%;  background: var(--emo-green);  animation-delay: 0.45s; --fall-distance: 370px; }
+
+.pack-box {
+    position: absolute;
+    left: 50%;
+    bottom: -170px;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    border-radius: 32px;
+    background: var(--surface-200);
+    border: 1.5px solid var(--surface-300);
+}
+
+@keyframes pack-fall {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    15%  { opacity: 1; transform: translateY(0) scale(1.4); }
+    85%  { opacity: 1; transform: translateY(var(--fall-distance)) scale(0.55); }
+    100% { opacity: 0; transform: translateY(var(--fall-distance)) scale(0.4); }
+}

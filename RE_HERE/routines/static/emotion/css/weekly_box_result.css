@@ -1,0 +1,161 @@
+/* =====================================================
+   7) 주간 상자 결과
+   ===================================================== */
+.week-result-step {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.week-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.week-header__day {
+    margin-left: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--ink-900);
+}
+
+.week-header__date {
+    font-size: 12px;
+    color: var(--ink-900);
+    margin-top: 0px;
+}
+
+/* 둥근 트랙 배경 */
+.week-tabs {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #E2E2E2;
+    border-radius: 28px;
+    padding: 0 16px;
+    margin-top: 20px;
+    width: 100%;
+    height: 56px; /* 트랙 기본 높이 */
+}
+
+/* 개별 탭 버튼 */
+.week-tabs a {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    overflow: visible; /* 말풍선 꼬리가 삐져나오도록 */
+}
+
+/* 개별 탭 내부의 작은 상자 (미니 캘린더 카드 블록) */
+.week-tabs .tab-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 36px;
+    background-color: #FFFFFF; /* 비활성 상태의 외곽 카드 */
+    border-radius: 6px;
+    transition: all 0.25s ease-out;
+}
+
+/* 카드 내부의 핵심 미니 상자 색상 공간 */
+.week-tabs .tab-card__inner {
+    width: 28px;
+    height: 36px;
+    background-color: #FFFFFF; /* 기본은 흰색 상자, 색은 인라인 style로 주입됨(box.color_code) */
+    border-radius: 3px;
+    transition: all 0.25s ease-out;
+}
+
+.week-tabs .tab-card__inner.is-empty {
+    background-color: #FFFFFF; /* 해당 주에 담긴 색이 없는 경우 */
+}
+
+/* [중요] 선택/활성화된 탭 카드 스타일 */
+.week-tabs a.is-active {
+    z-index: 10;
+}
+
+.week-tabs a.is-active .tab-card {
+    width: 58px;
+    height: 72px; /* 트랙 위아래로 확장되는 큰 카드 */
+    background-color: #7D7D7D; /* 어두운 회색 메인 카드 */
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    transform: translateY(0px);
+}
+
+.week-tabs a.is-active .tab-card__inner {
+    width: 34px;
+    height: 46px;
+    border-radius: 4px;
+}
+
+/* 카드 하단 말풍선 삼각형 꼬리 추가 */
+.week-tabs a.is-active::after {
+    content: "";
+    position: absolute;
+    bottom: -14px; /* 트랙 밑으로 돌출 위치 */
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 7px 0 7px;
+    border-style: solid;
+    border-color: #7D7D7D transparent transparent transparent;
+    z-index: 11;
+}
+
+/* 하단 텍스트 라벨 라인 */
+.week-tabs__labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 26px; /* 말풍선 꼬리 공간 확보 */
+    padding: 0 16px;
+}
+
+.week-tabs__labels span {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #A0A0A0;
+    transition: color 0.2s ease;
+}
+
+.week-tabs__labels span.is-active {
+    color: #000000;
+    font-weight: 700;
+}
+
+/* 메인 대형 결과 상자 디자인 */
+.week-box {
+    width: 160px;
+    height: 200px;
+    border-radius: 8px;
+    margin: 40px auto 28px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    background-color: #FFFFFF; /* 기본값, 색은 인라인 style로 주입됨(selected_box.color_code) */
+}
+
+.week-box.is-empty {
+    background-color: var(--surface-200) !important;
+    border: 1.5px dashed var(--surface-300);
+    box-shadow: none;
+}
+
+.week-message {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-700);
+    margin-bottom: 8px;
+}
+
+.week-message strong { color: var(--ink-900); }
