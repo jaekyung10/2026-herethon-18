@@ -1,196 +1,198 @@
-<!-- re_acts/templates/re_acts/activity_apply.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>활동 신청</title>
+  <meta charset="UTF-8" />
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 420px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
-        }
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
 
-        .page-header {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 48px;
-            margin-bottom: 24px;
-        }
+  <title>{{ activity.title }} 활동 신청</title>
 
-        .header {
-            text-align: center;
-        }
-
-        .header h2 {
-            margin: 0;
-        }
-
-        .back-link {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
-            text-decoration: none;
-            color: #333;
-            font-size: 36px;
-            line-height: 1;
-        }
-
-        .intro {
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 20px;
-            margin-bottom: 24px;
-        }
-
-        .intro h3 {
-            line-height: 1.5;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background-color: #ddd;
-            font-size: 16px;
-        }
-
-        .button {
-            width: 100%;
-            border: none;
-            background-color: #333;
-            color: white;
-            padding: 16px 0;
-            border-radius: 12px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-
-        .message {
-            margin: 12px 0;
-            color: #333;
-        }
-
-        .activity-info {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-    </style>
+  <link
+    rel="stylesheet"
+    href="{% static 're_acts/css/react-reservation.css' %}"
+  />
 </head>
 
 <body>
-    <div class="page-header">
-        <a
-            href="{% url 're_acts:activity_detail' activity.id %}"
-            class="back-link"
-            aria-label="활동 상세로 돌아가기"
-        >
-            ‹
-        </a>
+  <div class="app-container">
 
-        <div class="header">
-            <h2>활동</h2>
-        </div>
-    </div>
+    <!-- =========================
+         상단 헤더
+    ========================== -->
+    <header class="apply-header">
 
-    <div class="intro">
-        <h3>
-            활동 신청을 위해<br>
-            간단한 정보를 입력해 주세요!
-        </h3>
+      <a
+        href="{% url 're_acts:activity_detail' activity.id %}"
+        class="back-button"
+        aria-label="활동 상세 페이지로 돌아가기"
+      >
+        <img
+          src="{% static 're_acts/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </a>
 
-        <div class="activity-info">
-            신청 활동: {{ activity.title }}<br>
+      <div class="header-title-area">
+        <h1 class="page-title">활동</h1>
 
-            활동 가능 기간:
-            {{ activity.activity_start_date|date:"Y-m-d" }}
-            ~
-            {{ activity.activity_end_date|date:"Y-m-d" }}
-        </div>
-    </div>
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+      </div>
 
+    </header>
+
+    <!-- =========================
+         안내 영역
+    ========================== -->
+    <section class="apply-guide">
+
+      <img
+        src="{% static 're_acts/assets/react3.png' %}"
+        alt="활동 신청을 위해 간단한 정보를 입력해 주세요"
+        class="guide-image"
+      />
+
+    </section>
+
+    <!-- =========================
+         서버 메시지
+    ========================== -->
     {% if messages %}
+
+      <section class="server-message-list">
+
         {% for message in messages %}
-            <p class="message">
-                {{ message }}
-            </p>
+          <p class="server-message">
+            {{ message }}
+          </p>
         {% endfor %}
+
+      </section>
+
     {% endif %}
 
-    <form method="post">
+    <!-- =========================
+         신청 폼
+    ========================== -->
+    <main class="apply-main">
+
+      <div class="activity-information">
+
+        <p class="activity-information-title">
+          신청 활동
+        </p>
+
+        <p class="activity-information-name">
+          {{ activity.title }}
+        </p>
+
+        <p class="activity-information-period">
+          활동 가능 기간:
+          {{ activity.activity_start_date|date:"Y.m.d" }}
+          ~
+          {{ activity.activity_end_date|date:"Y.m.d" }}
+        </p>
+
+      </div>
+
+      <form
+        method="post"
+        class="apply-form"
+        id="activityApplyForm"
+        action="{% url 're_acts:activity_apply' activity.id %}"
+      >
         {% csrf_token %}
 
-        <div class="form-group">
-            <label for="preferred_date">
-                1. 희망하시는 활동 날짜를 입력해주세요
-            </label>
+        <!-- 1. 희망 날짜 -->
+        <section class="form-section">
 
-            <input
-                type="date"
-                id="preferred_date"
-                name="preferred_date"
-                min="{{ activity.activity_start_date|date:'Y-m-d' }}"
-                max="{{ activity.activity_end_date|date:'Y-m-d' }}"
-                required
-            >
-        </div>
+          <label
+            for="preferredDate"
+            class="form-label"
+          >
+            1. 희망하시는 활동 날짜를 입력해 주세요.
+          </label>
 
-        <div class="form-group">
-            <label for="name">
-                2. 이름을 입력해주세요.
-            </label>
+          <input
+            type="date"
+            id="preferredDate"
+            name="preferred_date"
+            class="date-input"
+            min="{{ activity.activity_start_date|date:'Y-m-d' }}"
+            max="{{ activity.activity_end_date|date:'Y-m-d' }}"
+            required
+          />
 
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="이름"
-                required
-            >
-        </div>
+        </section>
 
-        <div class="form-group">
-            <label for="phone">
-                3. 전화번호를 입력해주세요.
-            </label>
+        <!-- 2. 이름 -->
+        <section class="form-section">
 
-            <input
-                type="text"
-                id="phone"
-                name="phone"
-                placeholder="010-0000-0000"
-                required
-            >
-        </div>
+          <label
+            for="applicantName"
+            class="form-label"
+          >
+            2. 이름을 입력해 주세요.
+          </label>
 
-        <button type="submit" class="button">
-            제출하기
+          <input
+            type="text"
+            id="applicantName"
+            name="name"
+            class="text-input"
+            autocomplete="name"
+            placeholder="이름"
+            required
+          />
+
+        </section>
+
+        <!-- 3. 전화번호 -->
+        <section class="form-section">
+
+          <label
+            for="applicantPhone"
+            class="form-label"
+          >
+            3. 전화번호를 입력해 주세요.
+          </label>
+
+          <input
+            type="tel"
+            id="applicantPhone"
+            name="phone"
+            class="text-input"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="010-0000-0000"
+            required
+          />
+
+        </section>
+
+        <!-- 제출 버튼 -->
+        <button
+          type="submit"
+          class="submit-button"
+        >
+          제출하기
         </button>
-    </form>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <script
+    src="{% static 're_acts/js/react.js' %}"
+  ></script>
 </body>
 </html>

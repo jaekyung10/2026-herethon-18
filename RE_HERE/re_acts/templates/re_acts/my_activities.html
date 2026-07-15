@@ -1,168 +1,155 @@
-<!-- re_acts/templates/re_acts/my_activities.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>내 활동 모아보기</title>
+  <meta charset="UTF-8" />
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 420px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f7f7f7;
-        }
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
 
-        .page-header {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 48px;
-            margin-bottom: 24px;
-        }
+  <title>내 활동 모아보기</title>
 
-        .header {
-            text-align: center;
-        }
-
-        .header h2 {
-            margin: 0;
-        }
-
-        .back-link {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
-            text-decoration: none;
-            color: #333;
-            font-size: 36px;
-            line-height: 1;
-        }
-
-        .activity-card {
-            background-color: #e0e0e0;
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 16px;
-        }
-
-        .activity-card h3 {
-            margin: 0 0 8px;
-        }
-
-        .meta {
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 6px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 5px 10px;
-            background-color: #333;
-            color: white;
-            border-radius: 20px;
-            font-size: 12px;
-            margin-top: 8px;
-        }
-
-        .empty {
-            text-align: center;
-            color: #777;
-            margin-top: 60px;
-            line-height: 1.6;
-        }
-
-        .detail-link {
-            display: inline-block;
-            margin-top: 12px;
-            color: #333;
-        }
-
-        .message {
-            margin: 12px 0;
-            color: #333;
-        }
-    </style>
+  <link
+    rel="stylesheet"
+    href="{% static 're_acts/css/my_activities.css' %}"
+  />
 </head>
 
 <body>
-    <div class="page-header">
-        <a
-            href="{% url 're_acts:activity_list' %}"
-            class="back-link"
-            aria-label="활동 목록으로 돌아가기"
-        >
-            ‹
-        </a>
+  <div class="app-container">
 
-        <div class="header">
-            <h2>내 활동 모아보기</h2>
-        </div>
-    </div>
+    <!-- 상단 헤더 -->
+    <header class="activity-history-header">
 
-    {% if messages %}
-        {% for message in messages %}
-            <p class="message">
-                {{ message }}
+      <a
+        href="{% url 're_acts:activity_list' %}"
+        class="back-button"
+        aria-label="활동 목록으로 돌아가기"
+      >
+        <img
+          src="{% static 're_acts/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </a>
+
+      <div class="header-title-area">
+        <h1 class="page-title">지난 활동 기록</h1>
+
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+      </div>
+
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="activity-history-main">
+
+      <h2 class="history-title">
+        지난 기록
+      </h2>
+
+      <!-- 서버 메시지 -->
+      {% if messages %}
+        <section class="server-message-list">
+
+          {% for message in messages %}
+            <p class="server-message">
+              {{ message }}
             </p>
-        {% endfor %}
-    {% endif %}
+          {% endfor %}
 
-    {% for application in applications %}
-        <div class="activity-card">
-            <h3>
-                {{ application.activity.title }}
-            </h3>
+        </section>
+      {% endif %}
 
-            <div class="meta">
-                카테고리:
-                {{ application.activity.get_category_display }}
-            </div>
+      <!-- 활동 신청 내역 -->
+      <section class="application-list">
 
-            <div class="meta">
-                희망 활동 날짜:
-                {{ application.preferred_date|date:"Y-m-d" }}
-            </div>
+        {% for application in applications %}
 
-            <div class="meta">
-                신청자:
-                {{ application.name }}
-            </div>
+          <article class="application-card">
 
-            <div class="meta">
-                신청일:
-                {{ application.created_at|date:"Y-m-d H:i" }}
-            </div>
+            <div class="application-card-header">
 
-            <span class="badge">
+              <div class="application-title-area">
+
+                <h3 class="application-title">
+                  {{ application.activity.title }}
+                </h3>
+
+                <span class="application-category">
+                  {{ application.activity.get_category_display }}
+                </span>
+
+              </div>
+
+              <span class="application-status">
                 {{ application.get_status_display }}
-            </span>
+              </span>
 
-            <br>
+            </div>
+
+            <div class="application-info">
+
+              <div class="application-info-row">
+                <span class="info-label">
+                  희망 활동 날짜
+                </span>
+
+                <span class="info-value">
+                  {{ application.preferred_date|date:"Y.m.d" }}
+                </span>
+              </div>
+
+              <div class="application-info-row">
+                <span class="info-label">
+                  신청자
+                </span>
+
+                <span class="info-value">
+                  {{ application.name }}
+                </span>
+              </div>
+
+              <div class="application-info-row">
+                <span class="info-label">
+                  신청일
+                </span>
+
+                <span class="info-value">
+                  {{ application.created_at|date:"Y.m.d H:i" }}
+                </span>
+              </div>
+
+            </div>
 
             <a
-                href="{% url 're_acts:activity_detail' application.activity.id %}"
-                class="detail-link"
+              href="{% url 're_acts:activity_detail' application.activity.id %}"
+              class="detail-link"
             >
-                공고 다시 보기
+              공고 다시 보기
+              <span class="detail-arrow">›</span>
             </a>
-        </div>
 
-    {% empty %}
-        <div class="empty">
-            아직 참여한 활동이 없어요.<br>
+          </article>
+
+        {% empty %}
+
+          <div class="empty">
+            아직 참여한 활동이 없어요.<br />
             돌아가서 참여하고 싶은 활동을 찾아보세요.
-        </div>
-    {% endfor %}
+          </div>
+
+        {% endfor %}
+
+      </section>
+
+    </main>
+
+  </div>
 </body>
 </html>
