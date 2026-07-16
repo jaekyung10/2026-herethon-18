@@ -229,7 +229,7 @@ def mind_type_reveal(request):
 
     return render(
         request,
-        "accounts/mindtype_reveal.html",
+        "accounts/mind_type_reveal.html",
         {
             "username": user.username,
             "mind_type_label": profile.get_mind_type_display(),
@@ -249,15 +249,15 @@ def routine_setup(request):
 
     if not profile.mind_type:
         return redirect("accounts:onboarding3")
-
-    if request.method == "POST":
-        # 이미 루틴이 생성된 적 없다면, 유형별 기본 루틴을 그대로 복사해서 만들어준다
-        if not Routine.objects.filter(user=user).exists():
-            templates = RoutineTemplate.objects.filter(
+    
+    templates = RoutineTemplate.objects.filter(
                 mind_type=profile.mind_type,
                 is_active=True,
             ).order_by("order")
-
+    
+    if request.method == "POST":
+        # 이미 루틴이 생성된 적 없다면, 유형별 기본 루틴을 그대로 복사해서 만들어준다
+        if not Routine.objects.filter(user=user).exists():
             for index, template in enumerate(templates):
                 Routine.objects.create(
                     user=user,
@@ -276,6 +276,7 @@ def routine_setup(request):
         {
             "username": user.username,
             "mind_type_label": profile.get_mind_type_display(),
+            "templates": templates,
         },
     )
 
@@ -303,7 +304,7 @@ def signup_complete(request):
         return redirect("accounts:onboarding3")
 
     if request.method == "POST":
-        return redirect("accounts:mindtype_reveal")
+        return redirect("accounts:mind_type_reveal")
     
     return render(
         request,
