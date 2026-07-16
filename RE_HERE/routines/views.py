@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST
 from datetime import timedelta, date
 from django.utils import timezone
 
+from collections import Counter
 from .forms import RoutineForm
 from .models import (Bandage, Emotion, EmotionTag, Routine, RoutineRecord, WeeklyBox)
 from .services import (get_routines_for_date, get_weekly_summary, get_or_create_weekly_box, 
@@ -247,6 +248,7 @@ def routine_today(request):
     )
 
 
+
 @login_required
 def emotion_tagging(request):
     today = get_today()
@@ -380,6 +382,32 @@ def emotion_tagging(request):
 
         emotion_tag.emotions.set(selected_emotions)
 
+        # 이번 주(오늘 포함 최근 7일) 가장 많이 선택된 감정이
+        # '특별 반창고' 트리거 감정과 같으면 오늘 반창고를 덮어씀
+        week_tags = EmotionTag.objects.filter(
+            user=request.user,
+            date__range=(today - timedelta(days=6), today),
+        ).prefetch_related("emotions")
+
+        emotion_counter = Counter(
+            emotion.code
+            for tag in week_tags
+            for emotion in tag.emotions.all()
+        )
+
+        if emotion_counter:
+            dominant_code = emotion_counter.most_common(1)[0][0]
+
+            special_bandage = Bandage.objects.filter(
+                is_weekly_special=True,
+                weekly_trigger_emotion__code=dominant_code,
+                is_active=True,
+            ).first()
+
+            if special_bandage:
+                emotion_tag.bandage = special_bandage
+                emotion_tag.save(update_fields=["bandage"])
+
         return redirect(
             "routines:emotion_result",
             emotion_tag_id=emotion_tag.id,
@@ -398,6 +426,7 @@ def emotion_tagging(request):
         "routines/emotion_tagging.html",
         context,
     )
+
 
 
 @login_required
