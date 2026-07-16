@@ -64,8 +64,10 @@ class ReActActivity(models.Model):
 
 class ReActApplication(models.Model):
     class Status(models.TextChoices):
-        APPLIED = "applied", "신청완료"
-        CANCELED = "canceled", "신청취소"
+        APPLIED = "applied", "신청 완료"
+        APPROVED = "approved", "활동 승인"
+        COMPLETED = "completed", "활동 완료"
+        CANCELED = "canceled", "신청 취소"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
