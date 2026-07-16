@@ -264,6 +264,7 @@ def routine_setup(request):
                     title=template.title,
                     start_time=template.start_time,
                     order=index,
+                    end_time=template.end_time
                 )
 
         request.session.pop("onboarding_user_id", None)

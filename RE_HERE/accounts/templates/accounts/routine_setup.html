@@ -9,9 +9,23 @@
 <p>{{ username }}님께 추천할 만한</p>
 <p>루틴으로 세팅해드릴게요!</p>
 
+<ul>
+    {% for template in templates %}
+        <li>
+            {{ template.start_time|time:"H:i" }}
+            -
+            {{ template.title }}
+            -
+            {{ template.end_time|time:"H:i" }}
+        </li>
+    {% empty %}
+        <li>등록된 루틴이 없습니다.</li>
+    {% endfor %}
+</ul>
+
 <form method="post">
     {% csrf_token %}
-    <button type="submit">확인</button>
+    <button type="submit">시작하러 가기</button>
 </form>
 
 </body>
