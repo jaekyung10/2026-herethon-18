@@ -157,6 +157,14 @@ class Bandage(models.Model):
         unique=True,
         verbose_name="감정 조합 키",
     )
+
+    image = models.ImageField(
+        upload_to="bandages/",
+        null=True,
+        blank=True,
+        verbose_name="반창고 이미지",
+    )
+
     is_active = models.BooleanField(
         default=True,
         verbose_name="사용 여부",
