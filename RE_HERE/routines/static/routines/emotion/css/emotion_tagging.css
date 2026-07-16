@@ -1,0 +1,261 @@
+:root {
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #f6f4f0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --bg-card: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
+    --text-main: #333333;
+    --text-sub: #8C8C8C;
+    --radius-lg: 28px;
+    --radius-md: 30px;
+    --radius-pill: 999px;
+}
+
+body {
+    background-image:
+        radial-gradient(circle 220px at 50% 100%, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 280px at 50% 100%, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%);
+}
+
+#emotionForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1;
+    position: relative;
+}
+
+.ring-stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+.dot-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dot-ring--glow {
+    background-image:
+        radial-gradient(circle 220px at 50% 47%, rgba(242, 98, 57, 0.6) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 280px at 50% 47%, rgba(255, 213, 61, 0.4) 0%, rgba(255, 213, 61, 0) 55%);
+}
+
+.dot-ring__item {
+    /* 짝수 배치를 위한 절반 스텝 오프셋: i=0이 정확히 12시 방향에 오지 않고,
+       맨 위(0deg)를 기준으로 대칭으로 두 개씩 짝지어 배치되도록 회전시킴 */
+    --angle: calc(var(--i) * (360deg / var(--count)) + (180deg / var(--count)));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--surface-300);
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle))
+        translateY(-120px)
+        rotate(calc(var(--angle) * -1));
+}
+
+.dot-ring--selectable .dot-ring__item {
+    background-color: var(--dot-color, var(--surface-300));
+    cursor: pointer;
+    border: 1.5px solid #2f2f2f;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    opacity: 0.85;
+}
+
+.dot-ring--selectable .dot-ring__item:active {
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle))
+        translateY(-120px)
+        rotate(calc(var(--angle) * -1))
+        scale(0.94);
+}
+
+.dot-ring__item.is-selected {
+    opacity: 1;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 3px var(--dot-color, var(--ink-900));
+}
+
+.dot-ring__center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--ink-700);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dot-ring__center strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-top: 2px;
+}
+
+/* =====================================================
+   1) 게이트(잠금) 화면
+   ===================================================== */
+.gate-message {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(50% + 162px); /* 링 중심에서 도트 바깥 끝(138px) + 여백(24px) */
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.5;
+}
+
+/* =====================================================
+   2) 감정 동그라미 선택 화면 (감정 태깅-2)
+   ===================================================== */
+.select-message {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(50% + 162px); /* 게이트 화면의 .gate-message와 동일한 오프셋 -> 링 위치 완전히 동일 */
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* 안내 문구 + 반창고 제조 버튼 묶음: 링 아래로 고정 거리만큼 떨어뜨려 배치 */
+.select-footer-group {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + 162px); /* 링 아래로 같은 거리만큼 고정 -> 텍스트 길이가 달라져도 링은 안 움직임 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* 문구와 버튼 사이 간격: 이 값만 조절하면 됨 */
+    margin-top: 20px;
+}
+
+.select-footer-message {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.5;
+}
+
+.btn-makeband {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    background-color: #2f2f2f;
+    color: #F6F6F6;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+/* =====================================================
+   토스트: views.py의 messages 프레임워크 출력용
+   ===================================================== */
+.toast-stack {
+    position: absolute;
+    top: 76px; /* 뒤로가기 버튼(top:24px, 32px) 아래 */
+    left: 24px;
+    right: 24px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    pointer-events: none;
+}
+
+.toast {
+    max-width: 100%;
+    background-color: var(--ink-900);
+    color: #FFFFFF;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    animation: toast-life 3s ease forwards;
+}
+
+.toast--error {
+    background-color: var(--emo-red);
+}
+
+@keyframes toast-life {
+    0%   { opacity: 0; transform: translateY(-8px); }
+    10%  { opacity: 1; transform: translateY(0); }
+    85%  { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* =====================================================
+   3) 반창고 제조중 (프론트 전용 연출)
+   ===================================================== */
+.loading-step {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background-color: #F9F4EF;
+    z-index: 8;
+}
+
+.loading-dots {
+    display: flex;
+    gap: 20px;
+}
+
+.loading-dots span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--ink-700);
+    animation: dot-bounce 1.1s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dot-bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+    40% { transform: translateY(-8px); opacity: 1; }
+}
+
+.loading-label {
+    font-size: 13px;
+    color: var(--ink-500);
+}

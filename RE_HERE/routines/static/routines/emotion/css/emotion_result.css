@@ -1,0 +1,92 @@
+/* =====================================================
+   4) 반창고 결과 (감정 태깅-3/4/5)
+   ===================================================== */
+.result-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.bandage {
+    width: 280px;
+    height: 280px;
+    margin-bottom: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    position: relative;
+}
+
+.bandage::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    mix-blend-mode: soft-light;
+}
+
+.bandage--has-image {
+    background: none;
+    box-shadow: none;
+}
+
+.bandage--has-image::after {
+    display: none;
+}
+
+.bandage__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.result-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-container {
+    margin-top: -24px;
+}
+
+.result-label {
+    font-size: 13px;
+    color: var(--ink-900);
+    text-align: center;
+}
+
+.result-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink-900);
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 24px;
+}
+
+.result-card {
+    width: 100%;
+    background-color: #2f2f2f;
+    border-radius: 20px;
+    padding: 20px 32px;
+    margin-bottom: 48px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #ffffff;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    white-space: pre-line; /* description 문자열 안의 줄바꿈을 그대로 살려서 렌더링 */
+}
+
+.result-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* 뒤로가기 버튼(z-index:5)보다 아래에 두어 클릭이 가려지지 않도록 함 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle 120px at 50% 35%, #D1EDFF 0%, #D1EDFF 10%, #F9F4EF 100%);
+    animation: fade-in 0.3s ease;
+}
