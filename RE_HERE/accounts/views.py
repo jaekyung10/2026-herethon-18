@@ -227,6 +227,10 @@ def mind_type_reveal(request):
     if not profile.mind_type:
         return redirect("accounts:onboarding3")
 
+    # 온보딩-7: 1.4초 후 화면에서 자동으로 POST 제출 -> 추천 루틴 세팅(온보딩-8)으로 이동
+    if request.method == "POST":
+        return redirect("accounts:routine_setup")
+
     return render(
         request,
         "accounts/mindtype_reveal.html",
@@ -302,7 +306,7 @@ def signup_complete(request):
         return redirect("accounts:onboarding3")
 
     if request.method == "POST":
-        return redirect("accounts:mindtype_reveal")
+        return redirect("accounts:mind_type_reveal")
     
     return render(
         request,

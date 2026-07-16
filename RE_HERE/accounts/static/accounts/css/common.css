@@ -1,3 +1,19 @@
+/* ---------- 디자인 시스템 (공통 컬러 토큰) ---------- */
+:root {
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --text-main: #333333;
+    --text-sub: #8C8C8C;
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --radius-pill: 999px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,7 +21,7 @@
 }
 
 body {
-    background-color: #EDEDED;
+    background-color: var(--color-bg);
     font-family: Pretendard, sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -28,9 +44,15 @@ img {
 }
 
 .app {
+    position: relative;
     width: 100%;
     max-width: 390px;
     min-height: 100vh;
     margin: 0 auto;
-    background-color: #EDEDED;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    /* 은은하게 번지는 오렌지-옐로우 그라데이션 */
+    background-image:
+        radial-gradient(circle at 8% 4%, rgba(242, 98, 57, 0.4) 0%, rgba(242, 98, 57, 0) 45%),
+        radial-gradient(circle at 100% 100%, rgba(255, 213, 61, 0.4) 0%, rgba(255, 213, 61, 0) 45%);
 }
