@@ -56,18 +56,22 @@
       <!-- 서버 메시지 -->
       {% if messages %}
         <section class="server-message-list">
+
           {% for message in messages %}
             <p class="server-message">
               {{ message }}
             </p>
           {% endfor %}
+
         </section>
       {% endif %}
 
-      <!-- 상담사 프로필 -->
+      <!-- =========================
+           상담사 프로필
+      ========================== -->
       <section class="counselor-profile-section">
 
-        <!-- 프로필 사진 -->
+        <!-- 프로필 이미지 -->
         <div class="profile-image-wrap">
 
           {% if counselor.profile_image %}
@@ -86,7 +90,7 @@
 
         </div>
 
-        <!-- 상담사 정보 -->
+        <!-- 상담사 기본 정보 -->
         <div class="profile-info">
 
           <h2 class="counselor-name">
@@ -95,16 +99,19 @@
 
           <div class="profile-tags">
 
+            <!-- 상담 분야 -->
             <span class="profile-tag">
               {{ counselor.category.name }}
             </span>
 
+            <!-- 상담 방식 -->
             <span class="profile-tag dark-tag">
               {{ counselor.get_counseling_mode_display }}
             </span>
 
           </div>
 
+          <!-- 지역 -->
           {% if counselor.region %}
             <p class="profile-region">
               {{ counselor.region }}
@@ -113,7 +120,9 @@
 
         </div>
 
-        <!-- 찜하기 -->
+        <!-- =========================
+             찜하기
+        ========================== -->
         {% if user.is_authenticated %}
 
           <form
@@ -174,47 +183,120 @@
 
       </section>
 
-      <!-- 상담사 한마디 -->
+      <!-- =========================
+           상담사 상세 정보 카드
+      ========================== -->
       <section class="message-card">
 
-        <h2 class="message-title">
-          “ 한마디 ”
-        </h2>
+        <!-- 상담사 한마디 -->
+        <div class="counselor-message-section">
 
-        <div class="message-divider"></div>
+          <h2 class="message-title">
+            "{{counselor.short_intro}}"
+          </h2>
 
-        <div class="message-text">
+          <div class="message-divider"></div>
 
-          {% if counselor.introduction %}
-            {{ counselor.introduction|linebreaksbr }}
-          {% elif counselor.short_intro %}
-            {{ counselor.short_intro|linebreaksbr }}
-          {% else %}
-            상담사 소개가 아직 등록되지 않았습니다.
-          {% endif %}
+          
 
         </div>
 
-        <!-- 추가 상담사 정보 -->
+        <!-- 상세 정보 목록 -->
         <div class="detail-information">
 
+          <!-- 상담 시간 -->
+          <div class="detail-information-item">
+
+            <h3 class="detail-information-title">
+              상담 시간
+            </h3>
+
+            <p class="detail-information-text">
+              월요일~금요일 09:00~18:00
+            </p>
+
+          </div>
+
+          <!-- 소속 -->
+          <div class="detail-information-item">
+
+            <h3 class="detail-information-title">
+              소속
+            </h3>
+
+            <p class="detail-information-text">
+              {% if counselor.affiliation %}
+                {{ counselor.affiliation }}
+              {% else %}
+                등록된 소속 정보가 없습니다.
+              {% endif %}
+            </p>
+
+          </div>
+
+          <!-- 경력 -->
+          <div class="detail-information-item">
+
+            <h3 class="detail-information-title">
+              경력
+            </h3>
+
+            <p class="detail-information-text">
+              {% if counselor.career %}
+                {{ counselor.career|linebreaksbr }}
+              {% else %}
+                등록된 경력 정보가 없습니다.
+              {% endif %}
+            </p>
+
+          </div>
+
+          <!-- 자격 -->
+          <div class="detail-information-item">
+
+            <h3 class="detail-information-title">
+              자격
+            </h3>
+
+            <p class="detail-information-text">
+              {% if counselor.qualifications %}
+                {{ counselor.qualifications|linebreaksbr }}
+              {% else %}
+                등록된 자격 정보가 없습니다.
+              {% endif %}
+            </p>
+
+          </div>
+
+          <!-- 상담사 소개 -->
+          <div class="detail-information-item introduction-item">
+
+            <h3 class="detail-information-title">
+              상담사 소개
+            </h3>
+
+            <p class="detail-information-text">
+              {% if counselor.introduction %}
+                {{ counselor.introduction|linebreaksbr }}
+              {% else %}
+                등록된 상담사 소개가 없습니다.
+              {% endif %}
+            </p>
+
+          </div>
+
+          <!-- 오프라인 상담 장소 -->
           {% if counselor.offline_location %}
             <div class="detail-information-item">
-              <h3>오프라인 상담 장소</h3>
 
-              <p>
+              <h3 class="detail-information-title">
+                오프라인 상담 장소
+              </h3>
+
+              <p class="detail-information-text">
                 {{ counselor.offline_location }}
               </p>
-            </div>
-          {% endif %}
 
-          {% if counselor.career %}
-            <div class="detail-information-item">
-              <h3>경력 및 자격</h3>
-
-              <p>
-                {{ counselor.career|linebreaksbr }}
-              </p>
             </div>
           {% endif %}
 
@@ -222,7 +304,9 @@
 
       </section>
 
-      <!-- 하단 버튼 -->
+      <!-- =========================
+           하단 버튼
+      ========================== -->
       <div class="detail-button-area">
 
         <!-- 상담 신청 -->
@@ -280,7 +364,6 @@
         id="reportModal"
         aria-hidden="true"
       >
-
         <div
           class="modal-content"
           role="dialog"
@@ -335,7 +418,9 @@
                     required
                   />
 
-                  <span>{{ label }}</span>
+                  <span>
+                    {{ label }}
+                  </span>
 
                 </label>
 
@@ -388,7 +473,6 @@
           </form>
 
         </div>
-
       </div>
 
     {% endif %}
@@ -399,7 +483,7 @@
     src="{% static 'counseling/js/counseling.js' %}"
   ></script>
 
-  <!-- 신고 모달 전용 동작 -->
+  <!-- 신고 모달 동작 -->
   {% if user.is_authenticated and not has_pending_report %}
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -416,7 +500,9 @@
           document.getElementById("cancelReportModal");
 
         const openModal = () => {
-          if (!modal) return;
+          if (!modal) {
+            return;
+          }
 
           modal.classList.add("open");
           modal.setAttribute("aria-hidden", "false");
@@ -424,7 +510,9 @@
         };
 
         const closeModal = () => {
-          if (!modal) return;
+          if (!modal) {
+            return;
+          }
 
           modal.classList.remove("open");
           modal.setAttribute("aria-hidden", "true");
@@ -463,5 +551,6 @@
       });
     </script>
   {% endif %}
+
 </body>
 </html>
