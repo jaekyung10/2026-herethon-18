@@ -93,6 +93,7 @@ class BandageAdmin(admin.ModelAdmin):
         "id",
         "name",
         "combination_key",
+        "has_image",
         "is_active",
     )
     list_filter = ("is_active",)
@@ -101,6 +102,13 @@ class BandageAdmin(admin.ModelAdmin):
         "combination_key",
     )
     ordering = ("name",)
+
+    @admin.display(
+        boolean=True,
+        description="이미지 등록 여부",
+    )
+    def has_image(self, obj):
+        return bool(obj.image)
  
  
 @admin.register(EmotionTag)
