@@ -5,17 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
-    <link rel="stylesheet" href="{% static 'routines/css/emotion_tagging.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/emotion/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/emotion/css/emotion_tagging.css' %}">
     <title>감정 태깅</title>
 </head>
 <body>
     <div class="main-container">
 
-        <!-- 뒤로가기: 게이트/선택 화면 공통 (기존 emotion.js renderGate/renderSelect 모두 backBtn 노출) -->
-        <a href="{% url 'routines:routine_today' %}" class="back-button" id="backBtn" aria-label="뒤로가기">
-            <img src="{% static 'routines/assets/img/back.svg' %}" alt="" width="20" height="20">
+        <a href="{% url 'dashboard:dashboard' %}" class="back-button" id="backBtn" aria-label="뒤로가기">
+            <img src="{% static 'routines/emotion/assets/img/back.svg' %}" alt="" width="20" height="20">
         </a>
+
+        <!-- 토스트: views.py의 messages.error(...) 등을 화면에 표시 (3초 후 자동으로 사라짐) -->
+        {% if messages %}
+            <div class="toast-stack" id="toastStack">
+                {% for message in messages %}
+                    <div class="toast{% if message.tags %} toast--{{ message.tags }}{% endif %}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
 
         <div class="step-container" id="stepContainer">
             {% if is_unlocked %}
@@ -86,31 +94,30 @@
         <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
         <nav class="bottom-navigation" aria-label="주요 메뉴">
             <a href="{% url 'routines:emotion_tagging' %}" class="nav-item active">
-                <img src="{% static 'routines/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
+                <img src="{% static 'routines/emotion/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">감정</span>
             </a>
             <a href="{% url 're_acts:activity_list' %}" class="nav-item">
-                <img src="{% static 'routines/assets/img/order.svg' %}" alt="" class="nav-icon">
+                <img src="{% static 'routines/emotion/assets/img/order.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">활동</span>
             </a>
             <a href="{% url 'routines:routine_today' %}" class="nav-item nav-main-item">
                 <span class="nav-main-circle">
-                    <img src="{% static 'routines/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
+                    <img src="{% static 'routines/emotion/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
                 </span>
                 <span class="nav-label">루틴</span>
             </a>
-            <!-- TODO: counseling 앱 목록 뷰의 url name 확인 후 교체 -->
-            <a href="#" class="nav-item">
-                <img src="{% static 'routines/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
+            <a href="{% url 'counseling:counselor_list' %}" class="nav-item">
+                <img src="{% static 'routines/emotion/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">상담</span>
             </a>
             <a href="{% url 'accounts:mypage' %}" class="nav-item">
-                <img src="{% static 'routines/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
+                <img src="{% static 'routines/emotion/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">마이</span>
             </a>
         </nav>
     </div>
 
-    <script src="{% static 'routines/js/emotion_tagging.js' %}"></script>
+    <script src="{% static 'routines/emotion/js/emotion_tagging.js' %}"></script>
 </body>
 </html>
