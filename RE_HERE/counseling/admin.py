@@ -10,9 +10,21 @@ from .models import (
 
 @admin.register(CounselorCategory)
 class CounselorCategoryAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "order", "is_active")
-    list_editable = ("order", "is_active")
-    search_fields = ("name",)
+    list_display = (
+        "id",
+        "name",
+        "order",
+        "is_active",
+    )
+
+    list_editable = (
+        "order",
+        "is_active",
+    )
+
+    search_fields = (
+        "name",
+    )
 
 
 @admin.register(Counselor)
@@ -21,14 +33,74 @@ class CounselorAdmin(admin.ModelAdmin):
         "id",
         "name",
         "category",
+        "affiliation",
         "region",
         "counseling_mode",
         "is_active",
         "created_at",
     )
-    list_filter = ("category", "counseling_mode", "is_active")
-    search_fields = ("name", "region", "short_intro")
-    list_editable = ("is_active",)
+
+    list_filter = (
+        "category",
+        "counseling_mode",
+        "is_active",
+    )
+
+    search_fields = (
+        "name",
+        "affiliation",
+        "region",
+        "short_intro",
+        "career",
+        "qualifications",
+    )
+
+    list_editable = (
+        "is_active",
+    )
+
+    readonly_fields = (
+        "created_at",
+        "updated_at",
+    )
+
+    fieldsets = (
+        (
+            "기본 정보",
+            {
+                "fields": (
+                    "category",
+                    "name",
+                    "profile_image",
+                    "region",
+                    "offline_location",
+                    "counseling_mode",
+                ),
+            },
+        ),
+        (
+            "상세 프로필",
+            {
+                "fields": (
+                    "short_intro",
+                    "affiliation",
+                    "career",
+                    "qualifications",
+                    "introduction",
+                ),
+            },
+        ),
+        (
+            "운영 설정",
+            {
+                "fields": (
+                    "is_active",
+                    "created_at",
+                    "updated_at",
+                ),
+            },
+        ),
+    )
 
 
 @admin.register(CounselingReservation)

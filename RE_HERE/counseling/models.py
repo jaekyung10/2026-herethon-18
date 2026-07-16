@@ -41,56 +41,92 @@ class Counselor(models.Model):
         CounselorCategory,
         on_delete=models.PROTECT,
         related_name="counselors",
+        verbose_name="상담 분야",
     )
 
-    name = models.CharField(max_length=30)
+    name = models.CharField(
+        max_length=30,
+        verbose_name="이름",
+    )
 
     profile_image = models.ImageField(
         upload_to="counseling/counselors/",
         blank=True,
         null=True,
+        verbose_name="프로필 이미지",
     )
 
     region = models.CharField(
         max_length=50,
         blank=True,
+        verbose_name="지역",
         help_text="예: 서울 마포구, 경기 성남시",
     )
 
     offline_location = models.CharField(
         max_length=100,
         blank=True,
-        help_text="오프라인 상담 장소",
+        verbose_name="오프라인 상담 장소",
+        help_text="오프라인 상담을 진행하는 장소",
     )
 
     counseling_mode = models.CharField(
         max_length=20,
         choices=CounselingMode.choices,
         default=CounselingMode.BOTH,
+        verbose_name="상담 방식",
     )
 
     short_intro = models.CharField(
         max_length=100,
-        help_text="상담사 목록 카드에 보일 짧은 소개",
+        verbose_name="한 줄 소개",
+        help_text="상담사 목록 및 상세 화면 상단에 보일 짧은 소개",
     )
 
-    introduction = models.TextField(
+    # 새로 추가
+    affiliation = models.CharField(
+        max_length=100,
         blank=True,
-        help_text="상담사 상세 페이지에 보일 소개",
+        default="",
+        verbose_name="소속",
+        help_text="예: 현 서울 마음회복상담센터 소속",
     )
 
     career = models.TextField(
         blank=True,
-        help_text="경력, 자격, 전문 설명",
+        verbose_name="경력",
+        help_text="상담사의 주요 경력을 입력해주세요.",
+    )
+
+    # 새로 추가
+    qualifications = models.TextField(
+        blank=True,
+        default="",
+        verbose_name="자격",
+        help_text="보유 학력 및 자격을 한 줄씩 입력해주세요.",
+    )
+
+    introduction = models.TextField(
+        blank=True,
+        verbose_name="상담사 소개",
+        help_text="상담사 상세 페이지에 보일 소개",
     )
 
     is_active = models.BooleanField(
         default=True,
-        help_text="False면 사용자 화면에서 숨김",
+        verbose_name="활성화 여부",
+        help_text="체크를 해제하면 사용자 화면에서 숨겨집니다.",
     )
 
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="등록 일시",
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+        verbose_name="수정 일시",
+    )
 
     class Meta:
         ordering = ["name", "id"]
