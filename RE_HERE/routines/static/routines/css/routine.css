@@ -278,52 +278,30 @@ body {
 .routine-arcs {
     position: absolute;
     z-index: 6;
-
     top: 0;
     left: 0;
-
     width: 595px;
     height: 595px;
-
     overflow: visible;
 }
 
 .routine-arc-svg {
     fill: none;
-
+    stroke-width: 55;
     stroke-linecap: round;
-
     transform-origin: 297.5px 297.5px;
 }
 
-/* 주황 활동 */
-.routine-arc-svg--top {
-    stroke: var(--routine-orange);
-    stroke-width: 55;
-
-    stroke-dasharray: 47 313;
-
-    transform: rotate(218deg);
+.routine-arc-svg--orange {
+    stroke: #F26239;
 }
 
-/* 노랑 활동 */
-.routine-arc-svg--left {
-    stroke: var(--routine-yellow);
-    stroke-width: 55;
-
-    stroke-dasharray: 35 325;
-
-    transform: rotate(158deg);
+.routine-arc-svg--yellow {
+    stroke: #FFD53D;
 }
 
-/* 완료 활동 */
 .routine-arc-svg--completed {
-    stroke: var(--routine-dark);
-    stroke-width: 55;
-
-    stroke-dasharray: 47 313;
-
-    transform: rotate(111deg);
+    stroke: #2F2F2F;
 }
 
 
@@ -437,46 +415,6 @@ body {
     pointer-events: none;
 }
 
-
-/* ========================================
-   DONE / TODO
-======================================== */
-
-.routine-state-text {
-    position: absolute;
-    z-index: 12;
-
-    width: 52px;
-    height: 22px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-family: Inter, sans-serif;
-    font-size: 9px;
-    font-weight: 400;
-    line-height: 18px;
-    letter-spacing: -0.32px;
-
-    color: #6D6D6D;
-
-    pointer-events: none;
-}
-
-.routine-state-text--done {
-    top: 451px;
-    left: 221px;
-
-    transform: rotate(9deg);
-}
-
-.routine-state-text--todo {
-    top: 503px;
-    left: 200px;
-
-    transform: rotate(12deg);
-}
 
 /* ========================================
    DONE / TODO
@@ -711,4 +649,37 @@ body {
     .routine-page {
         width: 100%;
     }
+}
+
+.routine-status__item--history {
+    background:
+        conic-gradient(
+            from 290deg,
+            #2F2F2F 0 calc(var(--achievement-rate) * 1%),
+            #FFFFFF calc(var(--achievement-rate) * 1%) 100%
+        );
+}
+
+.routine-status__item--future {
+    background-color: #FFFFFF;
+}
+
+.routine-status__current-circle {
+    position: relative;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            from 290deg,
+            #F26239 0 calc(var(--achievement-rate) * 1%),
+            #FFFFFF calc(var(--achievement-rate) * 1%) 100%
+        );
 }

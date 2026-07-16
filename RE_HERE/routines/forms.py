@@ -1,11 +1,16 @@
 from django import forms
+
 from .models import Routine
 
 
 class RoutineForm(forms.ModelForm):
     class Meta:
         model = Routine
-        fields = ["title", "start_time"]
+        fields = [
+            "title",
+            "start_time",
+            "end_time",
+        ]
 
         widgets = {
             "title": forms.TextInput(
@@ -18,5 +23,9 @@ class RoutineForm(forms.ModelForm):
                     "type": "time",
                 }
             ),
+            "end_time": forms.TimeInput(
+                attrs={
+                    "type": "time",
+                }
+            ),
         }
-

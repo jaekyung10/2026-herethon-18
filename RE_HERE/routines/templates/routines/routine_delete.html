@@ -5,7 +5,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
@@ -17,7 +16,6 @@
         rel="stylesheet"
         href="{% static 'routines/css/common.css' %}"
     >
-
     <link
         rel="stylesheet"
         href="{% static 'routines/css/routine-add.css' %}"
@@ -38,7 +36,7 @@
                 <a
                     href="{% url 'routines:routine_list' %}"
                     class="routine-form-close"
-                    aria-label="삭제 취소하고 목록으로 돌아가기"
+                    aria-label="삭제 취소"
                 >
                     <img
                         src="{% static 'routines/img/Close_square.svg' %}"
@@ -51,11 +49,12 @@
             <div class="routine-form-divider"></div>
 
             <div class="routine-delete-content">
-                <div
-                    class="routine-delete-icon"
-                    aria-hidden="true"
-                >
-                    🗑️
+                <div class="routine-delete-icon">
+                    <img
+                        src="{% static 'routines/img/Trash.svg' %}"
+                        alt=""
+                        class="routine-delete-icon__image"
+                    >
                 </div>
 
                 <h2 class="routine-delete-question">
@@ -80,11 +79,9 @@
                         </strong>
 
                         <span class="routine-delete-preview__time">
-                            {% if routine.start_time %}
-                                {{ routine.start_time|time:"H:i" }}
-                            {% else %}
-                                시간이 등록되지 않았어요
-                            {% endif %}
+                            {{ routine.start_time|time:"H:i" }}
+                            ~
+                            {{ routine.end_time|time:"H:i" }}
                         </span>
                     </div>
                 </article>

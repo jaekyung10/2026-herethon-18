@@ -5,147 +5,117 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{{ page_title }}</title>
 
-    <link
-        rel="stylesheet"
-        href="{% static 'routines/css/common.css' %}"
-    >
-
-    <link
-        rel="stylesheet"
-        href="{% static 'routines/css/routine-add.css' %}"
-    >
+    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/css/routine-add.css' %}">
 </head>
 
 <body>
     <main class="routine-form-page">
-        <section
-            class="routine-form-modal"
-            aria-labelledby="routineFormTitle"
-        >
+        <section class="routine-form-modal" aria-labelledby="routineFormTitle">
             <header class="routine-form-header">
                 <h1 id="routineFormTitle">
                     {{ page_title }}
                 </h1>
 
-                <a
-                    href="{% url 'routines:routine_list' %}"
-                    class="routine-form-close"
-                    aria-label="루틴 목록으로 돌아가기"
-                >
-                    <img
-                        src="{% static 'routines/img/Close_square.svg' %}"
-                        alt=""
-                        class="routine-form-close__image"
-                    >
+                <a href="{% url 'routines:routine_list' %}" class="routine-form-close" aria-label="루틴 목록으로 돌아가기">
+                    <img src="{% static 'routines/img/Close_square.svg' %}" alt="" class="routine-form-close__image">
                 </a>
             </header>
 
             <div class="routine-form-divider"></div>
 
             {% if error_message %}
-                <p class="routine-form-message routine-form-message--error">
-                    {{ error_message }}
-                </p>
+            <p class="routine-form-message routine-form-message--error">
+                {{ error_message }}
+            </p>
             {% endif %}
 
-            {% if form.non_field_errors %}
-                <div class="routine-form-message routine-form-message--error">
-                    {{ form.non_field_errors }}
-                </div>
-            {% endif %}
-
-            <form
-                method="post"
-                class="routine-form"
-            >
+            <form method="post" class="routine-form">
                 {% csrf_token %}
 
                 <div class="routine-form-field">
-                    <label
-                        for="{{ form.title.id_for_label }}"
-                        class="routine-form-label"
-                    >
+                    <label for="{{ form.title.id_for_label }}" class="routine-form-label">
                         루틴 이름
                     </label>
 
                     {{ form.title }}
 
                     {% if form.title.errors %}
-                        <div class="routine-form-field-error">
-                            {{ form.title.errors }}
-                        </div>
+                    <div class="routine-form-field-error">
+                        {{ form.title.errors }}
+                    </div>
                     {% endif %}
                 </div>
 
-                <div class="routine-form-field">
-                    <label
-                        for="{{ form.start_time.id_for_label }}"
-                        class="routine-form-label"
-                    >
-                        시작 시간
-                    </label>
+                <div class="routine-form-times">
+                    <div class="routine-form-times">
+                        <div class="routine-form-field">
+                            <label for="{{ form.start_time.id_for_label }}" class="routine-form-label">
+                                시작 시간
+                            </label>
 
-                    {{ form.start_time }}
+                            {{ form.start_time }}
 
-                    {% if form.start_time.errors %}
-                        <div class="routine-form-field-error">
-                            {{ form.start_time.errors }}
+                            {% if form.start_time.errors %}
+                            <div class="routine-form-field-error">
+                                {{ form.start_time.errors }}
+                            </div>
+                            {% endif %}
                         </div>
-                    {% endif %}
+
+                        <div class="routine-form-field">
+                            <label for="{{ form.end_time.id_for_label }}" class="routine-form-label">
+                                끝 시간
+                            </label>
+
+                            {{ form.end_time }}
+
+                            {% if form.end_time.errors %}
+                            <div class="routine-form-field-error">
+                                {{ form.end_time.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
 
-                <section
-                    class="routine-form-preview"
-                    aria-label="루틴 미리보기"
-                >
-                    <span
-                        class="routine-form-preview__icon"
-                        aria-hidden="true"
-                    >
+                {% if form.start_time.errors %}
+                <div class="routine-form-field-error">
+                    {{ form.start_time.errors }}
+                </div>
+                {% endif %}
+
+                {% if form.end_time.errors %}
+                <div class="routine-form-field-error">
+                    {{ form.end_time.errors }}
+                </div>
+                {% endif %}
+
+                <section class="routine-form-preview" aria-label="루틴 미리보기">
+                    <span class="routine-form-preview__icon" aria-hidden="true">
                         🌿
                     </span>
 
                     <div class="routine-form-preview__content">
-                        <strong
-                            class="routine-form-preview__title"
-                            id="routinePreviewTitle"
-                        >
-                            {% if form.title.value %}
-                                {{ form.title.value }}
-                            {% else %}
-                                루틴명을 입력해 주세요
-                            {% endif %}
+                        <strong class="routine-form-preview__title" id="routinePreviewTitle">
+                            {{ form.title.value|default:"루틴명을 입력해 주세요" }}
                         </strong>
 
-                        <span
-                            class="routine-form-preview__time"
-                            id="routinePreviewTime"
-                        >
-                            {% if form.start_time.value %}
-                                {{ form.start_time.value }}
-                            {% else %}
-                                시간을 선택해 주세요
-                            {% endif %}
+                        <span class="routine-form-preview__time" id="routinePreviewTime">
+                            시간을 선택해 주세요
                         </span>
                     </div>
                 </section>
 
-                <button
-                    type="submit"
-                    class="routine-form-submit"
-                >
+                <button type="submit" class="routine-form-submit">
                     {% if routine %}
-                        수정 완료
+                    수정 완료
                     {% else %}
-                        완료
+                    완료
                     {% endif %}
                 </button>
             </form>
@@ -157,30 +127,33 @@
             "{{ form.title.id_for_label }}"
         );
 
-        const timeInput = document.getElementById(
+        const startTimeInput = document.getElementById(
             "{{ form.start_time.id_for_label }}"
         );
 
-        const previewTitle = document.getElementById(
-            "routinePreviewTitle"
+        const endTimeInput = document.getElementById(
+            "{{ form.end_time.id_for_label }}"
         );
 
-        const previewTime = document.getElementById(
-            "routinePreviewTime"
-        );
+        const previewTitle =
+            document.getElementById("routinePreviewTitle");
+
+        const previewTime =
+            document.getElementById("routinePreviewTime");
 
         function updateRoutinePreview() {
-            if (previewTitle) {
-                previewTitle.textContent =
-                    titleInput?.value.trim() ||
-                    "루틴명을 입력해 주세요";
-            }
+            previewTitle.textContent =
+                titleInput?.value.trim() ||
+                "루틴명을 입력해 주세요";
 
-            if (previewTime) {
-                previewTime.textContent =
-                    timeInput?.value ||
-                    "시간을 선택해 주세요";
-            }
+            const start =
+                startTimeInput?.value || "--:--";
+
+            const end =
+                endTimeInput?.value || "--:--";
+
+            previewTime.textContent =
+                `${start} ~ ${end}`;
         }
 
         titleInput?.addEventListener(
@@ -188,7 +161,12 @@
             updateRoutinePreview
         );
 
-        timeInput?.addEventListener(
+        startTimeInput?.addEventListener(
+            "input",
+            updateRoutinePreview
+        );
+
+        endTimeInput?.addEventListener(
             "input",
             updateRoutinePreview
         );
