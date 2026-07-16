@@ -73,19 +73,20 @@
       >
         {% csrf_token %}
 
-        <!-- 상담 방식 값을 서버로 보내는 hidden input -->
-        <input
-          type="hidden"
-          id="reservationMode"
-          name="reservation_mode"
-          value="online"
-        />
+       
 
         <!-- 1. 상담 유형 -->
         <section class="form-section">
           <h2 class="form-question">
             1. 원하는 상담 유형을 선택해 주세요.
           </h2>
+
+          <input
+            type="hidden"
+            id="reservationMode"
+            name="reservation_mode"
+            value="online"
+          >
 
           <div class="option-group">
             <button
@@ -181,9 +182,7 @@
               </option>
             </select>
 
-            <span class="time-guide">
-              선택 시간부터 1시간
-            </span>
+            
           </div>
         </section>
 

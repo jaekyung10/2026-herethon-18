@@ -39,11 +39,15 @@
       </a>
 
       <div class="header-title-area">
-        <h1 class="page-title">활동</h1>
+
+        <h1 class="page-title">
+          활동
+        </h1>
 
         <p class="today-date">
           {% now "d. M Y" %}
         </p>
+
       </div>
 
     </header>
@@ -55,18 +59,27 @@
 
       <!-- 서버 메시지 -->
       {% if messages %}
+
         <section class="server-message-list">
+
           {% for message in messages %}
+
             <p class="server-message">
               {{ message }}
             </p>
+
           {% endfor %}
+
         </section>
+
       {% endif %}
 
-      <!-- 활동 모집 영역 -->
+      <!-- =========================
+           활동 모집 영역
+      ========================== -->
       <section class="activity-section">
 
+        <!-- 활동 모집 제목 및 지난 기록 -->
         <div class="activity-section-header">
 
           <div class="activity-title-wrap">
@@ -83,7 +96,6 @@
 
           </div>
 
-          <!-- 내 활동 모아보기 -->
           <div class="refresh-wrap">
 
             <a
@@ -119,10 +131,7 @@
 
             <a
               href="{% url 're_acts:activity_list' %}?category={{ value }}"
-              class="
-                category-button
-                {% if selected_category == value %}active{% endif %}
-              "
+              class="category-button {% if selected_category == value %}active{% endif %}"
             >
               {{ label }}
             </a>
@@ -131,163 +140,163 @@
 
         </div>
 
-        <!-- 활동 시작일 안내 -->
-        <div class="start-date-wrap">
-
-          <span class="start-date-button">
-            활동 시작일 순
-          </span>
-
-          <span class="start-date-arrow">
-            ›
-          </span>
-
-        </div>
-
         <!-- =========================
-             활동 카드 목록
+             둥근 활동 카드 전체 영역
         ========================== -->
-        <div class="activity-grid">
+        <div class="activity-card-area">
 
-          {% for activity in activities %}
+          <!-- 활동 시작일 안내 -->
+          <div class="start-date-wrap">
 
-            <article class="activity-card">
+            <span class="start-date-button">
+              활동 시작일 순
+            </span>
 
-              <!-- 상세 페이지 이동 -->
-              <a
-                href="{% url 're_acts:activity_detail' activity.id %}"
-                class="activity-card-link"
-                aria-label="{{ activity.title }} 상세 보기"
-              >
+            <span class="start-date-arrow">
+              ›
+            </span>
 
-                <div class="activity-card-top">
+          </div>
 
-                  <div class="activity-card-text">
+          <!-- =========================
+               활동 카드 목록
+          ========================== -->
+          <div class="activity-grid">
 
-                    <h3 class="activity-card-title">
-                      {{ activity.title }}
-                    </h3>
+            {% for activity in activities %}
 
-                    <p class="activity-period">
-                      {{ activity.recruit_start_date|date:"m.d" }}
-                      ~
-                      {{ activity.recruit_end_date|date:"m.d" }}
-                      까지
-                    </p>
+              <article class="activity-card">
 
-                    <p class="activity-card-category">
-                      {{ activity.get_category_display }}
-                    </p>
+                <!-- 상세 페이지 이동 -->
+                <a
+                  href="{% url 're_acts:activity_detail' activity.id %}"
+                  class="activity-card-link"
+                  aria-label="{{ activity.title }} 상세 보기"
+                >
+
+                  <div class="activity-card-top">
+
+                    <div class="activity-card-text">
+
+                      <h3 class="activity-card-title">
+                        {{ activity.title }}
+                      </h3>
+
+                      <p class="activity-period">
+                        {{ activity.recruit_start_date|date:"m.d" }}
+                        ~
+                        {{ activity.recruit_end_date|date:"m.d" }}
+                        까지
+                      </p>
+
+                      <p class="activity-card-category">
+                        {{ activity.get_category_display }}
+                      </p>
+
+                    </div>
+
+                    <span class="activity-arrow">
+                      ›
+                    </span>
 
                   </div>
 
-                  <span class="activity-arrow">
-                    ›
-                  </span>
+                  <!-- 활동 이미지 -->
+                  <div class="activity-image-wrap">
 
-                </div>
-
-                <!-- 활동 이미지 -->
-                <div class="activity-image-wrap">
-
-                  {% if activity.image %}
-                    <img
-                      src="{{ activity.image.url }}"
-                      alt="{{ activity.title }}"
-                      class="activity-image"
-                    />
-                  {% else %}
-                    <img
-                      src="{% static 're_acts/assets/counselor.png' %}"
-                      alt="기본 활동 이미지"
-                      class="activity-image"
-                    />
-                  {% endif %}
-
-                </div>
-
-                <!-- 신청 인원 -->
-                <span class="activity-count">
-                  {{ activity.applied_count }}
-                  /
-                  {{ activity.capacity }}명
-                </span>
-
-              </a>
-
-              <!-- 찜하기 -->
-              {% if user.is_authenticated %}
-
-                <form
-                  method="post"
-                  action="{% url 're_acts:toggle_favorite' activity.id %}"
-                  class="favorite-form"
-                >
-                  {% csrf_token %}
-
-                  <input
-                    type="hidden"
-                    name="next"
-                    value="{{ request.get_full_path }}"
-                  />
-
-                  <button
-                    type="submit"
-                    class="
-                      activity-heart-button
-                      {% if activity.id in favorite_activity_ids %}
-                        active
-                      {% endif %}
-                    "
-                    aria-label="
-                      {% if activity.id in favorite_activity_ids %}
-                        활동 찜 취소
-                      {% else %}
-                        활동 찜하기
-                      {% endif %}
-                    "
-                  >
-
-                    {% if activity.id in favorite_activity_ids %}
+                    {% if activity.image %}
 
                       <img
-                        src="{% static 're_acts/assets/Favorite_fill.png' %}"
-                        alt="찜됨"
-                        class="activity-heart-icon"
+                        src="{{ activity.image.url }}"
+                        alt="{{ activity.title }}"
+                        class="activity-image"
                       />
 
                     {% else %}
 
                       <img
-                        src="{% static 're_acts/assets//heart.png' %}"
-                        alt="찜하기"
-                        class="activity-heart-icon"
+                        src="{% static 're_acts/assets/counselor.png' %}"
+                        alt="기본 활동 이미지"
+                        class="activity-image"
                       />
 
                     {% endif %}
 
-                  </button>
+                  </div>
 
-                </form>
+                  <!-- 신청 인원 -->
+                  <span class="activity-count">
+                    {{ activity.applied_count }}
+                    /
+                    {{ activity.capacity }}명
+                  </span>
 
-              {% else %}
+                </a>
 
-                <span class="activity-login-guide">
-                  로그인 후<br />
-                  찜 가능
-                </span>
+                <!-- 찜하기 -->
+                {% if user.is_authenticated %}
 
-              {% endif %}
+                  <form
+                    method="post"
+                    action="{% url 're_acts:toggle_favorite' activity.id %}"
+                    class="favorite-form"
+                  >
+                    {% csrf_token %}
 
-            </article>
+                    <input
+                      type="hidden"
+                      name="next"
+                      value="{{ request.get_full_path }}"
+                    />
 
-          {% empty %}
+                    <button
+                      type="submit"
+                      class="activity-heart-button {% if activity.id in favorite_activity_ids %}active{% endif %}"
+                      aria-label="{% if activity.id in favorite_activity_ids %}활동 찜 취소{% else %}활동 찜하기{% endif %}"
+                    >
 
-            <div class="empty">
-              현재 모집 중인 활동이 없습니다.
-            </div>
+                      {% if activity.id in favorite_activity_ids %}
 
-          {% endfor %}
+                        <img
+                          src="{% static 're_acts/assets/Favorite_fill.png' %}"
+                          alt="찜됨"
+                          class="activity-heart-icon"
+                        />
+
+                      {% else %}
+
+                        <img
+                          src="{% static 're_acts/assets/heart.png' %}"
+                          alt="찜하기"
+                          class="activity-heart-icon"
+                        />
+
+                      {% endif %}
+
+                    </button>
+
+                  </form>
+
+                {% else %}
+
+                  <span class="activity-login-guide">
+                    로그인 후<br />
+                    찜 가능
+                  </span>
+
+                {% endif %}
+
+              </article>
+
+            {% empty %}
+
+              <div class="empty">
+                현재 모집 중인 활동이 없습니다.
+              </div>
+
+            {% endfor %}
+
+          </div>
 
         </div>
 
@@ -303,12 +312,11 @@
       aria-label="주요 메뉴"
     >
 
+      <!-- 감정 -->
       <a
         href="{% url 'routines:emotion_tagging' %}"
-        class="nav-item active"
+        class="nav-item"
       >
-
-
         <img
           src="{% static 're_acts/assets/favorite.svg' %}"
           alt=""
@@ -318,14 +326,13 @@
         <span class="nav-label">
           감정
         </span>
-
       </a>
 
+      <!-- 활동 -->
       <a
         href="{% url 're_acts:activity_list' %}"
         class="nav-item active"
       >
-
         <img
           src="{% static 're_acts/assets/order-fill.svg' %}"
           alt=""
@@ -335,14 +342,13 @@
         <span class="nav-label">
           활동
         </span>
-
       </a>
 
+      <!-- 루틴 -->
       <a
         href="{% url 'routines:routine_today' %}"
-        class="nav-item"
+        class="nav-item nav-main-item"
       >
-
         <span class="nav-main-circle">
 
           <img
@@ -356,14 +362,13 @@
         <span class="nav-label">
           루틴
         </span>
-
       </a>
 
+      <!-- 상담 -->
       <a
         href="{% url 'counseling:counselor_list' %}"
         class="nav-item"
       >
-
         <img
           src="{% static 're_acts/assets/counseling-icon.svg' %}"
           alt=""
@@ -373,11 +378,13 @@
         <span class="nav-label">
           상담
         </span>
-
       </a>
 
-      <a href="#" class="nav-item">
-
+      <!-- 마이 -->
+      <a
+        href="{% url 'accounts:mypage' %}"
+        class="nav-item"
+      >
         <img
           src="{% static 're_acts/assets/profile-icon.svg' %}"
           alt=""
@@ -387,7 +394,6 @@
         <span class="nav-label">
           마이
         </span>
-
       </a>
 
     </nav>

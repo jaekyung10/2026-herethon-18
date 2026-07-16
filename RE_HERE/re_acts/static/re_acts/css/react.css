@@ -50,7 +50,54 @@ a {
   height: 852px;
 
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #eee8e0;
+}
+.activity-main {
+  position: relative;
+
+  height: calc(852px - 111px);
+  padding: 0 14px 88px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+
+  background-color: #f3ece4;
+  isolation: isolate;
+}
+
+.activity-main::before {
+  content: "";
+
+  position: absolute;
+
+  top: -30px;
+  right: 50px;
+
+  width: 280px;
+  height: 230px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #DE532C 0%,
+      #F26239 18%,
+      #FF9D38 35%,
+      #FFD34D 55%,
+      rgba(255,230,170,.4) 75%,
+      transparent 100%
+    );
+
+  filter: blur(38px);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.activity-main::-webkit-scrollbar {
+  display: none;
 }
 
 /* =========================
@@ -63,7 +110,7 @@ a {
   width: 100%;
   height: 111px;
 
-  background-color: #ffffff;
+  background-color: #f6f4f0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 
   z-index: 10;
@@ -166,9 +213,23 @@ a {
 /* =========================
    활동 모집 영역
 ========================= */
+.activity-card-area {
+  width: 360px;
+  height: 502px;
+  padding: 12px 10px 14px;
+  margin-top: 12px;
+
+  border-radius: 30px;
+  background-color: #f8f3ed;
+
+  overflow: hidden;
+}
 
 .activity-section {
-  width: 100%;
+  width: 360px;
+  height: 602px;
+  padding: 10px 0 18px;
+  background-color: transparent;
 }
 
 .activity-section-header {
@@ -268,17 +329,18 @@ a {
   justify-content: center;
 
   min-height: 23px;
-  padding: 4px 14px;
+  padding: 4px 12px;
 
   flex: 0 0 auto;
 
   border-radius: 12px;
-  background-color: #858585;
+  background-color: #eee8e0;
+  border: 1px solid #575757;
 
-  color: #ffffff;
+  color: #2f2f2f;
 
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 12px;
   text-align: center;
 
@@ -286,7 +348,8 @@ a {
 }
 
 .category-button.active {
-  background-color: #555555;
+  background-color: #2f2f2f;
+  color: #ededed;
 }
 
 /* =========================
@@ -299,7 +362,7 @@ a {
   gap: 5px;
 
   width: fit-content;
-  margin: 14px 0 8px 8px;
+  margin: 5px 7px 19px 8px;
 }
 
 .start-date-button {
@@ -308,10 +371,10 @@ a {
   justify-content: center;
 
   height: 24px;
-  padding: 0 11px;
+  padding: 0 15px;
 
   border-radius: 13px;
-  background-color: #666666;
+  background-color: #2f2f2f;
 
   color: #ffffff;
 
@@ -356,7 +419,7 @@ a {
   overflow: hidden;
 
   border-radius: 26px;
-  background-color: #efefef;
+  background-color: #eee8e0;
 }
 
 .activity-card-link {

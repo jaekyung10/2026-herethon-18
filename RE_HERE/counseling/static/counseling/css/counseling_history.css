@@ -37,7 +37,7 @@ a {
   margin: 0 auto;
 
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #eee8e0;
 }
 
 /* =========================
@@ -122,12 +122,56 @@ a {
 ========================= */
 
 .history-main {
+  position: relative;
+
   height: calc(852px - 111px);
   padding: 24px 20px 40px;
 
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
+
+  background-color: #eee8e0;
+
+  isolation: isolate;
 }
+
+
+.history-main::before {
+    content: "";
+
+    position: absolute;
+    top: -120px;
+    left: 90px;
+
+    width: 300px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 65% 35%,
+            rgba(255, 125, 20, 0.95) 0%,
+            rgba(255, 145, 35, 0.75) 18%,
+            rgba(255, 170, 70, 0.35) 38%,
+            transparent 60%
+        ),
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 200, 70, 0.55) 0%,
+            rgba(255, 215, 120, 0.35) 45%,
+            transparent 80%
+        );
+
+    filter: blur(38px);
+    opacity: 1;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
 
 .history-main::-webkit-scrollbar {
   display: none;
