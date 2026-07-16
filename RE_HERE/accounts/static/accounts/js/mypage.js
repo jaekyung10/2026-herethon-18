@@ -82,8 +82,6 @@
 
     // ------------------------------------------------------------------
     // 탈퇴하기 모달
-    // TODO(backend): accounts.views에 탈퇴 처리 뷰 + urls.py에 accounts:withdraw 추가되면
-    // 이 confirm 버튼을 폼 submit(POST)으로 교체해주세요.
     // ------------------------------------------------------------------
     withdrawBtn.addEventListener('click', () => openModal(withdrawModal));
     withdrawCloseBtn.addEventListener('click', () => closeModal(withdrawModal));
@@ -95,8 +93,6 @@
 
     // ------------------------------------------------------------------
     // 서비스 의견 남기기 모달
-    // TODO(backend): accounts.views에 피드백 저장 뷰 + urls.py에 accounts:feedback 추가되면
-    // 이 submit 버튼을 폼 submit(POST)으로 교체해주세요.
     // ------------------------------------------------------------------
     feedbackBtn.addEventListener('click', () => {
         feedbackTextarea.value = '';
@@ -117,9 +113,6 @@
 
     // ------------------------------------------------------------------
     // 마이페이지-1: 찜한 활동 / 찜한 상담사 -> 모달로 열기
-    // favorite_activity_list / favorite_counselor_list 뷰(전체 페이지)를 그대로 fetch해서
-    // 그 안의 .modal-card 내용만 꺼내 favoritesModalBody에 넣는 방식.
-    // (뷰/템플릿은 그대로 두고, JS가 프론트에서만 "모달처럼" 보이게 처리)
     // ------------------------------------------------------------------
     async function openFavoritesModal(url) {
         favoritesModalBody.innerHTML = '';

@@ -12,11 +12,11 @@
     <div class="main-container">
         <!-- 온보딩-7: Q1~Q3 답변을 종합한 마음 상태 결과 안내 -->
         <div class="overlay" id="resultOverlay">
-            <p>{{ username }}님은<br>{{ mind_type_label }} 마음을 가지고 계시는군요!</p>
+            <p>{{ username }} 님은 <br><strong>{{ mind_type_label }}</strong> 마음을 가지고 계시는군요!</p>
         </div>
     </div>
 
-    <!-- 1.4초 후 자동으로 POST 제출 -> 추천 루틴 세팅 화면(온보딩-8)으로 이동 -->
+    <!-- 1.4초 후 자동으로 POST 제출 -> 추천 루틴 세팅 화면(온보딩-8, accounts:routine_setup)으로 이동 -->
     <form method="post" id="resultForm" class="hidden">
         {% csrf_token %}
     </form>
