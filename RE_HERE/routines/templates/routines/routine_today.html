@@ -246,48 +246,42 @@
             >
         </a>
 
-        <section
+                <section
             class="routine-status"
             aria-label="이번 주 루틴 활동 상태"
         >
-            {% for day in weekly_summary %}
-                {% if forloop.counter <= 5 %}
-                    {% if day.is_completed and not day.is_future %}
-                        <div
-                            class="
-                                routine-status__item
-                                routine-status__item--done
-                                {% if forloop.counter == 1 %}
-                                    routine-status__item--done-first
-                                {% elif forloop.counter == 2 %}
-                                    routine-status__item--done-second
-                                {% endif %}
-                            "
-                            title="{{ day.date|date:'m월 d일' }} 완료"
-                        ></div>
-                    {% elif day.date == today %}
-                        <a
-                            href="{% url 'dashboard:dashboard' %}"
-                            class="
-                                routine-status__item
-                                routine-status__item--current
-                            "
-                            aria-label="홈으로 이동"
-                        >
-                            <span class="routine-status__pointer"></span>
+            {% for day in day_summaries %}
+                {% if day.is_selected %}
+                    <a
+                        href="{% url 'dashboard:dashboard' %}"
+                        class="
+                            routine-status__item
+                            routine-status__item--current
+                        "
+                        aria-label="홈으로 이동"
+                    >
+                        <span class="routine-status__pointer"></span>
 
-                            <span class="routine-status__current-circle">
-                                <strong class="routine-status__percent">
-                                    {{ weekly_summary.achievement_rate|default:"0" }}%
-                                </strong>
-                            </span>
-                        </a>
-                    {% else %}
-                        <div
-                            class="routine-status__item"
-                            title="{{ day.date|date:'m월 d일' }}"
-                        ></div>
-                    {% endif %}
+                        <span class="routine-status__current-circle">
+                            <strong class="routine-status__percent">
+                                {{ day.achievement_rate }}%
+                            </strong>
+                        </span>
+                    </a>
+                {% else %}
+                    <div
+                        class="
+                            routine-status__item
+                            routine-status__item--done
+                            {% if forloop.counter == 1 %}
+                                routine-status__item--done-first
+                            {% elif forloop.counter == 2 %}
+                                routine-status__item--done-second
+                            {% endif %}
+                        "
+                        style="--achievement-rate: {{ day.achievement_rate }};"
+                        title="{{ day.date|date:'m월 d일' }} {{ day.achievement_rate }}% 달성"
+                    ></div>
                 {% endif %}
             {% empty %}
                 <div class="routine-status__item"></div>
@@ -309,11 +303,12 @@
                         </strong>
                     </span>
                 </a>
-
-                <div class="routine-status__item"></div>
-                <div class="routine-status__item"></div>
             {% endfor %}
+
+            <div class="routine-status__item"></div>
+            <div class="routine-status__item"></div>
         </section>
+
     </main>
 
     <script src="{% static 'routines/js/routine.js' %}"></script>

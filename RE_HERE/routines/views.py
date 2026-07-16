@@ -158,11 +158,22 @@ def routine_delete(request, routine_id):
 # 오늘 루틴 
 @login_required
 def routine_today(request):
-    today = get_today()
+    date_param = request.GET.get("date")
+
+    if date_param:
+        try:
+            selected_date = date.fromisoformat(date_param)
+        except ValueError:
+            selected_date = get_today()
+    else:
+        selected_date = get_today()
+
+    previous_date = selected_date - timedelta(days=1)
+    next_date = selected_date + timedelta(days=1)
 
     routines = get_routines_for_date(
         request.user,
-        today,
+        selected_date,
     )
 
     todo_routines = []
@@ -171,7 +182,7 @@ def routine_today(request):
     for routine in routines:
         record, _ = RoutineRecord.objects.get_or_create(
             routine=routine,
-            date=today,
+            date=selected_date,
         )
 
         item = {
@@ -184,14 +195,49 @@ def routine_today(request):
         else:
             todo_routines.append(item)
 
+
+
+    total_count = len(todo_routines) + len(completed_routines)
+
+    if total_count == 0:
+        achievement_rate = 0
+    else:
+        achievement_rate = int(
+            len(completed_routines) / total_count * 100
+        )
+
+    day_summaries = []
+
+    for offset in range(-2, 1):
+        target_day = selected_date + timedelta(days=offset)
+
+        completion = get_day_completion_status(request.user, target_day)
+        day_total = completion["total_count"]
+
+        day_rate = (
+            int(completion["completed_count"] / day_total * 100)
+            if day_total else 0
+        )
+
+        day_summaries.append({
+            "date": target_day,
+            "achievement_rate": day_rate,
+            "is_selected": target_day == selected_date,
+        })
+
     context = {
-        "today": today,
+        "today": get_today(),
+        "selected_date": selected_date,
+        "previous_date": previous_date,
+        "next_date": next_date,
+        "achievement_rate": achievement_rate,
         "todo_routines": todo_routines,
         "completed_routines": completed_routines,
         "weekly_summary": get_weekly_summary(
             request.user,
-            today,
+            selected_date,
         ),
+        "day_summaries": day_summaries,
     }
 
     return render(
