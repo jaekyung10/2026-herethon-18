@@ -196,6 +196,26 @@ def counselor_detail(request, counselor_id):
         is_active=True,
     )
 
+    # 현재 시점으로부터 최근 90일
+    now = timezone.now()
+    three_months_ago = now - timedelta(days=90)
+
+    # 최근 90일 이내에 실제로 완료된 상담 건수
+    recent_counseling_count = (
+        CounselingReservation.objects
+        .filter(
+            counselor=counselor,
+            status=(
+                CounselingReservation
+                .ReservationStatus
+                .COMPLETED
+            ),
+            start_at__gte=three_months_ago,
+            start_at__lte=now,
+        )
+        .count()
+    )
+
     is_favorited = False
     has_pending_report = False
 
@@ -216,6 +236,7 @@ def counselor_detail(request, counselor_id):
         "counseling/counselor_detail.html",
         {
             "counselor": counselor,
+            "recent_counseling_count": recent_counseling_count,
             "is_favorited": is_favorited,
             "has_pending_report": has_pending_report,
             "report_reason_choices": (
