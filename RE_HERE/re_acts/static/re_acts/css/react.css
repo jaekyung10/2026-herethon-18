@@ -1,0 +1,644 @@
+/* =========================
+   기본 설정
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+
+  background-color: #444444;
+  color: #111111;
+
+  font-family: Pretendard, Arial, sans-serif;
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================
+   전체 모바일 화면
+========================= */
+
+.app-container {
+  position: relative;
+
+  width: 393px;
+  height: 852px;
+
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* =========================
+   상단 헤더
+========================= */
+
+.activity-header {
+  position: relative;
+
+  width: 100%;
+  height: 111px;
+
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+
+  z-index: 10;
+}
+
+.back-button {
+  position: absolute;
+  top: 37px;
+  left: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  background-color: transparent;
+}
+
+.back-icon {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+
+  object-fit: contain;
+}
+
+.header-title-area {
+  position: absolute;
+  top: 33px;
+  left: 50%;
+
+  text-align: center;
+
+  transform: translateX(-50%);
+}
+
+.page-title {
+  color: #111111;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 26px;
+
+  white-space: nowrap;
+}
+
+.today-date {
+  margin-top: 1px;
+
+  color: #111111;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 17px;
+
+  white-space: nowrap;
+}
+
+/* =========================
+   메인 콘텐츠
+========================= */
+
+.activity-main {
+  height: calc(852px - 111px);
+  padding: 22px 16px 90px;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.activity-main::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================
+   서버 메시지
+========================= */
+
+.server-message-list {
+  margin-bottom: 12px;
+}
+
+.server-message {
+  padding: 9px 12px;
+  margin-bottom: 6px;
+
+  border-radius: 8px;
+  background-color: #f2f2f2;
+
+  color: #333333;
+
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* =========================
+   활동 모집 영역
+========================= */
+
+.activity-section {
+  width: 100%;
+}
+
+.activity-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 8px;
+}
+
+.activity-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.activity-title-icon {
+  display: block;
+
+  width: 25px;
+  height: 25px;
+
+  object-fit: contain;
+}
+
+.activity-title {
+  color: #111111;
+
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+}
+
+/* 내 활동 모아보기 */
+.refresh-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+
+  width: 38px;
+
+  transform: translateY(5px);
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 23px;
+
+  padding: 0;
+
+  border: none;
+  background-color: transparent;
+}
+
+.refresh-icon {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  object-fit: contain;
+}
+
+.refresh-label {
+  color: #333333;
+
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 8px;
+
+  white-space: nowrap;
+}
+
+/* =========================
+   카테고리 필터
+========================= */
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+
+  width: 100%;
+  margin-top: 17px;
+  padding: 0 7px;
+}
+
+.category-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 23px;
+  padding: 4px 14px;
+
+  flex: 0 0 auto;
+
+  border-radius: 12px;
+  background-color: #858585;
+
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 12px;
+  text-align: center;
+
+  white-space: nowrap;
+}
+
+.category-button.active {
+  background-color: #555555;
+}
+
+/* =========================
+   활동 시작일 안내
+========================= */
+
+.start-date-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  width: fit-content;
+  margin: 14px 0 8px 8px;
+}
+
+.start-date-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 24px;
+  padding: 0 11px;
+
+  border-radius: 13px;
+  background-color: #666666;
+
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.start-date-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #222222;
+
+  font-size: 23px;
+  font-weight: 300;
+  line-height: 1;
+
+  transform: translateY(-1px);
+}
+
+/* =========================
+   활동 카드 그리드
+========================= */
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+
+  width: 100%;
+  padding: 0 1px;
+}
+
+.activity-card {
+  position: relative;
+
+  width: 100%;
+  height: 165px;
+
+  overflow: hidden;
+
+  border-radius: 26px;
+  background-color: #efefef;
+}
+
+.activity-card-link {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  padding: 15px 12px 10px;
+
+  color: #111111;
+}
+
+.activity-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-width: 0;
+}
+
+.activity-card-text {
+  min-width: 0;
+  padding-right: 4px;
+}
+
+.activity-card-title {
+  display: -webkit-box;
+
+  max-height: 46px;
+  overflow: hidden;
+
+  color: #111111;
+
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 23px;
+
+  word-break: keep-all;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.activity-period {
+  margin-top: 2px;
+
+  color: #444444;
+
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 11px;
+}
+
+.activity-card-category {
+  max-width: 105px;
+  margin-top: 4px;
+
+  overflow: hidden;
+
+  color: #777777;
+
+  font-size: 7px;
+  font-weight: 800;
+  line-height: 10px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.activity-arrow {
+  flex-shrink: 0;
+
+  margin-top: -1px;
+
+  color: #222222;
+
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 25px;
+}
+
+/* 활동 이미지 */
+.activity-image-wrap {
+  align-self: flex-end;
+
+  width: 70px;
+  height: 70px;
+  margin-top: auto;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+  background-color: #8b8b8b;
+}
+
+.activity-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* 신청 인원 */
+.activity-count {
+  position: absolute;
+  left: 40px;
+  bottom: 14px;
+
+  color: #555555;
+
+  font-size: 7px;
+  line-height: 10px;
+}
+
+/* =========================
+   찜하기
+========================= */
+
+.favorite-form {
+  position: absolute;
+  left: 11px;
+  bottom: 10px;
+
+  margin: 0;
+  padding: 0;
+
+  z-index: 5;
+}
+
+.activity-heart-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  border: none;
+  background-color: transparent;
+}
+
+.activity-heart-icon {
+  display: block;
+
+  width: 21px;
+  height: 21px;
+
+  object-fit: contain;
+}
+
+.activity-login-guide {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+
+  color: #777777;
+
+  font-size: 6px;
+  line-height: 8px;
+  text-align: center;
+}
+
+/* =========================
+   활동 없음
+========================= */
+
+.empty {
+  grid-column: 1 / -1;
+
+  padding: 50px 10px;
+
+  color: #777777;
+
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* =========================
+   하단 네비게이션
+========================= */
+
+.bottom-navigation {
+  position: absolute;
+  left: 16px;
+  bottom: 10px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  width: calc(100% - 32px);
+  height: 55px;
+  padding: 7px 14px 5px;
+
+  border-radius: 20px;
+  background-color: #3c3c3c;
+
+  z-index: 20;
+}
+
+.nav-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+
+  width: 50px;
+  height: 48px;
+
+  color: #ffffff;
+
+  transform: translateY(-3px);
+}
+
+.nav-icon {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+
+  object-fit: contain;
+}
+
+.nav-label {
+  color: #ffffff;
+
+  font-size: 8px;
+  line-height: 10px;
+}
+
+/* 가운데 루틴 버튼 */
+.nav-main-item {
+  overflow: visible;
+}
+
+.nav-main-circle {
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  border: 5px solid #3c3c3c;
+  border-radius: 50%;
+  background-color: #ffffff;
+
+  transform: translateX(-50%);
+}
+
+.nav-main-icon {
+  display: block;
+
+  width: 48px;
+  height: 48px;
+
+  object-fit: contain;
+}
+
+.nav-main-item .nav-label {
+  position: absolute;
+  bottom: 0;
+}
+
+/* =========================
+   작은 화면 대응
+========================= */
+
+@media (max-width: 393px) {
+  .app-container {
+    width: 100%;
+  }
+}

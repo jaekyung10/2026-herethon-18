@@ -1,139 +1,103 @@
-<!-- counseling/templates/counseling/counseling_history.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
   <title>내 이전 상담 기록</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 24px;
-      background-color: #f7f7f7;
-    }
-
-    .page-header {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      margin-bottom: 24px;
-    }
-
-    .page-header h1 {
-      margin: 0;
-      font-size: 24px;
-      text-align: center;
-    }
-
-    .back-link {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 40px;
-      height: 40px;
-      color: #333333;
-      font-size: 36px;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    .reservation-card {
-      padding: 20px;
-      margin-bottom: 16px;
-      border-radius: 16px;
-      background-color: #ffffff;
-      border: 1px solid #dddddd;
-    }
-
-    .reservation-card h3 {
-      margin-top: 0;
-      margin-bottom: 12px;
-    }
-
-    .reservation-card p {
-      margin: 8px 0;
-      line-height: 1.5;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 16px;
-      background-color: #333333;
-      color: #ffffff;
-      font-size: 13px;
-    }
-
-    .message-content {
-      padding: 12px;
-      margin-top: 12px;
-      border-radius: 8px;
-      background-color: #f2f2f2;
-      white-space: pre-line;
-    }
-
-    .empty {
-      margin-top: 60px;
-      color: #777777;
-      text-align: center;
-      line-height: 1.6;
-    }
-  </style>
+  <link
+    rel="stylesheet"
+    href="{% static 'counseling/css/counseling_history.css' %}"
+  />
 </head>
 
 <body>
-  <div class="page-header">
-    <a
-      href="{% url 'counseling:counselor_list' %}"
-      class="back-link"
-      aria-label="상담사 목록으로 돌아가기"
-    >
-      ‹
-    </a>
+  <div class="app-container">
 
-    <h1>내 이전 상담 기록</h1>
+    <!-- 상단 헤더 -->
+    <header class="counseling-header">
+
+      <!-- 뒤로가기 -->
+      <a
+        href="{% url 'counseling:counselor_list' %}"
+        class="back-button"
+        aria-label="상담사 목록으로 돌아가기"
+      >
+        <img
+          src="{% static 'counseling/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </a>
+
+      <!-- 제목과 날짜 -->
+      <div class="header-title-area">
+        <h1 class="page-title">지난 상담 기록</h1>
+
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+      </div>
+
+    </header>
+
+    <!-- 상담 기록 영역 -->
+    <main class="history-main">
+
+      <h2 class="history-title">
+        내 이전 상담 기록
+      </h2>
+
+      <section class="history-list">
+
+        {% for reservation in reservations %}
+
+          <article class="reservation-card">
+
+            <h3 class="counselor-name">
+              {{ reservation.counselor.name }} 상담사
+            </h3>
+
+            <p class="time">
+              상담 시간:<br />
+
+              {{ reservation.start_at|date:"Y.m.d H:i" }}
+              ~
+              {{ reservation.end_at|date:"H:i" }}
+            </p>
+
+            <span class="status">
+              {{ reservation.get_status_display }}
+            </span>
+
+            {% if reservation.message %}
+              <div class="message-content">
+                {{ reservation.message }}
+              </div>
+            {% endif %}
+
+          </article>
+
+        {% empty %}
+
+          <div class="empty">
+            아직 상담 기록이 없어요.<br />
+            상담사 목록에서 원하는 상담사를 찾아보세요.
+          </div>
+
+        {% endfor %}
+
+      </section>
+
+    </main>
+
   </div>
-
-  {% for reservation in reservations %}
-    <div class="reservation-card">
-      <h3>
-        {{ reservation.counselor.name }} 상담사
-      </h3>
-
-      <p>
-        상담 시간:<br>
-        {{ reservation.start_at|date:"Y.m.d H:i" }}
-        ~
-        {{ reservation.end_at|date:"H:i" }}
-      </p>
-
-      <p>
-        <span class="status">
-          {{ reservation.get_status_display }}
-        </span>
-      </p>
-
-      {% if reservation.message %}
-        <div class="message-content">
-          {{ reservation.message }}
-        </div>
-      {% endif %}
-    </div>
-
-  {% empty %}
-    <div class="empty">
-      아직 상담 기록이 없어요.<br>
-      상담사 목록에서 원하는 상담사를 찾아보세요.
-    </div>
-  {% endfor %}
 </body>
 </html>

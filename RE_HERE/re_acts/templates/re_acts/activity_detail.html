@@ -1,288 +1,248 @@
-<!-- re_acts/templates/re_acts/activity_detail.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>{{ activity.title }}</title>
+  <meta charset="UTF-8" />
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 420px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
-        }
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
 
-        .page-header {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 48px;
-            margin-bottom: 24px;
-        }
+  <title>{{ activity.title }}</title>
 
-        .header {
-            text-align: center;
-        }
-
-        .header h2 {
-            margin: 0;
-        }
-
-        .back-link {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
-            text-decoration: none;
-            color: #333;
-            font-size: 36px;
-            line-height: 1;
-        }
-
-        .title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .activity-title {
-            font-size: 24px;
-            font-weight: bold;
-            flex: 1;
-        }
-
-        .favorite-form {
-            margin: 0;
-        }
-
-        .favorite-button {
-            border: none;
-            background-color: transparent;
-            font-size: 30px;
-            cursor: pointer;
-            padding: 0;
-            line-height: 1;
-        }
-
-        .favorite-button.favorited {
-            color: #e74c3c;
-        }
-
-        .favorite-button.not-favorited {
-            color: #777;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 12px;
-            background-color: #777;
-            color: white;
-            border-radius: 20px;
-            font-size: 13px;
-            margin-bottom: 16px;
-        }
-
-        .meta {
-            font-size: 14px;
-            color: #444;
-            margin-bottom: 6px;
-        }
-
-        .image-box {
-            width: 100%;
-            height: 260px;
-            background-color: #ddd;
-            border-radius: 16px;
-            margin: 24px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .section-title {
-            font-weight: bold;
-            margin-top: 24px;
-            margin-bottom: 8px;
-        }
-
-        .content {
-            line-height: 1.6;
-            white-space: pre-line;
-            color: #333;
-        }
-
-        .button {
-            display: block;
-            width: 100%;
-            text-align: center;
-            text-decoration: none;
-            background-color: #333;
-            color: white;
-            padding: 16px 0;
-            border-radius: 12px;
-            margin-top: 32px;
-            box-sizing: border-box;
-        }
-
-        .button.disabled {
-            background-color: #aaa;
-            pointer-events: none;
-        }
-
-        .message {
-            margin: 12px 0;
-            padding: 10px 12px;
-            background-color: #f1f1f1;
-            border-radius: 8px;
-            color: #333;
-        }
-
-        .login-guide {
-            font-size: 13px;
-            color: #777;
-            white-space: nowrap;
-        }
-    </style>
+  <link
+    rel="stylesheet"
+    href="{% static 're_acts/css/react-detail.css' %}"
+  />
 </head>
 
 <body>
-    <div class="page-header">
-        <a
-            href="{% url 're_acts:activity_list' %}"
-            class="back-link"
-            aria-label="활동 목록으로 돌아가기"
-        >
-            ‹
-        </a>
+  <div class="app-container">
 
-        <div class="header">
-            <h2>활동</h2>
-        </div>
-    </div>
+    <!-- =========================
+         상단 헤더
+    ========================== -->
+    <header class="activity-detail-header">
 
-    {% if messages %}
-        {% for message in messages %}
-            <p class="message">
-                {{ message }}
+      <a
+        href="{% url 're_acts:activity_list' %}"
+        class="back-button"
+        aria-label="활동 목록으로 이동"
+      >
+        <img
+          src="{% static 're_acts/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </a>
+
+      <div class="header-title-area">
+        <h1 class="page-title">활동</h1>
+
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+      </div>
+
+    </header>
+
+    <!-- =========================
+         메인 콘텐츠
+    ========================== -->
+    <main class="activity-detail-main">
+
+      <!-- 서버 메시지 -->
+      {% if messages %}
+        <section class="server-message-list">
+          {% for message in messages %}
+            <p class="server-message">
+              {{ message }}
             </p>
-        {% endfor %}
-    {% endif %}
+          {% endfor %}
+        </section>
+      {% endif %}
 
-    <div class="title-row">
-        <div class="activity-title">
+      <!-- =========================
+           활동 기본 정보
+      ========================== -->
+      <section class="activity-info-section">
+
+        <!-- 왼쪽 정보 -->
+        <div class="activity-info-left">
+
+          <h2 class="activity-name">
             {{ activity.title }}
+          </h2>
+
+          <div class="activity-summary">
+
+            <p>
+              모집 날짜 :
+              {{ activity.recruit_start_date|date:"m.d" }}
+              ~
+              {{ activity.recruit_end_date|date:"m.d" }}
+            </p>
+
+            <p>
+              활동 날짜 :
+              {{ activity.activity_start_date|date:"m.d" }}
+              ~
+              {{ activity.activity_end_date|date:"m.d" }}
+            </p>
+
+            <p>
+              모집 인원 수 :
+              {{ applied_count }} / {{ activity.capacity }}명
+            </p>
+
+          </div>
+
         </div>
 
-        {% if user.is_authenticated %}
+        <!-- 오른쪽 정보 -->
+        <div class="activity-info-right">
+
+          <span class="activity-category">
+            {{ activity.get_category_display }}
+          </span>
+
+          <!-- 로그인 사용자 찜하기 -->
+          {% if user.is_authenticated %}
+
             <form
-                method="post"
-                action="{% url 're_acts:toggle_favorite' activity.id %}"
-                class="favorite-form"
+              method="post"
+              action="{% url 're_acts:toggle_favorite' activity.id %}"
+              class="favorite-form"
             >
-                {% csrf_token %}
+              {% csrf_token %}
 
-                <input
-                    type="hidden"
-                    name="next"
-                    value="{{ request.path }}"
-                >
+              <input
+                type="hidden"
+                name="next"
+                value="{{ request.path }}"
+              />
 
-                {% if is_favorited %}
-                    <button
-                        type="submit"
-                        class="favorite-button favorited"
-                        title="찜 해제"
-                    >
-                        ♥
-                    </button>
-                {% else %}
-                    <button
-                        type="submit"
-                        class="favorite-button not-favorited"
-                        title="찜하기"
-                    >
-                        ♡
-                    </button>
-                {% endif %}
+              <button
+                type="submit"
+                class="favorite-button {% if is_favorited %}active{% endif %}"
+                aria-label="{% if is_favorited %}활동 찜 취소{% else %}활동 찜하기{% endif %}"
+              >
+                <span class="favorite-circle">
+
+                  {% if is_favorited %}
+                    <img
+                      src="{% static 're_acts/assets/Favorite_fill.png' %}"
+                      alt="찜됨"
+                      class="favorite-icon"
+                    />
+                  {% else %}
+                    <img
+                      src="{% static 're_acts/assets/heart.png' %}"
+                      alt="찜하기"
+                      class="favorite-icon"
+                    />
+                  {% endif %}
+
+                </span>
+
+                <span class="favorite-label">
+                  {% if is_favorited %}
+                    찜됨
+                  {% else %}
+                    찜하기
+                  {% endif %}
+                </span>
+              </button>
+
             </form>
-        {% else %}
-            <span class="login-guide">
-                로그인 후 찜 가능
-            </span>
-        {% endif %}
-    </div>
 
-    <span class="badge">
-        {{ activity.get_category_display }}
-    </span>
+          {% else %}
 
-    <div class="meta">
-        모집 날짜:
-        {{ activity.recruit_start_date|date:"m.d" }}
-        ~
-        {{ activity.recruit_end_date|date:"m.d" }}
-    </div>
+            <div class="favorite-login-guide">
+              로그인 후<br />
+              찜 가능
+            </div>
 
-    <div class="meta">
-        활동 날짜:
-        {{ activity.activity_start_date|date:"m.d" }}
-        ~
-        {{ activity.activity_end_date|date:"m.d" }}
-    </div>
+          {% endif %}
 
-    <div class="meta">
-        모집 인원 수:
-        {{ applied_count }} / {{ activity.capacity }}명
-    </div>
+        </div>
 
-    <div class="image-box">
+      </section>
+
+      <!-- =========================
+           활동 이미지
+      ========================== -->
+      <section class="activity-image-section">
+
         {% if activity.image %}
-            <img
-                src="{{ activity.image.url }}"
-                alt="{{ activity.title }}"
-            >
+          <img
+            src="{{ activity.image.url }}"
+            alt="{{ activity.title }} 활동 이미지"
+            class="activity-main-image actual-image"
+          />
         {% else %}
-            <span>이미지 없음</span>
+          <img
+            src="{% static 're_acts/assets/Img_box_fill.png' %}"
+            alt="등록된 활동 이미지가 없습니다"
+            class="activity-main-image placeholder-image"
+          />
         {% endif %}
-    </div>
 
-    <div class="section-title">
-        활동내용
-    </div>
+      </section>
 
-    <div class="content">
-        {{ activity.content }}
-    </div>
+      <!-- =========================
+           활동 내용
+      ========================== -->
+      <section class="activity-description-section">
 
-    {% if has_applied %}
-        <a href="#" class="button disabled">
-            이미 신청한 활동입니다
-        </a>
-    {% else %}
+        <h3 class="section-title">
+          활동내용
+        </h3>
+
+        <div class="description-block">
+
+          {% if activity.content %}
+            <div class="description-text">
+              {{ activity.content|linebreaksbr }}
+            </div>
+          {% else %}
+            <p class="description-text empty-description">
+              등록된 활동 내용이 없습니다.
+            </p>
+          {% endif %}
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- =========================
+         하단 신청 버튼
+    ========================== -->
+    <div class="apply-action-area">
+
+      {% if has_applied %}
+
+        <span class="apply-button disabled">
+          이미 신청한 활동입니다
+        </span>
+
+      {% else %}
+
         <a
-            href="{% url 're_acts:activity_apply' activity.id %}"
-            class="button"
+          href="{% url 're_acts:activity_apply' activity.id %}"
+          class="apply-button"
         >
-            신청하러 가기
+          신청하러 가기
         </a>
-    {% endif %}
+
+      {% endif %}
+
+    </div>
+
+  </div>
 </body>
 </html>

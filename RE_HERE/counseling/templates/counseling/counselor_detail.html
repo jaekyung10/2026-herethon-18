@@ -1,548 +1,465 @@
-<!-- counseling/templates/counseling/counselor_detail.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
   <title>{{ counselor.name }} 상담사</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .page-header {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      margin-bottom: 24px;
-    }
-
-    .page-header h1 {
-      margin: 0;
-      font-size: 24px;
-      text-align: center;
-    }
-
-    .back-link {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 40px;
-      height: 40px;
-      color: #333333;
-      font-size: 36px;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    .report-area {
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .report-button {
-      padding: 0;
-      border: none;
-      background: transparent;
-      color: #666666;
-      font-size: 13px;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .report-button:hover {
-      color: #111111;
-    }
-
-    .report-button.pending {
-      color: #999999;
-      text-decoration: none;
-      cursor: default;
-    }
-
-    .report-login-notice {
-      color: #777777;
-      font-size: 13px;
-    }
-
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .profile-image {
-      width: 160px;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 20px;
-    }
-
-    .favorite-form {
-      margin: 0;
-    }
-
-    .favorite-button {
-      border: none;
-      background: transparent;
-      font-size: 30px;
-      cursor: pointer;
-    }
-
-    .favorite-button.favorited {
-      color: #e74c3c;
-    }
-
-    .favorite-button.not-favorited {
-      color: #777777;
-    }
-
-    .button-link {
-      display: inline-block;
-      margin-top: 20px;
-      margin-right: 8px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      background-color: #333333;
-      color: #ffffff;
-    }
-
-    .button-link.secondary {
-      background-color: #dddddd;
-      color: #222222;
-    }
-
-    .message {
-      padding: 10px 12px;
-      background-color: #f2f2f2;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background-color: rgba(0, 0, 0, 0.55);
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-content {
-      width: 100%;
-      max-width: 420px;
-      max-height: 85vh;
-      overflow-y: auto;
-      box-sizing: border-box;
-      padding: 24px;
-      border-radius: 16px;
-      background-color: #ffffff;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-size: 22px;
-    }
-
-    .modal-close-button {
-      border: none;
-      background: transparent;
-      color: #555555;
-      font-size: 28px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .report-target {
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      background-color: #f5f5f5;
-    }
-
-    .report-section {
-      margin-bottom: 20px;
-    }
-
-    .report-section-title {
-      display: block;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-
-    .reason-option {
-      display: block;
-      padding: 10px 0;
-      cursor: pointer;
-    }
-
-    .reason-option input {
-      margin-right: 8px;
-    }
-
-    .report-detail {
-      width: 100%;
-      min-height: 110px;
-      box-sizing: border-box;
-      padding: 12px;
-      border: 1px solid #cccccc;
-      border-radius: 8px;
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    .report-help-text {
-      margin-top: 6px;
-      color: #777777;
-      font-size: 12px;
-    }
-
-    .modal-action-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .modal-action-button {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .modal-action-button.cancel {
-      background-color: #dddddd;
-      color: #222222;
-    }
-
-    .modal-action-button.submit {
-      background-color: #333333;
-      color: #ffffff;
-    }
-  </style>
+  <link
+    rel="stylesheet"
+    href="{% static 'counseling/css/counselor.css' %}"
+  />
 </head>
 
 <body>
-  <div class="page-header">
-    <a
-      href="{% url 'counseling:counselor_list' %}"
-      class="back-link"
-      aria-label="상담사 목록으로 돌아가기"
-    >
-      ‹
-    </a>
+  <div class="app-container">
 
-    <h1>상담</h1>
-  </div>
+    <!-- =========================
+         상단 헤더
+    ========================== -->
+    <header class="detail-header">
 
-  {% if messages %}
-    {% for message in messages %}
-      <p class="message">{{ message }}</p>
-    {% endfor %}
-  {% endif %}
+      <a
+        href="{% url 'counseling:counselor_list' %}"
+        class="back-button"
+        aria-label="상담사 목록으로 이동"
+      >
+        <img
+          src="{% static 'counseling/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
+      </a>
 
-  <div class="report-area">
-    {% if user.is_authenticated %}
-      {% if has_pending_report %}
-        <button
-          type="button"
-          class="report-button pending"
-          disabled
-        >
-          신고 처리 대기 중
-        </button>
-      {% else %}
-        <button
-          type="button"
-          id="open-report-modal"
-          class="report-button"
-        >
-          신고하기
-        </button>
+      <div class="header-title-area">
+        <h1 class="page-title">상담</h1>
+
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+      </div>
+
+    </header>
+
+    <!-- =========================
+         메인 콘텐츠
+    ========================== -->
+    <main class="detail-main">
+
+      <!-- 서버 메시지 -->
+      {% if messages %}
+        <section class="server-message-list">
+          {% for message in messages %}
+            <p class="server-message">
+              {{ message }}
+            </p>
+          {% endfor %}
+        </section>
       {% endif %}
-    {% else %}
-      <span class="report-login-notice">
-        로그인 후 신고할 수 있습니다.
-      </span>
-    {% endif %}
-  </div>
 
-  {% if counselor.profile_image %}
-    <img
-      src="{{ counselor.profile_image.url }}"
-      alt="{{ counselor.name }} 프로필 이미지"
-      class="profile-image"
-    >
-  {% endif %}
+      <!-- 상담사 프로필 -->
+      <section class="counselor-profile-section">
 
-  <div class="header-row">
-    <h1>{{ counselor.name }} 상담사</h1>
+        <!-- 프로필 사진 -->
+        <div class="profile-image-wrap">
 
-    {% if user.is_authenticated %}
-      <form
-        method="post"
-        action="{% url 'counseling:toggle_counselor_favorite' counselor.id %}"
-        class="favorite-form"
-      >
-        {% csrf_token %}
+          {% if counselor.profile_image %}
+            <img
+              src="{{ counselor.profile_image.url }}"
+              alt="{{ counselor.name }} 상담사 프로필"
+              class="profile-image"
+            />
+          {% else %}
+            <img
+              src="{% static 'counseling/assets/counselor.png' %}"
+              alt="{{ counselor.name }} 상담사 기본 프로필"
+              class="profile-image"
+            />
+          {% endif %}
 
-        <input
-          type="hidden"
-          name="next"
-          value="{{ request.path }}"
-        >
+        </div>
 
-        {% if is_favorited %}
-          <button
-            type="submit"
-            class="favorite-button favorited"
-            title="찜 해제"
-          >
-            ♥
-          </button>
-        {% else %}
-          <button
-            type="submit"
-            class="favorite-button not-favorited"
-            title="찜하기"
-          >
-            ♡
-          </button>
-        {% endif %}
-      </form>
-    {% else %}
-      <span>로그인 후 찜 가능</span>
-    {% endif %}
-  </div>
+        <!-- 상담사 정보 -->
+        <div class="profile-info">
 
-  <p>
-    전문 분야:
-    {{ counselor.category.name }}
-  </p>
-
-  {% if counselor.region %}
-    <p>
-      지역:
-      {{ counselor.region }}
-    </p>
-  {% endif %}
-
-  <p>
-    상담 방식:
-    {{ counselor.get_counseling_mode_display }}
-  </p>
-
-  {% if counselor.offline_location %}
-    <p>
-      오프라인 상담 장소:
-      {{ counselor.offline_location }}
-    </p>
-  {% endif %}
-
-  {% if counselor.introduction %}
-    <h2>상담사 소개</h2>
-    <p>{{ counselor.introduction|linebreaksbr }}</p>
-  {% endif %}
-
-  {% if counselor.career %}
-    <h2>경력 및 자격</h2>
-    <p>{{ counselor.career|linebreaksbr }}</p>
-  {% endif %}
-
-  <a
-    href="{% url 'counseling:counseling_apply' counselor.id %}"
-    class="button-link"
-  >
-    상담 신청하기
-  </a>
-
-  <a
-    href="{% url 'counseling:counselor_list' %}"
-    class="button-link secondary"
-  >
-    목록으로
-  </a>
-
-  {% if user.is_authenticated and not has_pending_report %}
-    <div
-      id="report-modal"
-      class="modal-overlay"
-      aria-hidden="true"
-    >
-      <div
-        class="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="report-modal-title"
-      >
-        <div class="modal-header">
-          <h2 id="report-modal-title">
-            상담사 신고하기
+          <h2 class="counselor-name">
+            {{ counselor.name }} 상담사
           </h2>
 
-          <button
-            type="button"
-            id="close-report-modal"
-            class="modal-close-button"
-            aria-label="신고 창 닫기"
-          >
-            ×
-          </button>
-        </div>
+          <div class="profile-tags">
 
-        <div class="report-target">
-          신고 대상:
-          <strong>{{ counselor.name }} 상담사</strong>
-        </div>
-
-        <form
-          method="post"
-          action="{% url 'counseling:report_counselor' counselor.id %}"
-        >
-          {% csrf_token %}
-
-          <div class="report-section">
-            <span class="report-section-title">
-              신고 사유를 선택해주세요.
+            <span class="profile-tag">
+              {{ counselor.category.name }}
             </span>
 
-            {% for value, label in report_reason_choices %}
-              <label class="reason-option">
-                <input
-                  type="radio"
-                  name="reason"
-                  value="{{ value }}"
-                  required
-                >
-                {{ label }}
-              </label>
-            {% endfor %}
+            <span class="profile-tag dark-tag">
+              {{ counselor.get_counseling_mode_display }}
+            </span>
+
           </div>
 
-          <div class="report-section">
-            <label
-              for="report-detail"
-              class="report-section-title"
-            >
-              상세 내용
-            </label>
-
-            <textarea
-              id="report-detail"
-              name="detail"
-              class="report-detail"
-              maxlength="1000"
-              placeholder="신고 내용을 구체적으로 작성해주세요. 기타 사유를 선택한 경우 반드시 입력해주세요."
-            ></textarea>
-
-            <p class="report-help-text">
-              최대 1,000자까지 입력할 수 있습니다.
+          {% if counselor.region %}
+            <p class="profile-region">
+              {{ counselor.region }}
             </p>
-          </div>
+          {% endif %}
 
-          <div class="modal-action-row">
-            <button
-              type="button"
-              id="cancel-report-modal"
-              class="modal-action-button cancel"
-            >
-              취소
-            </button>
+        </div>
+
+        <!-- 찜하기 -->
+        {% if user.is_authenticated %}
+
+          <form
+            method="post"
+            action="{% url 'counseling:toggle_counselor_favorite' counselor.id %}"
+            class="favorite-form"
+          >
+            {% csrf_token %}
+
+            <input
+              type="hidden"
+              name="next"
+              value="{{ request.path }}"
+            />
 
             <button
               type="submit"
-              class="modal-action-button submit"
+              class="favorite-button {% if is_favorited %}active{% endif %}"
+              aria-label="{% if is_favorited %}상담사 찜 취소{% else %}상담사 찜하기{% endif %}"
             >
-              신고 접수
+              <span class="favorite-circle">
+
+                {% if is_favorited %}
+                  <img
+                    src="{% static 'counseling/assets/Favorite_fill.png' %}"
+                    alt="찜됨"
+                    class="favorite-icon"
+                  />
+                {% else %}
+                  <img
+                    src="{% static 'counseling/assets/heart.png' %}"
+                    alt="찜하기"
+                    class="favorite-icon"
+                  />
+                {% endif %}
+
+              </span>
+
+              <span class="favorite-label">
+                {% if is_favorited %}
+                  찜됨
+                {% else %}
+                  찜하기
+                {% endif %}
+              </span>
             </button>
+
+          </form>
+
+        {% else %}
+
+          <div class="favorite-login-notice">
+            로그인 후<br />
+            찜 가능
           </div>
-        </form>
+
+        {% endif %}
+
+      </section>
+
+      <!-- 상담사 한마디 -->
+      <section class="message-card">
+
+        <h2 class="message-title">
+          “ 한마디 ”
+        </h2>
+
+        <div class="message-divider"></div>
+
+        <div class="message-text">
+
+          {% if counselor.introduction %}
+            {{ counselor.introduction|linebreaksbr }}
+          {% elif counselor.short_intro %}
+            {{ counselor.short_intro|linebreaksbr }}
+          {% else %}
+            상담사 소개가 아직 등록되지 않았습니다.
+          {% endif %}
+
+        </div>
+
+        <!-- 추가 상담사 정보 -->
+        <div class="detail-information">
+
+          {% if counselor.offline_location %}
+            <div class="detail-information-item">
+              <h3>오프라인 상담 장소</h3>
+
+              <p>
+                {{ counselor.offline_location }}
+              </p>
+            </div>
+          {% endif %}
+
+          {% if counselor.career %}
+            <div class="detail-information-item">
+              <h3>경력 및 자격</h3>
+
+              <p>
+                {{ counselor.career|linebreaksbr }}
+              </p>
+            </div>
+          {% endif %}
+
+        </div>
+
+      </section>
+
+      <!-- 하단 버튼 -->
+      <div class="detail-button-area">
+
+        <!-- 상담 신청 -->
+        <a
+          href="{% url 'counseling:counseling_apply' counselor.id %}"
+          class="apply-button"
+        >
+          신청하러 가기
+        </a>
+
+        <!-- 신고 기능 -->
+        {% if user.is_authenticated %}
+
+          {% if has_pending_report %}
+
+            <button
+              type="button"
+              class="report-button pending"
+              disabled
+            >
+              신고 처리 대기 중
+            </button>
+
+          {% else %}
+
+            <button
+              type="button"
+              class="report-button"
+              id="openReportModal"
+            >
+              상담사 신고하기
+            </button>
+
+          {% endif %}
+
+        {% else %}
+
+          <p class="report-login-notice">
+            로그인 후 신고할 수 있습니다.
+          </p>
+
+        {% endif %}
+
       </div>
-    </div>
 
+    </main>
+
+    <!-- =========================
+         신고 모달
+    ========================== -->
+    {% if user.is_authenticated and not has_pending_report %}
+
+      <div
+        class="modal-overlay"
+        id="reportModal"
+        aria-hidden="true"
+      >
+
+        <div
+          class="modal-content"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reportModalTitle"
+        >
+
+          <div class="modal-header">
+
+            <h2 id="reportModalTitle">
+              상담사 신고하기
+            </h2>
+
+            <button
+              type="button"
+              class="modal-close-button"
+              id="closeReportModal"
+              aria-label="신고 창 닫기"
+            >
+              ×
+            </button>
+
+          </div>
+
+          <div class="report-target">
+            신고 대상:
+            <strong>
+              {{ counselor.name }} 상담사
+            </strong>
+          </div>
+
+          <form
+            method="post"
+            action="{% url 'counseling:report_counselor' counselor.id %}"
+          >
+            {% csrf_token %}
+
+            <div class="report-section">
+
+              <span class="report-section-title">
+                신고 사유를 선택해 주세요.
+              </span>
+
+              {% for value, label in report_reason_choices %}
+
+                <label class="reason-option">
+
+                  <input
+                    type="radio"
+                    name="reason"
+                    value="{{ value }}"
+                    required
+                  />
+
+                  <span>{{ label }}</span>
+
+                </label>
+
+              {% endfor %}
+
+            </div>
+
+            <div class="report-section">
+
+              <label
+                for="reportDetail"
+                class="report-section-title"
+              >
+                상세 내용
+              </label>
+
+              <textarea
+                id="reportDetail"
+                name="detail"
+                class="report-detail"
+                maxlength="1000"
+                placeholder="신고 내용을 구체적으로 작성해 주세요."
+              ></textarea>
+
+              <p class="report-help-text">
+                최대 1,000자까지 입력할 수 있습니다.
+              </p>
+
+            </div>
+
+            <div class="modal-action-row">
+
+              <button
+                type="button"
+                class="modal-action-button cancel"
+                id="cancelReportModal"
+              >
+                취소
+              </button>
+
+              <button
+                type="submit"
+                class="modal-action-button submit"
+              >
+                신고 접수
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    {% endif %}
+
+  </div>
+
+  <script
+    src="{% static 'counseling/js/counseling.js' %}"
+  ></script>
+
+  <!-- 신고 모달 전용 동작 -->
+  {% if user.is_authenticated and not has_pending_report %}
     <script>
-      const reportModal =
-        document.getElementById("report-modal");
+      document.addEventListener("DOMContentLoaded", () => {
+        const modal =
+          document.getElementById("reportModal");
 
-      const openReportButton =
-        document.getElementById("open-report-modal");
+        const openButton =
+          document.getElementById("openReportModal");
 
-      const closeReportButton =
-        document.getElementById("close-report-modal");
+        const closeButton =
+          document.getElementById("closeReportModal");
 
-      const cancelReportButton =
-        document.getElementById("cancel-report-modal");
+        const cancelButton =
+          document.getElementById("cancelReportModal");
 
-      function openReportModal() {
-        reportModal.classList.add("open");
-        reportModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
+        const openModal = () => {
+          if (!modal) return;
 
-      function closeReportModal() {
-        reportModal.classList.remove("open");
-        reportModal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-      }
+          modal.classList.add("open");
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        };
 
-      openReportButton?.addEventListener(
-        "click",
-        openReportModal
-      );
+        const closeModal = () => {
+          if (!modal) return;
 
-      closeReportButton?.addEventListener(
-        "click",
-        closeReportModal
-      );
+          modal.classList.remove("open");
+          modal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        };
 
-      cancelReportButton?.addEventListener(
-        "click",
-        closeReportModal
-      );
+        openButton?.addEventListener(
+          "click",
+          openModal
+        );
 
-      reportModal?.addEventListener("click", (event) => {
-        if (event.target === reportModal) {
-          closeReportModal();
-        }
-      });
+        closeButton?.addEventListener(
+          "click",
+          closeModal
+        );
 
-      document.addEventListener("keydown", (event) => {
-        if (
-          event.key === "Escape"
-          && reportModal.classList.contains("open")
-        ) {
-          closeReportModal();
-        }
+        cancelButton?.addEventListener(
+          "click",
+          closeModal
+        );
+
+        modal?.addEventListener("click", (event) => {
+          if (event.target === modal) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            modal?.classList.contains("open")
+          ) {
+            closeModal();
+          }
+        });
       });
     </script>
   {% endif %}

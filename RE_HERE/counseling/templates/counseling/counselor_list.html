@@ -1,318 +1,505 @@
-<!-- counseling/templates/counseling/counselor_list.html -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>상담사 선택</title>
+  <meta charset="UTF-8" />
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 24px;
-    }
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
 
-    .page-header {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      margin-bottom: 24px;
-    }
+  <title>상담</title>
 
-    .page-header h1 {
-      margin: 0;
-      text-align: center;
-    }
-
-    .back-link {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 40px;
-      height: 40px;
-      color: #333333;
-      font-size: 36px;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .filter-link {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 16px;
-      background-color: #eeeeee;
-      color: #222222;
-      text-decoration: none;
-    }
-
-    .filter-link.active {
-      background-color: #333333;
-      color: #ffffff;
-    }
-
-    .counselor-card {
-      position: relative;
-      border: 1px solid #dddddd;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-
-    .profile-image {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    .favorite-form {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      margin: 0;
-    }
-
-    .favorite-button {
-      border: none;
-      background: transparent;
-      font-size: 28px;
-      cursor: pointer;
-    }
-
-    .favorite-button.favorited {
-      color: #e74c3c;
-    }
-
-    .favorite-button.not-favorited {
-      color: #777777;
-    }
-
-    .next-time {
-      margin-top: 10px;
-      padding: 10px;
-      background-color: #f4f4f4;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .detail-link {
-      display: inline-block;
-      margin-top: 12px;
-      color: #333333;
-    }
-
-    .message {
-      padding: 10px 12px;
-      background-color: #f2f2f2;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-  </style>
+  <link
+    rel="stylesheet"
+    href="{% static 'counseling/css/counseling.css' %}"
+  />
 </head>
 
 <body>
-  <div class="page-header">
-    <a
+  <div class="app-container">
+
+    <!-- =========================
+         상단 헤더
+    ========================== -->
+    <header class="counseling-header">
+
+      <a
         href="{% url 'dashboard:dashboard' %}"
-        class="back-link"
-        aria-label="홈 대시보드로 돌아가기"
-    >
-        ‹
-    </a>
-
-    <h1>상담사 선택</h1>
-  </div>
-
-  <p>
-    자신의 마음을 편안하게 털어놓아보면,
-    한결 가벼워질 거예요.
-  </p>
-
-  {% if messages %}
-    {% for message in messages %}
-      <p class="message">{{ message }}</p>
-    {% endfor %}
-  {% endif %}
-
-  <hr>
-
-  <h2>카테고리</h2>
-
-  <div class="filter-group">
-    <a
-      href="{% url 'counseling:counselor_list' %}?sort={{ sort }}"
-      class="filter-link {% if not selected_category_id %}active{% endif %}"
-    >
-      전체
-    </a>
-
-    {% for category in categories %}
-      <a
-        href="{% url 'counseling:counselor_list' %}?category={{ category.id }}&sort={{ sort }}"
-        class="filter-link {% if selected_category_id == category.id|stringformat:'s' %}active{% endif %}"
+        class="back-button"
+        aria-label="홈 화면으로 이동"
       >
-        {{ category.name }}
-      </a>
-    {% endfor %}
-  </div>
-
-  <hr>
-
-  <h2>정렬</h2>
-
-  <div class="filter-group">
-    {% if selected_category_id %}
-      <a
-        href="{% url 'counseling:counselor_list' %}?category={{ selected_category_id }}&sort=name"
-        class="filter-link {% if sort == 'name' %}active{% endif %}"
-      >
-        이름순
-      </a>
-
-      <a
-        href="{% url 'counseling:counselor_list' %}?category={{ selected_category_id }}&sort=available"
-        class="filter-link {% if sort == 'available' %}active{% endif %}"
-      >
-        가장 빠른 상담 가능순
-      </a>
-
-      <a
-        href="{% url 'counseling:counselor_list' %}?category={{ selected_category_id }}&sort=popular"
-        class="filter-link {% if sort == 'popular' %}active{% endif %}"
-      >
-        인기순
-      </a>
-    {% else %}
-      <a
-        href="{% url 'counseling:counselor_list' %}?sort=name"
-        class="filter-link {% if sort == 'name' %}active{% endif %}"
-      >
-        이름순
-      </a>
-
-      <a
-        href="{% url 'counseling:counselor_list' %}?sort=available"
-        class="filter-link {% if sort == 'available' %}active{% endif %}"
-      >
-        가장 빠른 상담 가능순
-      </a>
-
-      <a
-        href="{% url 'counseling:counselor_list' %}?sort=popular"
-        class="filter-link {% if sort == 'popular' %}active{% endif %}"
-      >
-        인기순
-      </a>
-    {% endif %}
-  </div>
-
-  <hr>
-
-  {% for counselor in counselors %}
-    <div class="counselor-card">
-      {% if counselor.profile_image %}
         <img
-          src="{{ counselor.profile_image.url }}"
-          alt="{{ counselor.name }} 프로필 이미지"
-          class="profile-image"
-        >
-      {% endif %}
-
-      {% if user.is_authenticated %}
-        <form
-          method="post"
-          action="{% url 'counseling:toggle_counselor_favorite' counselor.id %}"
-          class="favorite-form"
-        >
-          {% csrf_token %}
-
-          <input
-            type="hidden"
-            name="next"
-            value="{{ request.get_full_path }}"
-          >
-
-          {% if counselor.id in favorite_counselor_ids %}
-            <button
-              type="submit"
-              class="favorite-button favorited"
-              title="찜 해제"
-            >
-              ♥
-            </button>
-          {% else %}
-            <button
-              type="submit"
-              class="favorite-button not-favorited"
-              title="찜하기"
-            >
-              ♡
-            </button>
-          {% endif %}
-        </form>
-      {% endif %}
-
-      <h3>{{ counselor.name }} 상담사</h3>
-
-      <p>
-        {{ counselor.category.name }}
-
-        {% if counselor.region %}
-          / {{ counselor.region }}
-        {% endif %}
-      </p>
-
-      <p>{{ counselor.short_intro }}</p>
-
-      <p>
-        상담 방식:
-        {{ counselor.get_counseling_mode_display }}
-      </p>
-
-      {% if sort == "available" %}
-        <div class="next-time">
-          가장 빠른 상담 가능 시간:
-
-          {% if counselor.next_available_time %}
-            {{ counselor.next_available_time|date:"Y.m.d H:i" }}
-          {% else %}
-            30일 이내 예약 가능한 시간이 없습니다.
-          {% endif %}
-        </div>
-      {% endif %}
-
-      {% if sort == "popular" %}
-        <p>
-          상담 신청 수:
-          {{ counselor.reservation_count|default:0 }}건
-        </p>
-      {% endif %}
-
-      <a
-        href="{% url 'counseling:counselor_detail' counselor.id %}"
-        class="detail-link"
-      >
-        상세 보기
+          src="{% static 'counseling/assets/back-icon.png' %}"
+          alt="뒤로가기"
+          class="back-icon"
+        />
       </a>
-    </div>
 
-  {% empty %}
-    <p>등록된 상담사가 없습니다.</p>
-  {% endfor %}
+      <div class="header-title-area">
+
+        <h1 class="page-title">
+          상담
+        </h1>
+
+        <p class="today-date">
+          {% now "d. M Y" %}
+        </p>
+
+      </div>
+
+    </header>
+
+    <!-- =========================
+         메인 콘텐츠
+    ========================== -->
+    <main class="counseling-main">
+
+      <!-- 안내 영역 -->
+      <section class="guide-section">
+
+        <div class="guide-top">
+
+          <img
+            src="{% static 'counseling/assets/hi.png' %}"
+            alt="손인사"
+            class="hi-icon"
+          />
+
+          <div class="refresh-wrap">
+
+            <a
+              href="{% url 'counseling:counseling_history' %}"
+              class="refresh-button"
+              aria-label="지난 상담 기록 보기"
+            >
+              <img
+                src="{% static 'counseling/assets/refresh-icon.png' %}"
+                alt="지난 상담 기록"
+                class="refresh-icon"
+              />
+            </a>
+
+            <span class="refresh-label">
+              지난기록
+            </span>
+
+          </div>
+
+        </div>
+
+        <p class="guide-text">
+          자신의 마음을 편안하게<br />
+          털어놓아보면, 한결 가벼워질거예요
+        </p>
+
+      </section>
+
+      <!-- 서버 메시지 -->
+      {% if messages %}
+        <section class="server-message-list">
+
+          {% for message in messages %}
+            <p class="server-message">
+              {{ message }}
+            </p>
+          {% endfor %}
+
+        </section>
+      {% endif %}
+
+      <!-- =========================
+           상담사 선택 영역
+      ========================== -->
+      <section class="counselor-section">
+
+        <div class="counselor-section-header">
+
+          <div class="counselor-title-wrap">
+
+            <img
+              src="{% static 'counseling/assets/human.png' %}"
+              alt="상담사"
+              class="counselor-title-icon"
+            />
+
+            <h2 class="counselor-title">
+              상담사 선택
+            </h2>
+
+          </div>
+
+          <!-- 정렬 선택 -->
+          <div class="sort-wrap">
+
+            <button
+              type="button"
+              class="sort-button"
+              id="sortButton"
+              aria-expanded="false"
+              aria-controls="sortMenu"
+            >
+              <span id="sortText">
+
+                {% if sort == "popular" %}
+                  인기순
+                {% elif sort == "available" %}
+                  빠른 상담순
+                {% else %}
+                  이름순
+                {% endif %}
+
+              </span>
+
+              <img
+                src="{% static 'counseling/assets/under.png' %}"
+                alt=""
+                class="sort-icon"
+              />
+            </button>
+
+            <div
+              class="sort-menu"
+              id="sortMenu"
+            >
+
+              <!-- 이름순 -->
+              <a
+                href="{% url 'counseling:counselor_list' %}{% if selected_category_id %}?category={{ selected_category_id }}&sort=name{% else %}?sort=name{% endif %}"
+                class="sort-option {% if sort == 'name' %}active{% endif %}"
+              >
+                이름순
+              </a>
+
+              <!-- 빠른 상담 가능순 -->
+              <a
+                href="{% url 'counseling:counselor_list' %}{% if selected_category_id %}?category={{ selected_category_id }}&sort=available{% else %}?sort=available{% endif %}"
+                class="sort-option {% if sort == 'available' %}active{% endif %}"
+              >
+                빠른 상담순
+              </a>
+
+              <!-- 인기순 -->
+              <a
+                href="{% url 'counseling:counselor_list' %}{% if selected_category_id %}?category={{ selected_category_id }}&sort=popular{% else %}?sort=popular{% endif %}"
+                class="sort-option {% if sort == 'popular' %}active{% endif %}"
+              >
+                인기순
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =========================
+             상담 분야 필터
+        ========================== -->
+        <div
+          class="category-filter"
+          role="group"
+          aria-label="상담 분야 선택"
+        >
+
+          <!-- 전체 -->
+          <a
+            href="{% url 'counseling:counselor_list' %}?sort={{ sort }}"
+            class="category-button {% if not selected_category_id %}active{% endif %}"
+          >
+            전체
+          </a>
+
+          <!-- DB 카테고리 -->
+          {% for category in categories %}
+
+            <a
+              href="{% url 'counseling:counselor_list' %}?category={{ category.id }}&sort={{ sort }}"
+              class="category-button {% if selected_category_id == category.id|stringformat:'s' %}active{% endif %}"
+            >
+              {{ category.name }}
+            </a>
+
+          {% endfor %}
+
+        </div>
+
+        <!-- =========================
+             상담사 목록
+        ========================== -->
+        <div
+          class="counselor-list"
+          id="counselorList"
+        >
+
+          {% for counselor in counselors %}
+
+            <article
+              class="counselor-card"
+              data-counselor-id="{{ counselor.id }}"
+            >
+
+              <!-- 카드 상세 이동 영역 -->
+              <a
+                href="{% url 'counseling:counselor_detail' counselor.id %}"
+                class="counselor-card-link"
+                aria-label="{{ counselor.name }} 상담사 상세 보기"
+              >
+
+                <!-- 프로필 -->
+                <div class="counselor-profile">
+
+                  {% if counselor.profile_image %}
+
+                    <img
+                      src="{{ counselor.profile_image.url }}"
+                      alt="{{ counselor.name }} 상담사 프로필"
+                      class="counselor-image"
+                    />
+
+                  {% else %}
+
+                    <img
+                      src="{% static 'counseling/assets/counselor.png' %}"
+                      alt="{{ counselor.name }} 상담사 기본 프로필"
+                      class="counselor-image"
+                    />
+
+                  {% endif %}
+
+                </div>
+
+                <!-- 상담사 정보 -->
+                <div class="counselor-info">
+
+                  <h3 class="counselor-name">
+                    {{ counselor.name }} 상담사
+                  </h3>
+
+                  <div class="counselor-tags">
+
+                    <span class="counselor-tag dark-tag">
+                      {{ counselor.category.name }}
+                    </span>
+
+                    {% if counselor.region %}
+                      <span class="counselor-tag">
+                        {{ counselor.region }}
+                      </span>
+                    {% endif %}
+
+                  </div>
+
+                  {% if counselor.short_intro %}
+                    <p class="counselor-short-intro">
+                      {{ counselor.short_intro }}
+                    </p>
+                  {% endif %}
+
+                </div>
+
+                <!-- 상담 방식 -->
+                <span class="reservation-button">
+                  {{ counselor.get_counseling_mode_display }}
+                </span>
+
+              </a>
+
+              <!-- 찜하기 -->
+              {% if user.is_authenticated %}
+
+                <form
+                  method="post"
+                  action="{% url 'counseling:toggle_counselor_favorite' counselor.id %}"
+                  class="favorite-form"
+                >
+                  {% csrf_token %}
+
+                  <input
+                    type="hidden"
+                    name="next"
+                    value="{{ request.get_full_path }}"
+                  />
+
+                  <button
+                    type="submit"
+                    class="heart-button {% if counselor.id in favorite_counselor_ids %}active{% endif %}"
+                    aria-label="{% if counselor.id in favorite_counselor_ids %}{{ counselor.name }} 상담사 찜 취소{% else %}{{ counselor.name }} 상담사 찜하기{% endif %}"
+                  >
+
+                    {% if counselor.id in favorite_counselor_ids %}
+
+                      <img
+                        src="{% static 'counseling/assets/favorite.svg' %}"
+                        alt="찜됨"
+                        class="heart-icon"
+                      />
+
+                    {% else %}
+
+                      <img
+                        src="{% static 'counseling/assets/heart.png' %}"
+                        alt="찜하기"
+                        class="heart-icon"
+                      />
+
+                    {% endif %}
+
+                  </button>
+
+                </form>
+
+              {% else %}
+
+                <span class="favorite-login-guide">
+                  로그인 후<br />
+                  찜 가능
+                </span>
+
+              {% endif %}
+
+              <!-- 빠른 상담 가능순일 때 -->
+              {% if sort == "available" %}
+
+                <div class="sort-result-info">
+
+                  {% if counselor.next_available_time %}
+                    가장 빠른 상담:
+                    {{ counselor.next_available_time|date:"m.d H:i" }}
+                  {% else %}
+                    예약 가능한 시간이 없습니다.
+                  {% endif %}
+
+                </div>
+
+              {% endif %}
+
+              <!-- 인기순일 때 -->
+              {% if sort == "popular" %}
+
+                <div class="sort-result-info">
+                  상담 신청
+                  {{ counselor.reservation_count|default:0 }}건
+                </div>
+
+              {% endif %}
+
+            </article>
+
+          {% empty %}
+
+            <div class="empty-counselor-list">
+              조건에 맞는 상담사가 없습니다.
+            </div>
+
+          {% endfor %}
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- =========================
+         하단 네비게이션
+    ========================== -->
+    <nav
+      class="bottom-navigation"
+      aria-label="주요 메뉴"
+    >
+
+      <!-- 감정 -->
+      <a
+        href="{% url 'routines:emotion_tagging' %}"
+        class="nav-item active"
+      >
+        <img
+          src="{% static 'counseling/assets/favorite.svg' %}"
+          alt=""
+          class="nav-icon"
+        />
+
+        <span class="nav-label">
+          감정
+        </span>
+      </a>
+
+      <!-- 활동 -->
+      <a
+        href="{% url 're_acts:activity_list' %}"
+        class="nav-item"
+      >
+        <img
+          src="{% static 'counseling/assets/Order.svg' %}"
+          alt=""
+          class="nav-icon"
+        />
+
+        <span class="nav-label">
+          활동
+        </span>
+      </a>
+
+      <!-- 루틴 -->
+      <a
+        href="{% url 'routines:routine_today' %}"
+        class="nav-item"
+      >
+        <span class="nav-main-circle">
+
+          <img
+            src="{% static 'counseling/assets/Pressure.svg' %}"
+            alt=""
+            class="nav-main-icon"
+          />
+
+        </span>
+
+        <span class="nav-label">
+          루틴
+        </span>
+      </a>
+
+      <!-- 상담 -->
+      <a
+        href="{% url 'counseling:counselor_list' %}"
+        class="nav-item active"
+      >
+        <img
+          src="{% static 'counseling/assets/counsiling-fill.svg' %}"
+          alt=""
+          class="nav-icon"
+        />
+
+        <span class="nav-label">
+          상담
+        </span>
+      </a>
+
+      <!-- 마이 -->
+      <a
+        href="/mypage/"
+        class="nav-item"
+      >
+        <img
+          src="{% static 'counseling/assets/profile-icon.svg' %}"
+          alt=""
+          class="nav-icon"
+        />
+
+        <span class="nav-label">
+          마이
+        </span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script
+    src="{% static 'counseling/js/counseling.js' %}"
+  ></script>
 </body>
 </html>
