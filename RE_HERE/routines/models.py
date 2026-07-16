@@ -28,6 +28,12 @@ class RoutineTemplate(models.Model):
     start_time = models.TimeField(
         verbose_name="시작 시간",
     )
+    end_time = models.TimeField(
+        null=True,
+        blank=True,
+        verbose_name="종료 시간",
+    )
+
     order = models.PositiveIntegerField(
         default=0,
         verbose_name="정렬 순서",
@@ -57,6 +63,12 @@ class Routine(models.Model):
     start_time = models.TimeField(
         verbose_name="시작 시간",
     )
+    end_time = models.TimeField(
+        null=True,
+        blank=True,
+        verbose_name="종료 시간",
+    )
+
     order = models.PositiveIntegerField(
         default=0,
         verbose_name="정렬 순서",
