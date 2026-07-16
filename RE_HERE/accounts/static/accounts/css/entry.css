@@ -1,5 +1,20 @@
+:root {
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --radius-pill: 999px;
+}
+
 body {
-    background-color: #F6F6F6 !important;
+    background-color: var(--color-bg) !important;
+    /* 왼쪽에서 주황색, 오른쪽 아래에서 노란색이 번지는 그라데이션 */
+    background-image:
+        radial-gradient(circle 400px at 2% 45%, rgba(242, 98, 57, 0.8) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 480px at 8% 60%, rgba(255, 213, 61, 0.7) 0%, rgba(255, 213, 61, 0) 55%) !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
@@ -47,18 +62,19 @@ body {
     cursor: pointer;
     padding-top: 12px;
     padding-bottom: 12px;
-    border-radius: 16px;
+    border-radius: 12px;
 }
- 
+
 .signup-button {
     margin-bottom: 8px;
-    color: white;
-    background-color: #666666;
+    color: var(--btn-black-text);
+    background-color: var(--btn-black);
 }
- 
+
 .login-button {
-    background-color: #D9D9D9;
-    color: #4D4D4D;
+    background-color: var(--btn-white);
+    color: var(--btn-black);
+    border: 1px solid var(--btn-black);
 }
 /* a 태그를 버튼처럼 보이게: 밑줄 제거 + 텍스트 중앙정렬 */
 .signup-button,

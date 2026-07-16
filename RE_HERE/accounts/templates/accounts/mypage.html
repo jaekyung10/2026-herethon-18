@@ -47,7 +47,7 @@
 
                 <!-- 마이페이지-5: views.mypage에서 계산한 usage_days를 그대로 출력 -->
                 <div class="streak-badge" id="streakBadge">
-                    <span class="streak-emoji" aria-hidden="true">🩹</span>
+                    <span class="streak-emoji" aria-hidden="true">💊</span>
                     <span id="streakText">{{ usage_days }}일째 함께하고 있어요!</span>
                 </div>
             </section>
@@ -122,10 +122,8 @@
             </section>
         </main>
 
-        <!-- TODO: 감정/루틴 앱의 urls.py가 만들어지면 href를 url 태그로 교체하고,
-             활성 아이콘(예: emotion-fill.svg)이 있으면 아래 활동/상담/마이 탭과 같은 방식으로 전환 로직을 추가해주세요 -->
         <nav class="bottom-navigation" aria-label="주요 메뉴">
-          <a href="#" class="nav-item">
+          <a href="{% url 'routines:emotion_tagging' %}" class="nav-item">
             <img src="{% static 'accounts/assets/img/favorite.svg' %}" alt="" class="nav-icon" />
             <span class="nav-label">감정</span>
           </a>
@@ -139,7 +137,7 @@
             <span class="nav-label">활동</span>
           </a>
 
-          <a href="#" class="nav-item nav-main-item">
+          <a href="{% url 'routines:routine_today' %}" class="nav-item nav-main-item">
             <span class="nav-main-circle">
               <img src="{% static 'accounts/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon" />
             </span>

@@ -1,3 +1,14 @@
+:root {
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --radius-pill: 999px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,7 +16,11 @@
 }
 
 body {
-    background-color: #F6F6F6 !important;
+    background-color: var(--color-bg) !important;
+    /* 상단부에 은은하게 번지는 웜톤 그라데이션 */
+    background-image:
+        radial-gradient(circle 240px at 76% 3%, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 320px at 90% 12%, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%) !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -39,11 +54,16 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle 200px at center, #D9D9D9 0%, #E8E8E8 45%, #F6F6F6 100%);
+    background-color: var(--color-bg);
+    /* 화면 중앙에 주황-노랑이 겹쳐 번지는 완료 조명 효과 */
+    background-image:
+        radial-gradient(circle 220px at center, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 280px at center, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%);
     z-index: 50;
 }
 
 .overlay p {
+    text-align: center;
     font-size: 16px;
     font-weight: 600;
     color: #333333;
@@ -61,16 +81,18 @@ img {
     padding: 0 24px;
 }
 
-/* 온보딩 질문 화면 하단에 깔리는 작은 원형 그라데이션 장식 */
+/* 온보딩 질문 화면 하단에 깔리는 오렌지-옐로우 그라데이션 장식 */
 .bg-glow {
     position: fixed;
     left: 50%;
     bottom: -130px;
     transform: translateX(-50%);
-    width: 260px;
-    height: 260px;
+    width: 320px;
+    height: 320px;
     border-radius: 50%;
-    background: radial-gradient(circle at center, #D9D9D9 0%, rgba(217, 217, 217, 0.5) 45%, rgba(217, 217, 217, 0) 75%);
+    background:
+        radial-gradient(circle 220px at 50% 60%, rgba(242, 98, 57, 0.5) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 320px at 50% 60%, rgba(255, 213, 61, 0.4) 0%, rgba(255, 213, 61, 0) 55%) !important;
     pointer-events: none;
     z-index: 0;
 }
@@ -94,6 +116,12 @@ img {
     display: flex;
     flex-direction: column;
     animation: fade-in 0.25s ease;
+    background-color: rgba(246, 244, 240, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    box-shadow: 0 4px 20px rgba(103, 43, 27, 0.2);
+    padding: 20px 12px;
+    width: 100%;
 }
 
 @keyframes fade-in {
@@ -121,11 +149,11 @@ img {
 }
 
 .option-button {
-    width: 336px;
+    width: 100%;
     height: 88px;
-    background-color: #EDEDED;
-    border: none;
-    border-radius: 16px;
+    background-color: var(--btn-white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
     padding: 18px 20px;
     font-family: inherit;
     font-size: 13px;
@@ -133,10 +161,98 @@ img {
     color: #333333;
     text-align: center;
     cursor: pointer;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
     transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .option-button .desc {
     color: #9A9A9A;
     font-size: 12px;
+}
+
+/* ---------- 온보딩-8: 추천 루틴 리스트 ---------- */
+.routine-main-container {
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.32px;
+    min-height: 100vh;
+    width: 390px;
+    display: flex;
+    padding: 20px 12px;
+    flex-direction: column;
+    background-color: var(--color-bg);
+    background-image:
+        radial-gradient(circle 600px at 50% 60%, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 480px at 50% 30%, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%);
+    
+}
+
+.routine-container {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    animation: fade-in 0.25s ease;
+    background-color: transparent;
+    width: 100%;
+}
+
+.routine-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 110px;
+}
+
+.routine-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: rgba(246, 244, 240, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    font-size: 13px;
+    color: #333333;
+}
+
+.routine-time {
+    min-width: 40px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.routine-time:last-child {
+    text-align: right;
+}
+
+.routine-title {
+    flex: 1;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.routine-start-button {
+    position: fixed;
+    left: 50%;
+    bottom: 0px;
+    margin: 12px 12px 12px 0px;
+    transform: translateX(-50%);
+    width: 360px;
+    max-width: 390px;
+    border: none;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    z-index: 20;
 }

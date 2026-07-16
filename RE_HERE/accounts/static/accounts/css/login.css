@@ -1,25 +1,34 @@
 :root {
-    --bg-card: #EDEDED;
-    --bg-pill: #D9D9D9;
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #f6f4f0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --bg-card: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
     --text-main: #333333;
     --text-sub: #8C8C8C;
-    --radius-lg: 24px;
-    --radius-md: 16px;
+    --radius-lg: 28px;
+    --radius-md: 30px;
+    --radius-pill: 999px;
 }
 
 /* ---------- 공통 스타일 (signup.css와 동일한 컴포넌트 규칙) ---------- */
 .card {
-    background-color: var(--bg-card);
+    background-color: rgba(246, 244, 240, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: var(--radius-lg);
+    box-shadow: 0 12px 30px rgba(242, 98, 57, 0.2);
     padding: 20px 12px;
     width: 100%;
 }
 
 .field {
     width: 100%;
-    background-color: var(--bg-pill);
+    background-color: var(--btn-white);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-pill);
     padding: 16px 16px;
     text-align: center;
     font-size: 10pt;
@@ -53,8 +62,8 @@
 }
 
 .btn-primary {
-    background-color: #666666;
-    color: #000;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
     font-weight: 600;
     padding: 16px;
     width: 100%;
@@ -62,6 +71,7 @@
 
 .btn-primary:disabled {
     background-color: #C2C2C2;
+    color: #FFFFFF;
     cursor: not-allowed;
 }
 
@@ -86,8 +96,8 @@
     left: 50%;
     bottom: 40px;
     transform: translateX(-50%) translateY(12px);
-    background-color: #3D3D3D;
-    color: #fff;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
     font-size: 13px;
     padding: 12px 18px;
     border-radius: 12px;
@@ -119,8 +129,10 @@
 .modal-card {
     width: 100%;
     max-width: 320px;
-    background-color: #FFFFFF;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: var(--radius-lg);
+    box-shadow: 0 12px 30px rgba(242, 98, 57, 0.1);
     padding: 24px 20px 20px;
     display: flex;
     flex-direction: column;
@@ -155,23 +167,28 @@
 }
 
 .modal-btn-cancel {
-    background-color: #EDEDED;
+    background-color: var(--btn-white);
     color: var(--text-main);
+    border: 1px solid var(--btn-black);
 }
 
 .modal-btn-confirm {
-    background-color: #666666;
-    color: #FFFFFF;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
 }
 
-/* ---------- 온보딩-6: 로그인 완료 오버레이 (onboarding.css .overlay 참고) ---------- */
+/* ---------- 로그인 완료 오버레이 ---------- */
 .overlay {
     position: fixed;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle 200px at center, #D9D9D9 0%, #E8E8E8 45%, #F6F6F6 100%);
+    background-color: var(--color-bg);
+    /* 화면 중앙에 주황-노랑이 겹쳐 번지는 완료 조명 효과 */
+    background-image:
+        radial-gradient(circle 220px at center, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 280px at center, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%);
     z-index: 90;
 }
 
@@ -183,7 +200,11 @@
 
 /* ---------- login page ---------- */
 body {
-    background-color: #F6F6F6 !important;
+    background-color: var(--color-bg) !important;
+    /* 좌상단 주황, 우하단 노랑이 번지는 그라데이션 */
+    background-image:
+        radial-gradient(circle 360px at 2% 45%, rgba(242, 98, 57, 0.8) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 600px at 16% 60%, rgba(255, 213, 61, 0.7) 0%, rgba(255, 213, 61, 0) 55%) !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
@@ -243,7 +264,7 @@ body {
     width: auto;
     min-width: 128px;
     padding: 12px 28px;
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }
 
 .signup-link-row {

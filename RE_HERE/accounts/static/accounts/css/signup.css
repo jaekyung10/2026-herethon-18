@@ -1,23 +1,32 @@
 :root {
-    --bg-card: #EDEDED;
-    --bg-pill: #D9D9D9;
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --bg-card: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
     --text-main: #333333;
     --text-sub: #8C8C8C;
-    --radius-lg: 24px;
-    --radius-md: 16px;
+    --radius-lg: 28px;
+    --radius-md: 30px;
+    --radius-pill: 999px;
 }
 
 /* ---------- 공통 스타일 ---------- */
 .card {
-    background-color: var(--bg-card);
+    background-color: rgba(246, 244, 240, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: var(--radius-lg);
+    box-shadow: 0 12px 30px rgba(242, 98, 57, 0.2);
     padding: 20px 12px;
     width: 100%;
 }
 
 .field {
     width: 100%;
-    background-color: var(--bg-pill);
+    background-color: var(--btn-white);
     border: none;
     border-radius: var(--radius-md);
     padding: 8px 16px;
@@ -53,8 +62,8 @@
 }
 
 .btn-primary {
-    background-color: #666666;
-    color: #000;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
     font-weight: 600;
     padding: 16px;
     width: 100%;
@@ -62,12 +71,13 @@
 
 .btn-primary:disabled {
     background-color: #C2C2C2;
+    color: #FFFFFF;
     cursor: not-allowed;
 }
 
 .btn-secondary {
-    background-color: #666666;
-    color: #fff;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
     font-weight: 300;
     padding: 0 16px;
     white-space: nowrap;
@@ -93,7 +103,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at center, #FFFFFF 0%, #F6F6F6 55%, #EDEDED 100%);
+    background-color: var(--color-bg-light);
+    /* 화면 중앙에 주황-노랑이 동그랗게 번지는 완료 조명 효과 */
+    background-image: radial-gradient(circle 200px at center, var(--color-yellow) 0%, var(--color-orange) 40%, rgba(242, 98, 57, 0.35) 65%, rgba(242, 98, 57, 0) 85%);
     z-index: 50;
 }
 
@@ -108,8 +120,8 @@
     left: 50%;
     bottom: 40px;
     transform: translateX(-50%) translateY(12px);
-    background-color: #3D3D3D;
-    color: #fff;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
     font-size: 13px;
     padding: 12px 18px;
     border-radius: 12px;
@@ -128,7 +140,10 @@
 
 /* ---------- signup page ---------- */
 body {
-    background-color: #F6F6F6 !important;
+    background-color: var(--color-bg) !important;
+    background-image:
+        radial-gradient(circle 360px at 2% 45%, rgba(242, 98, 57, 0.8) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 600px at 16% 60%, rgba(255, 213, 61, 0.7) 0%, rgba(255, 213, 61, 0) 55%) !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
@@ -181,7 +196,7 @@ body {
     margin-top: -8px;
     width: auto;
     padding: 4px auto;
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }
 
 .phone-row {
@@ -193,12 +208,12 @@ body {
     flex: 1;
     min-width: 0;
     padding: 4px auto;
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }
 
 .duplicate-check-button {
     font-size: 10px;
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }
 
 .number-check-alert {
@@ -219,7 +234,7 @@ body {
 .password-input {
     width: auto;
     padding: 4px auto;
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }
 
 .submit-row {
@@ -231,5 +246,5 @@ body {
     width: auto;
     min-width: 128px;
     padding: 12px 28px;
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }

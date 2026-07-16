@@ -1,0 +1,223 @@
+:root {
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --radius-pill: 999px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg) !important;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: -0.32px;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    font-family: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+    background:
+        radial-gradient(circle 220px at 50% 60%, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 240px at 50% 60%, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%) !important;
+    z-index: 50;
+}
+
+.overlay p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+}
+
+/* ---------- onboarding page ---------- */
+.main-container {
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.32px;
+    min-height: 100vh;
+    width: 390px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px;
+}
+
+/* 온보딩 질문 화면 하단에 깔리는 오렌지-옐로우 그라데이션 장식 */
+.bg-glow {
+    position: fixed;
+    left: 50%;
+    bottom: -130px;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle 220px at 50% 60%, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 320px at 50% 60%, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%) !important;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.survey-notice {
+    margin-top: 90px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4D4D4D;
+}
+
+.survey-notice strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.question-container {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    animation: fade-in 0.25s ease;
+    background-color: rgba(246, 244, 240, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    box-shadow: 0 4px 20px rgba(103, 43, 27, 0.2);
+    padding: 20px 12px;
+    width: 100%;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.question-title {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #222222;
+    margin-bottom: 28px;
+}
+
+.question-title .q-index {
+    font-weight: 700;
+}
+
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.option-button {
+    width: 100%;
+    height: 88px;
+    background-color: var(--btn-white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 18px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #333333;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.option-button .desc {
+    color: #9A9A9A;
+    font-size: 12px;
+}
+
+/* ---------- 온보딩-8: 추천 루틴 리스트 ---------- */
+.routine-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 110px;
+}
+
+.routine-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--btn-white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    font-size: 13px;
+    color: #333333;
+}
+
+.routine-time {
+    min-width: 40px;
+    font-size: 12px;
+    color: #8C8C8C;
+}
+
+.routine-time:last-child {
+    text-align: right;
+}
+
+.routine-title {
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
+    color: #222222;
+}
+
+.routine-start-button {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 390px;
+    border: none;
+    background-color: var(--btn-black);
+    color: var(--btn-black-text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 20px;
+    cursor: pointer;
+    border-radius: 20px 20px 0 0;
+}

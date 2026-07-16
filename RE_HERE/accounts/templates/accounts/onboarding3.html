@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="{% static 'accounts/css/onboarding.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/onboarding_v2.css' %}">
     <title>온보딩 페이지</title>
 </head>
 <body>
@@ -27,16 +27,16 @@
             <form method="post" class="option-list">
                 {% csrf_token %}
                 <button type="submit" name="answer" value="1" class="option-button{% if selected_answer == 1 %} is-selected{% endif %}">
-                    조용히 사색하는 시간 <span class="desc">(일기 쓰기, 명상, 독서 등 내면 채우기)</span>
+                    조용히 사색하는 시간 <br><span class="desc">(일기 쓰기, 명상, 독서 등 내면 채우기)</span>
                 </button>
                 <button type="submit" name="answer" value="2" class="option-button{% if selected_answer == 2 %} is-selected{% endif %}">
-                    손으로 사부작거리는 몰입 <span class="desc">(청소, 요리, 반려식물 돌보기 등 무언가 정돈하기)</span>
+                    손으로 사부작거리는 몰입 <br><span class="desc">(청소, 요리, 반려식물 돌보기 등 무언가 정돈하기)</span>
                 </button>
                 <button type="submit" name="answer" value="3" class="option-button{% if selected_answer == 3 %} is-selected{% endif %}">
-                    몸을 움직이는 건강한 자극 <span class="desc">(가벼운 산책, 스트레칭, 샤워 등 몸 깨우기)</span>
+                    몸을 움직이는 건강한 자극 <br><span class="desc">(가벼운 산책, 스트레칭, 샤워 등 몸 깨우기)</span>
                 </button>
                 <button type="submit" name="answer" value="4" class="option-button{% if selected_answer == 4 %} is-selected{% endif %}">
-                    따뜻한 시선과 온기 나누기 <span class="desc">(식물/동물 교감, 소소한 연대, 누군가에게 작은 친절 베풀기)</span>
+                    따뜻한 시선과 온기 나누기 <br><span class="desc">(식물/동물 교감, 소소한 연대, 누군가에게 작은 친절 베풀기)</span>
                 </button>
             </form>
         </div>

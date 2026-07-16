@@ -1,10 +1,4 @@
 // sign-1: 회원가입
-// 트리거: 회원가입 버튼(완료) 클릭 시
-// 처리로직: 정보 입력 -> (형식) 중복확인 -> 완료 클릭 시 서버로 실제 제출
-//           -> 서버(SignUpForm)가 아이디/전화번호 중복을 최종 검증 -> 문제 있으면 이 페이지가
-//              에러 메시지와 함께 다시 렌더링되고, 문제 없으면 onboarding1로 이동합니다.
-// 주의: 아직 실시간 중복확인 API(POST /check-phone)가 없어서, 중복확인 버튼은 "형식"만 확인합니다.
-//       실제 중복 여부는 완료 버튼을 눌러 서버에 제출했을 때 최종적으로 판정됩니다.
 
 (() => {
     const form = document.getElementById('signupForm');
@@ -99,11 +93,19 @@
     });
 
     // 서버에서 폼 검증 실패로 다시 렌더링된 경우(예: 실제로는 중복이었던 경우) 안내
-    const serverError = document.body.dataset.error;
-    if (serverError) {
-        showToast(serverError, 3200);
-        setPhoneHelper(serverError, 'error');
+    const usernameError = document.body.dataset.usernameError;
+    const phoneError = document.body.dataset.phoneError;
+    const nonFieldError = document.body.dataset.nonfieldError;
+
+    if (usernameError) {
+        showToast(usernameError, 3200);
+        nameInput.classList.add('is-error');
+    } else if (phoneError) {
+        showToast(phoneError, 3200);
+        setPhoneHelper(phoneError, 'error');
         phoneInput.classList.add('is-error');
+    } else if (nonFieldError) {
+        showToast(nonFieldError, 3200);
     }
 
     updateSubmitState();

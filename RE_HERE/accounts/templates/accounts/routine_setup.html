@@ -1,32 +1,38 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'accounts/css/onboarding.css' %}">
     <title>루틴 세팅</title>
 </head>
 <body>
+    <div class="routine-main-container">
+        <!-- 온보딩-8: 결과를 바탕으로 한 추천 루틴 리스트 안내 -->
+        <p class="survey-notice">
+            <strong>{{ username }}님께 추천할만한<br>루틴으로 세팅해드릴게요!</strong>
+        </p>
 
-<p>{{ username }}님께 추천할 만한</p>
-<p>루틴으로 세팅해드릴게요!</p>
+        <ul class="routine-list">
+            <div class="routine-container">
+            {% for template in templates %}
+                <li class="routine-item">
+                    <span class="routine-time">{{ template.start_time|time:"g:i" }}</span>
+                    <span class="routine-title">{{ template.title }}</span>
+                    <span class="routine-time">{{ template.end_time|time:"g:i" }}</span>
+                </li>
+            {% empty %}
+                <li class="routine-item">등록된 루틴이 없습니다.</li>
+            {% endfor %}
+            </div>
+        </ul>
 
-<ul>
-    {% for template in templates %}
-        <li>
-            {{ template.start_time|time:"H:i" }}
-            -
-            {{ template.title }}
-            -
-            {{ template.end_time|time:"H:i" }}
-        </li>
-    {% empty %}
-        <li>등록된 루틴이 없습니다.</li>
-    {% endfor %}
-</ul>
-
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">시작하러 가기</button>
-</form>
-
+        <form method="post" id="routineForm">
+            {% csrf_token %}
+            <button type="submit" class="routine-start-button">시작하러 가기</button>
+        </form>
+    </div>
 </body>
 </html>

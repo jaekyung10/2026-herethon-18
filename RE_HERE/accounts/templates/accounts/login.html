@@ -47,6 +47,13 @@
         </div>
     </div>
 
+    <!-- 로그인 성공 시에만 JS(login.js)가 표시하는 완료 오버레이. 서버 템플릿/뷰는 그대로이며, fetch 응답이 리다이렉트된 경우에만 노출됩니다. -->
+    <div class="overlay hidden" id="loginOverlay">
+        <p>로그인이 완료되었습니다!</p>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
     <script src="{% static 'accounts/js/login.js' %}"></script>
 </body>
 </html>

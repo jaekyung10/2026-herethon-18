@@ -9,7 +9,11 @@
     <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
     <title>회원가입 페이지</title>
 </head>
-<body data-error="{% if form.username.errors %}{{ form.username.errors.0 }}{% elif form.phone_number.errors %}{{ form.phone_number.errors.0 }}{% elif form.non_field_errors %}{{ form.non_field_errors.0 }}{% endif %}">
+<body
+    data-username-error="{% if form.username.errors %}{{ form.username.errors.0 }}{% endif %}"
+    data-phone-error="{% if form.phone_number.errors %}{{ form.phone_number.errors.0 }}{% endif %}"
+    data-nonfield-error="{% if form.non_field_errors %}{{ form.non_field_errors.0 }}{% endif %}"
+>
     <div class="main-container">
         <form class="signup-container card" id="signupForm" method="post" novalidate>
             {% csrf_token %}

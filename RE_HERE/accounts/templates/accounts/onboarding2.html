@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="{% static 'accounts/css/onboarding.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/onboarding_v2.css' %}">
     <title>온보딩 페이지</title>
 </head>
 <body>
@@ -27,16 +27,16 @@
             <form method="post" class="option-list">
                 {% csrf_token %}
                 <button type="submit" name="answer" value="1" class="option-button{% if selected_answer == 1 %} is-selected{% endif %}">
-                    헝클어진 신체 리듬 <span class="desc">(잠, 식사, 씻기 등 무너진 생활 패턴)</span>
+                    헝클어진 신체 리듬 <br><span class="desc">(잠, 식사, 씻기 등 무너진 생활 패턴)</span>
                 </button>
                 <button type="submit" name="answer" value="2" class="option-button{% if selected_answer == 2 %} is-selected{% endif %}">
-                    쉴 새 없이 복잡한 생각 <span class="desc">(불안, 꼬리를 무는 잡생각, 감정 기복)</span>
+                    쉴 새 없이 복잡한 생각 <br><span class="desc">(불안, 꼬리를 무는 잡생각, 감정 기복)</span>
                 </button>
                 <button type="submit" name="answer" value="3" class="option-button{% if selected_answer == 3 %} is-selected{% endif %}">
-                    꽁꽁 닫힌 방 안의 공기 <span class="desc">(무기력함에서 벗어나 환기가 필요한 상태)</span>
+                    꽁꽁 닫힌 방 안의 공기 <br><span class="desc">(무기력함에서 벗어나 환기가 필요한 상태)</span>
                 </button>
                 <button type="submit" name="answer" value="4" class="option-button{% if selected_answer == 4 %} is-selected{% endif %}">
-                    세상이나 타인과의 연결 <span class="desc">(혼자라는 고립감에서 벗어나 연대하고 싶은 마음)</span>
+                    세상이나 타인과의 연결 <br><span class="desc">(혼자라는 고립감에서 벗어나 연대하고 싶은 마음)</span>
                 </button>
             </form>
         </div>
