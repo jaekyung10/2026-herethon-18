@@ -5,27 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
-    <link rel="stylesheet" href="{% static 'routines/css/emotion_result.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/emotion/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/emotion/css/emotion_result.css' %}">
     <title>오늘의 반창고</title>
 </head>
 <body>
     <div class="main-container">
 
-        <!-- 뒤로가기: 기존 emotion.js renderResult -> goToStep('gate') 와 동일하게 감정 태깅 화면으로 -->
-        <a href="{% url 'routines:emotion_tagging' %}" class="back-button" aria-label="뒤로가기">
-            <img src="{% static 'routines/assets/img/back.svg' %}" alt="" width="20" height="20">
+        <a href="{% url 'dashboard:dashboard' %}" class="back-button" aria-label="뒤로가기">
+            <img src="{% static 'routines/emotion/assets/img/back.svg' %}" alt="" width="20" height="20">
         </a>
 
         <div class="step-container" id="stepContainer">
             <div class="result-overlay">
-                <div class="result-step">
-
-                    <!--
-                        Bandage 모델에는 이미지 필드가 없어(models.py 확인 완료) 그라디언트 방식만 사용.
-                        선택한 감정들의 실제 color(hex) 값을 data-emotion-colors로 넘겨서
-                        emotion_result.js에서 그라디언트를 계산함(기존 emotion.js fallbackBandage 로직과 동일).
-                    -->
+                <div class="result-step">\
                     <div
                         class="bandage"
                         id="bandageEl"
@@ -50,31 +43,30 @@
         <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
         <nav class="bottom-navigation" aria-label="주요 메뉴">
             <a href="{% url 'routines:emotion_tagging' %}" class="nav-item active">
-                <img src="{% static 'routines/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
+                <img src="{% static 'routines/emotion/assets/img/Favorite_fill.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">감정</span>
             </a>
             <a href="{% url 're_acts:activity_list' %}" class="nav-item">
-                <img src="{% static 'routines/assets/img/order.svg' %}" alt="" class="nav-icon">
+                <img src="{% static 'routines/emotion/assets/img/order.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">활동</span>
             </a>
             <a href="{% url 'routines:routine_today' %}" class="nav-item nav-main-item">
                 <span class="nav-main-circle">
-                    <img src="{% static 'routines/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
+                    <img src="{% static 'routines/emotion/assets/img/Pressure.svg' %}" alt="" class="nav-main-icon">
                 </span>
                 <span class="nav-label">루틴</span>
             </a>
-            <!-- TODO: counseling 앱 목록 뷰의 url name 확인 후 교체 -->
-            <a href="#" class="nav-item">
-                <img src="{% static 'routines/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
+            <a href="{% url 'counseling:counselor_list' %}" class="nav-item">
+                <img src="{% static 'routines/emotion/assets/img/counseling-icon.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">상담</span>
             </a>
             <a href="{% url 'accounts:mypage' %}" class="nav-item">
-                <img src="{% static 'routines/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
+                <img src="{% static 'routines/emotion/assets/img/profile-icon.svg' %}" alt="" class="nav-icon">
                 <span class="nav-label">마이</span>
             </a>
         </nav>
     </div>
 
-    <script src="{% static 'routines/js/emotion_result.js' %}"></script>
+    <script src="{% static 'routines/emotion/js/emotion_result.js' %}"></script>
 </body>
 </html>

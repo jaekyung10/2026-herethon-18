@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from datetime import timedelta, date
+from django.utils import timezone
 
 from .forms import RoutineForm
 from .models import (Bandage, Emotion, EmotionTag, Routine, RoutineRecord, WeeklyBox)
