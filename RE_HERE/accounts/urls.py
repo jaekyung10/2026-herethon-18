@@ -23,5 +23,7 @@ urlpatterns = [
     path("mypage/support/", views.support_guide, name="support_guide",),
     path("onboarding/mind-type/", views.mind_type_reveal, name="mind_type_reveal"),
     path("onboarding/routine-setup/", views.routine_setup, name="routine_setup"),
+    path("check-phone/", views.check_phone_duplicate, name="check_phone_duplicate"),
+    
 
 ]

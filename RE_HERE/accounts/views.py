@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db import transaction
 from django.utils import timezone
+from django.http import JsonResponse
 
 from collections import Counter
 from .forms import SignUpForm, LoginForm
@@ -17,6 +18,24 @@ from routines.models import Routine, RoutineTemplate
 def index(request):
     return render(request, "accounts/index.html")
 
+def check_phone_duplicate(request):
+    """
+    GET /accounts/check-phone/?phone_number=01012345678
+    전화번호 중복 여부만 확인해서 JSON으로 반환.
+    """
+    phone_number = request.GET.get("phone_number", "").strip()
+
+    if not phone_number:
+        return JsonResponse(
+            {"error": "전화번호를 입력해 주세요."},
+            status=400,
+        )
+
+    is_duplicate = UserProfile.objects.filter(
+        phone_number=phone_number
+    ).exists()
+
+    return JsonResponse({"is_duplicate": is_duplicate})
 
 # 회원가입
 def signup(request):
