@@ -18,26 +18,35 @@
 
         <div class="step-container" id="stepContainer">
             <div class="result-overlay">
-                <div class="result-step">\
+                <div class="result-step">
                     <div
-                        class="bandage"
+                        class="bandage{% if bandage.image %} bandage--has-image{% endif %}"
                         id="bandageEl"
+                        {% if not bandage.image %}
                         data-emotion-colors="{% for emotion in selected_emotions %}{{ emotion.color }} {% endfor %}"
-                    ></div>
-
-                    <p class="result-label">오늘의 반창고 :</p>
-                    <p class="result-title">{{ bandage.name }}</p>
-                    <div class="result-card">{{ bandage.description }}</div>
+                        {% endif %}
+                    >
+                        {% if bandage.image %}
+                            <img src="{{ bandage.image.url }}" alt="{{ bandage.name }}" class="bandage__img">
+                        {% endif %}
+                    </div>
+                    <div cla">
+                        <div class="result-container">
+                            <p class="result-label">오늘의 반창고 :</p>
+                            <p class="result-title">{{ bandage.name }}</p>
+                        </div>
+                        <div class="result-card">{{ bandage.description }}</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="bottom-action-bar">
-            {% if is_sunday %}
-                <a href="{% url 'routines:weekly_box_intro' %}" class="btn btn-primary">다음</a>
-            {% else %}
-                <a href="{% url 'routines:routine_today' %}" class="btn btn-primary">홈으로</a>
-            {% endif %}
+            <div class="bottom-action-bar">
+                {% if is_sunday %}
+                    <a href="{% url 'routines:weekly_box_intro' %}" class="btn btn-primary">다음</a>
+                {% else %}
+                    <a href="{% url 'routines:routine_today' %}" class="btn btn-primary">홈으로</a>
+                {% endif %}
+            </div>
         </div>
 
         <!-- 하단 네비게이션 (기존 emotion.html 동일) -->

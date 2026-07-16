@@ -57,19 +57,19 @@
                 <p class="week-message">
                     이번 주는
                     {% if selected_box.color_name %}
-                        <strong>{{ selected_box.color_name }}</strong>
+                        <strong>{{ selected_box.color_name }}색</strong>
                     {% else %}
-                        <strong>OO색</strong>
+                        <strong>00색</strong>
                     {% endif %}
                     상자에 담아드렸어요.<br>
                     다음 한 주도 잘 부탁드려요!
                 </p>
             </div>
+            <div class="bottom-action-bar">
+                <a href="{% url 'routines:routine_list' %}" class="btn btn-primary">홈으로 돌아가기</a>
+            </div>
         </div>
 
-        <div class="bottom-action-bar">
-            <a href="{% url 'routines:routine_list' %}" class="btn btn-primary">홈으로 돌아가기</a>
-        </div>
 
         <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
         <nav class="bottom-navigation" aria-label="주요 메뉴">

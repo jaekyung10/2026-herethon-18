@@ -52,11 +52,14 @@
                             {% endfor %}
                         </div>
 
-                        <p class="select-footer-message">오늘 하루의 기분을 나타내는 색을<br>골라 담아주세요!</p>
-                    </div>
+                        <!-- 안내 문구 + 버튼을 한 그룹으로 묶어 링 아래 같은 기준점에 고정 -->
+                        <div class="select-footer-group">
+                            <p class="select-footer-message">오늘 하루의 기분을 나타내는 색을<br>골라 담아주세요!</p>
 
-                    <div class="bottom-action-bar" id="completeBar">
-                        <button type="submit" class="btn btn-primary" id="completeBtn" disabled>완료</button>
+                            <button type="submit" class="btn-makeband" id="completeBtn" disabled>
+                                반창고 제조하러 가기
+                            </button>
+                        </div>
                     </div>
 
                     <!-- 감정 태깅-3: 반창고 제조중 (프론트 전용 연출, 서버에는 별도 화면/URL 없음) -->
