@@ -158,7 +158,7 @@ def routine_delete(request, routine_id):
 # 오늘 루틴 
 @login_required
 def routine_today(request):
-    today = timezone.localdate()
+    today = get_today()
 
     routines = get_routines_for_date(
         request.user,
@@ -203,7 +203,7 @@ def routine_today(request):
 
 @login_required
 def emotion_tagging(request):
-    today = timezone.localdate()
+    today = get_today()
 
     # 오늘 날짜에 실제로 적용되는 루틴 조회
     routines = get_routines_for_date(

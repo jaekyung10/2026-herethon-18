@@ -28,6 +28,12 @@ class RoutineTemplate(models.Model):
     start_time = models.TimeField(
         verbose_name="시작 시간",
     )
+    end_time = models.TimeField(
+        null=True,
+        blank=True,
+        verbose_name="종료 시간",
+    )
+
     order = models.PositiveIntegerField(
         default=0,
         verbose_name="정렬 순서",
@@ -57,6 +63,12 @@ class Routine(models.Model):
     start_time = models.TimeField(
         verbose_name="시작 시간",
     )
+    end_time = models.TimeField(
+        null=True,
+        blank=True,
+        verbose_name="종료 시간",
+    )
+
     order = models.PositiveIntegerField(
         default=0,
         verbose_name="정렬 순서",
@@ -157,6 +169,14 @@ class Bandage(models.Model):
         unique=True,
         verbose_name="감정 조합 키",
     )
+
+    image = models.ImageField(
+        upload_to="bandages/",
+        null=True,
+        blank=True,
+        verbose_name="반창고 이미지",
+    )
+
     is_active = models.BooleanField(
         default=True,
         verbose_name="사용 여부",

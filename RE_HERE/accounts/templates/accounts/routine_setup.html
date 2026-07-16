@@ -15,15 +15,16 @@
             <strong>{{ username }}님께 추천할만한<br>루틴으로 세팅해드릴게요!</strong>
         </p>
 
-        
         <ul class="routine-list">
-            <div class="routine-container"></div>
-            {% for template in routine_templates %}
-            <li class="routine-item">
-                <span class="routine-time">{{ template.start_time|time:"g:i" }}</span>
-                <span class="routine-title">{{ template.title }}</span>
-                <span class="routine-time">{{ template.end_time|time:"g:i" }}</span>
-            </li>
+            <div class="routine-container">
+            {% for template in templates %}
+                <li class="routine-item">
+                    <span class="routine-time">{{ template.start_time|time:"g:i" }}</span>
+                    <span class="routine-title">{{ template.title }}</span>
+                    <span class="routine-time">{{ template.end_time|time:"g:i" }}</span>
+                </li>
+            {% empty %}
+                <li class="routine-item">등록된 루틴이 없습니다.</li>
             {% endfor %}
             </div>
         </ul>
