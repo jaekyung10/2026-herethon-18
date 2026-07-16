@@ -132,6 +132,8 @@ a {
 ========================= */
 
 .detail-main {
+  position: relative;
+
   display: flex;
   flex-direction: column;
 
@@ -139,7 +141,48 @@ a {
   padding: 28px 20px 24px;
 
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
+
+  background-color: #f4ede7;
+
+  isolation: isolate;
+}
+
+/* 상담사 상세 페이지 배경 그라데이션 */
+.detail-main::before {
+  content: "";
+
+  position: absolute;
+  top: 60px;
+  left: 80px;
+
+  width: 240px;
+  height: 140px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #f26239 0%,
+      #ff8f2c 18%,
+      #ffae45 32%,
+      #ffd14d 48%,
+      rgba(255, 220, 120, 0.65) 64%,
+      rgba(255, 238, 180, 0.35) 78%,
+      transparent 94%
+    );
+
+  filter: blur(42px);
+  opacity: 0.98;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.detail-main::-webkit-scrollbar {
+  display: none;
 }
 
 .detail-main::-webkit-scrollbar {
@@ -347,13 +390,14 @@ a {
 ========================= */
 
 .message-card {
-  width: 100%;
-  min-height: 350px;
-  margin-top: 27px;
-  padding: 18px 16px 22px;
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-top: 20px;
 
-  border-radius: 28px;
-  background-color: #f7f7f7;
+  padding: 24px;
+
+  background: #f8f5f0;
+  border-radius: 0 0 0 0;
 }
 
 .message-title {
@@ -367,7 +411,7 @@ a {
 
 .message-divider {
   width: 100%;
-  height: 2px;
+  height: 1px;
   margin-top: 7px;
 
   background-color: #222222;
@@ -394,10 +438,8 @@ a {
 }
 
 .detail-information-item {
-  padding-top: 16px;
-  margin-top: 16px;
-
-  border-top: 1px solid #dddddd;
+    padding: 10px 0;
+    border-bottom: none;
 }
 
 .detail-information-item h3 {
@@ -406,7 +448,7 @@ a {
   color: #222222;
 
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 18px;
 }
 
