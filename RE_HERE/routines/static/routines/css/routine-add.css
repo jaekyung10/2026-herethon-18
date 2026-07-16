@@ -1,0 +1,418 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: #3d3d3d;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+.routine-form-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 10px;
+
+    background-color: #3d3d3d;
+}
+
+.routine-form-modal {
+    position: relative;
+
+    width: min(100%, 390px);
+    min-height: 532px;
+
+    padding: 18px 20px 16px;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+    background: linear-gradient(
+        180deg,
+        #f6f4f0 0%,
+        #eee8e0 100%
+    );
+}
+
+.routine-form-header {
+    width: 100%;
+    min-height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.routine-form-header h1 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 31px;
+    letter-spacing: -0.32px;
+}
+
+.routine-form-close {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.routine-form-close__image {
+    width: 24px;
+    height: 24px;
+
+    display: block;
+    object-fit: contain;
+}
+
+.routine-form-divider {
+    width: 100%;
+    height: 1px;
+
+    margin-top: 10px;
+
+    background-color: #2d2d2d;
+}
+
+.routine-form {
+    width: 100%;
+
+    padding-top: 17px;
+}
+
+.routine-form-field {
+    width: 100%;
+
+    margin-bottom: 16px;
+}
+
+.routine-form-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    letter-spacing: -0.32px;
+}
+
+.routine-form input {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: 62px;
+
+    margin: 0;
+    padding: 0 16px;
+
+    border: 1px solid #2d2d2d;
+    border-radius: 15px;
+
+    outline: none;
+
+    background-color: transparent;
+    color: #000000;
+
+    font-family: Pretendard, sans-serif;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.routine-form input:focus {
+    border: 2px solid #f26239;
+}
+
+.routine-form input::placeholder {
+    color: #8b8b8b;
+}
+
+.routine-form-preview {
+    width: 100%;
+    min-height: 94px;
+
+    display: flex;
+    align-items: center;
+
+    margin-top: 15px;
+    padding: 17px 20px;
+
+    border-radius: 15px;
+
+    background-color: #df6b45;
+}
+
+.routine-form-preview__icon {
+    flex-shrink: 0;
+
+    margin-right: 16px;
+
+    font-size: 24px;
+}
+
+.routine-form-preview__content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.routine-form-preview__title {
+    overflow: hidden;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.routine-form-preview__time {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.routine-form-submit {
+    width: 100%;
+    height: 40px;
+
+    margin-top: 116px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background-color: #2d2d2d;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.routine-form-message {
+    width: 100%;
+
+    margin: 12px 0 0;
+
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.routine-form-message--error,
+.routine-form-field-error {
+    color: #d63625;
+}
+
+.routine-form-field-error {
+    margin-top: 5px;
+
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.routine-form-field-error ul {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* =========================
+   삭제 화면
+========================= */
+
+.routine-delete-modal {
+    min-height: 532px;
+}
+
+.routine-delete-content {
+    width: 100%;
+
+    padding-top: 40px;
+
+    text-align: center;
+}
+
+.routine-delete-icon {
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background-color: rgba(242, 98, 57, 0.15);
+
+    font-size: 30px;
+}
+
+.routine-delete-question {
+    margin: 0;
+
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.32px;
+}
+
+.routine-delete-description {
+    margin: 7px 0 24px;
+
+    color: #777777;
+
+    font-size: 13px;
+    line-height: 21px;
+}
+
+.routine-delete-preview {
+    width: 100%;
+    min-height: 92px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 16px 20px;
+
+    border-radius: 15px;
+
+    background-color: #df6b45;
+
+    text-align: left;
+}
+
+.routine-delete-preview__icon {
+    flex-shrink: 0;
+
+    margin-right: 16px;
+
+    font-size: 24px;
+}
+
+.routine-delete-preview__content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.routine-delete-preview__title {
+    overflow: hidden;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.routine-delete-preview__time {
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.routine-delete-form {
+    position: absolute;
+
+    right: 20px;
+    bottom: 16px;
+    left: 20px;
+}
+
+.routine-delete-actions {
+    width: 100%;
+
+    display: flex;
+    gap: 10px;
+}
+
+.routine-delete-cancel,
+.routine-delete-submit {
+    flex: 1;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.routine-delete-cancel {
+    border: 1px solid #2d2d2d;
+
+    background-color: transparent;
+    color: #2d2d2d;
+}
+
+.routine-delete-submit {
+    background-color: #f26239;
+    color: #ffffff;
+}
+
+
+/* =========================
+   작은 화면
+========================= */
+
+@media (max-width: 389px) {
+    .routine-form-page {
+        padding: 10px 8px;
+    }
+
+    .routine-form-modal {
+        width: 100%;
+
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .routine-delete-form {
+        right: 16px;
+        left: 16px;
+    }
+}

@@ -1,23 +1,119 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>루틴 삭제</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'routines/css/common.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'routines/css/routine-add.css' %}"
+    >
 </head>
+
 <body>
-    <h1>루틴 삭제</h1>
+    <main class="routine-form-page">
+        <section
+            class="routine-form-modal routine-delete-modal"
+            aria-labelledby="routineDeleteTitle"
+        >
+            <header class="routine-form-header">
+                <h1 id="routineDeleteTitle">
+                    루틴 삭제
+                </h1>
 
-<p>“{{ routine.title }}” 루틴을 삭제하시겠습니까?</p>
+                <a
+                    href="{% url 'routines:routine_list' %}"
+                    class="routine-form-close"
+                    aria-label="삭제 취소하고 목록으로 돌아가기"
+                >
+                    <img
+                        src="{% static 'routines/img/Close_square.svg' %}"
+                        alt=""
+                        class="routine-form-close__image"
+                    >
+                </a>
+            </header>
 
-<form method="post">
-    {% csrf_token %}
+            <div class="routine-form-divider"></div>
 
-    <button type="submit">
-        삭제
-    </button>
-</form>
+            <div class="routine-delete-content">
+                <div
+                    class="routine-delete-icon"
+                    aria-hidden="true"
+                >
+                    🗑️
+                </div>
 
-<a href="{% url 'routines:routine_list' %}">취소</a>
+                <h2 class="routine-delete-question">
+                    이 루틴을 삭제할까요?
+                </h2>
+
+                <p class="routine-delete-description">
+                    삭제한 루틴은 다시 복구할 수 없어요.
+                </p>
+
+                <article class="routine-delete-preview">
+                    <span
+                        class="routine-delete-preview__icon"
+                        aria-hidden="true"
+                    >
+                        🌿
+                    </span>
+
+                    <div class="routine-delete-preview__content">
+                        <strong class="routine-delete-preview__title">
+                            {{ routine.title }}
+                        </strong>
+
+                        <span class="routine-delete-preview__time">
+                            {% if routine.start_time %}
+                                {{ routine.start_time|time:"H:i" }}
+                            {% else %}
+                                시간이 등록되지 않았어요
+                            {% endif %}
+                        </span>
+                    </div>
+                </article>
+            </div>
+
+            <form
+                method="post"
+                class="routine-delete-form"
+            >
+                {% csrf_token %}
+
+                <div class="routine-delete-actions">
+                    <a
+                        href="{% url 'routines:routine_list' %}"
+                        class="routine-delete-cancel"
+                    >
+                        취소
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="routine-delete-submit"
+                    >
+                        삭제
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
 </body>
+
 </html>
