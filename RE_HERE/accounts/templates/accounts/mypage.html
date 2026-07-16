@@ -22,51 +22,69 @@
         </header>
 
         <div class="profile-card">
-            <section class="profile-section">
+            <section class="profile-hero">
                 <button type="button" class="avatar-btn" id="avatarBtn" aria-label="프로필 사진 변경">
                     <img class="avatar-img hidden" id="avatarImg" alt="">
                     <span class="avatar-placeholder" id="avatarPlaceholder"></span>
                 </button>
 
-                <div class="name-row">
-                    <p class="profile-name" id="profileName">{{ display_name }}</p>
-                </div>
+                <p class="profile-greeting"><span id="profileName">{{ display_name }}</span>님 반갑습니다.</p>
+            </section>
 
-                <div class="utility-row">
-                    <button type="button" class="icon-btn settings-btn" id="settingsBtn" aria-label="설정">
-                        <img src="{% static 'accounts/assets/img/settings.svg' %}" alt="" width="20" height="20">
+            <!-- 마이페이지-5: views.mypage에서 계산한 usage_days를 그대로 출력 -->
+            <div class="streak-badge" id="streakBadge">
+                <span class="streak-emoji" aria-hidden="true">💊</span>
+                <span id="streakText">{{ usage_days }}일째 함께하고 있어요!</span>
+            </div>
+
+            <section class="menu-list">
+                <!-- 마이페이지-1: 찜한 활동/상담사 -> 클릭 시 모달로 열림 (mypage.js) -->
+                <a class="menu-item" href="{% url 'accounts:favorite_activity_list' %}" id="wishActivityCard">
+                    <span class="menu-item-left">
+                        <span class="menu-icon" aria-hidden="true">
+                            <img src="{% static 'accounts/assets/img/favorite-icon.svg' %}" alt="" width="16" height="16">
+                        </span>
+                        <span class="menu-label">찜한 활동</span>
+                    </span>
+                    <svg class="menu-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+                        <path d="M1 1L7 7L1 13" stroke="#B3B3B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a class="menu-item" href="{% url 'accounts:favorite_counselor_list' %}" id="wishCounselorCard">
+                    <span class="menu-item-left">
+                        <span class="menu-icon" aria-hidden="true">
+                            <img src="{% static 'accounts/assets/img/favorite-icon.svg' %}" alt="" width="16" height="16">
+                        </span>
+                        <span class="menu-label">찜한 상담사</span>
+                    </span>
+                    <svg class="menu-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+                        <path d="M1 1L7 7L1 13" stroke="#B3B3B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+
+                <div class="menu-item-wrap">
+                    <button type="button" class="menu-item" id="settingsBtn" aria-label="설정">
+                        <span class="menu-item-left">
+                            <span class="menu-icon menu-icon-plain" aria-hidden="true">
+                                <img src="{% static 'accounts/assets/img/settings.svg' %}" alt="" width="18" height="18">
+                            </span>
+                            <span class="menu-label">RE:HERE 설정</span>
+                        </span>
+                        <svg class="menu-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+                            <path d="M1 1L7 7L1 13" stroke="#B3B3B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </button>
 
                     <div class="popover hidden" id="settingsPopover">
                         <button type="button" class="popover-item" id="editProfileBtn">프로필 수정</button>
                         <a class="popover-item popover-item-danger" id="logoutBtn" href="{% url 'accounts:logout' %}">로그아웃</a>
                     </div>
-
-                    <button type="button" class="withdraw-link" id="withdrawBtn">탈퇴하기</button>
-                </div>
-
-                <!-- 마이페이지-5: views.mypage에서 계산한 usage_days를 그대로 출력 -->
-                <div class="streak-badge" id="streakBadge">
-                    <span class="streak-emoji" aria-hidden="true">💊</span>
-                    <span id="streakText">{{ usage_days }}일째 함께하고 있어요!</span>
                 </div>
             </section>
 
-            <!-- 마이페이지-1: 찜한 활동/상담사 -> 클릭 시 모달로 열림 (mypage.js) -->
-            <section class="wish-row">
-                <a class="wish-card" href="{% url 'accounts:favorite_activity_list' %}" id="wishActivityCard">
-                    <span class="wish-label">찜한 활동</span>
-                    <span class="wish-heart" aria-hidden="true">
-                        <img src="{% static 'accounts/assets/img/favorite-icon.svg' %}" alt="" width="16" height="16">
-                    </span>
-                </a>
-                <a class="wish-card" href="{% url 'accounts:favorite_counselor_list' %}" id="wishCounselorCard">
-                    <span class="wish-label">찜한 상담사</span>
-                    <span class="wish-heart" aria-hidden="true">
-                        <img src="{% static 'accounts/assets/img/favorite-icon.svg' %}" alt="" width="16" height="16">
-                    </span>
-                </a>
-            </section>
+            <div class="utility-row">
+                <button type="button" class="withdraw-link" id="withdrawBtn">탈퇴하기 ></button>
+            </div>
         </div>
 
         <main class="content">
