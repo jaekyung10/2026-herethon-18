@@ -48,7 +48,7 @@ a {
   margin: 0 auto;
 
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #f3ece4;
 }
 
 /* =========================
@@ -62,7 +62,7 @@ a {
   height: 111px;
   padding: 16px;
 
-  background-color: #ffffff;
+  background-color: #f6f4f0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 
   z-index: 10;
@@ -249,7 +249,7 @@ a {
   padding: 3px 10px;
 
   border-radius: 30px;
-  background-color: #808080;
+  background-color: #f26239;
 
   color: #ffffff;
 
@@ -308,7 +308,7 @@ a {
   width: 43px;
   height: 43px;
 
-  border: 1px solid #c6c6c6;
+  border: 1px solid #2f2f2f;
   border-radius: 50%;
   background-color: #ffffff;
 }
@@ -323,7 +323,7 @@ a {
 }
 
 .favorite-label {
-  color: #333333;
+  color: #2f2f2f;
 
   font-size: 8px;
   font-weight: 500;
@@ -335,7 +335,7 @@ a {
   top: 15px;
   right: 4px;
 
-  color: #777777;
+  color: #2f2f2f;
 
   font-size: 8px;
   line-height: 12px;

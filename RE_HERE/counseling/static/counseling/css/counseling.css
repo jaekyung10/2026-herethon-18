@@ -51,7 +51,28 @@ a {
   margin: 0 auto;
 
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #f3ece4;
+  isolation: isolate;
+}
+
+.app-container::before {
+  content: "";
+
+  position: absolute;
+  top: 95px;
+  left: 94px;
+
+  width: 205px;
+  height: 571px;
+
+  border-radius: 50%;
+  background-color: #ffd23f;
+
+  filter: blur(58px);
+  opacity: 0.78;
+
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* =========================
@@ -64,8 +85,8 @@ a {
   width: 100%;
   height: 111px;
 
-  background-color: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  background-color: #f6f4f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 
   z-index: 20;
 }
@@ -134,15 +155,56 @@ a {
 ========================= */
 
 .counseling-main {
+  position: relative;
+
   height: calc(852px - 111px);
-  padding: 0 16px 96px;
+  padding: 0 12px 94px;
 
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
+
+  background-color: #f4ede7;
+
+  isolation: isolate;
 }
 
 .counseling-main::-webkit-scrollbar {
   display: none;
+}
+
+/* 피그마의 세로형 노란색 블러 타원 */
+.counseling-main::before {
+  content: "";
+
+  position: absolute;
+
+  top: -40px;
+  left: 80px;
+
+  width: 240px;
+  height: 240px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #f26239 20%,
+      #ff8f2c 12%,
+      #ffae45 26%,
+      #ffd14d 42%,
+      rgba(255,220,120,.65) 58%,
+      rgba(255,238,180,.35) 74%,
+      transparent 92%
+    );
+
+  filter: blur(42px);
+
+  opacity: .98;
+
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* =========================
@@ -150,9 +212,15 @@ a {
 ========================= */
 
 .guide-section {
-  width: 100%;
-  height: 109px;
-  padding: 17px 19px 10px;
+  position: relative;
+
+  width: calc(100% + 24px);
+  height: 119px;
+  margin-left: -12px;
+  padding: 20px 30px 13px;
+
+  background: transparent;
+  z-index: 1;
 }
 
 .guide-top {
@@ -174,11 +242,12 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 0;
 
-  width: 38px;
+  width: 44px;
 
-  transform: translateY(3px);
+  transform: translateY(5px);
+  
 }
 
 .refresh-button {
@@ -186,23 +255,29 @@ a {
   align-items: center;
   justify-content: center;
 
-  width: 28px;
-  height: 23px;
+  width: 43px;
+  height: 43px;
+  
 
-  border: none;
-  background-color: transparent;
+  border: 1px solid rgba(70, 70, 70, 0.13);
+  border-radius: 50%;
+  transform: translateY(8px);
+  background-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(8px);
 }
 
 .refresh-icon {
   display: block;
 
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 
   object-fit: contain;
 }
 
 .refresh-label {
+  margin-top: -5px;
+
   color: #333333;
 
   font-size: 6px;
@@ -218,7 +293,7 @@ a {
   color: #222222;
 
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 18px;
 }
 
@@ -227,7 +302,7 @@ a {
 ========================= */
 
 .server-message-list {
-  margin-bottom: 10px;
+  margin: 10px 0;
   padding: 0 4px;
 }
 
@@ -236,7 +311,7 @@ a {
   margin-bottom: 6px;
 
   border-radius: 8px;
-  background-color: #f2f2f2;
+  background-color: #ffffff;
 
   color: #333333;
 
@@ -249,11 +324,17 @@ a {
 ========================= */
 
 .counselor-section {
-  width: 100%;
-  padding: 15px 16px 18px;
+  position: relative;
 
-  border-radius: 18px 18px 0 0;
-  background-color: #f7f7f7;
+  width: 100%;
+  min-height: 505px;
+  margin-top: -1px;
+  padding: 17px 16px 20px;
+
+  border-radius: 17px 17px 0 0;
+  background-color: #eee8e0;
+
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .counselor-section-header {
@@ -267,7 +348,7 @@ a {
 .counselor-title-wrap {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
 
   min-width: 0;
 }
@@ -396,10 +477,10 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
 
   width: 100%;
-  margin: 12px 0 14px;
+  margin: 19px 0 14px;
 }
 
 .category-button {
@@ -407,24 +488,28 @@ a {
   align-items: center;
   justify-content: center;
 
-  min-height: 23px;
-  padding: 4px 11px;
+  min-height: 20px;
+  padding: 3px 20px;
 
-  border: none;
+  border: 1px solid #575757;
   border-radius: 12px;
-  background-color: #858585;
+  background-color: #eee8e0;
 
-  color: #ffffff;
+  color: #4a4a4a;
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 12px;
 
   white-space: nowrap;
 }
 
+/* 선택된 카테고리 */
 .category-button.active {
-  background-color: #525252;
+  border-color: #333333;
+  background-color: #333333;
+
+  color: #ffffff;
 }
 
 /* =========================
@@ -434,7 +519,7 @@ a {
 .counselor-list {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 
   width: 100%;
 }
@@ -444,12 +529,12 @@ a {
   position: relative;
 
   width: 100%;
-  height: 112px;
+  height: 101px;
 
   overflow: hidden;
 
-  border-radius: 20px;
-  background-color: #e9e9e9;
+  border-radius: 15px;
+  background-color: #ffffff;
 }
 
 /* 상세 페이지 이동 영역 */
@@ -459,7 +544,7 @@ a {
 
   width: 100%;
   height: 100%;
-  padding: 17px 15px;
+  padding: 15px 14px;
 
   color: #333333;
   text-decoration: none;
@@ -472,13 +557,13 @@ a {
 .counselor-profile {
   flex-shrink: 0;
 
-  width: 58px;
-  height: 58px;
+  width: 53px;
+  height: 53px;
 
   overflow: hidden;
 
   border-radius: 50%;
-  background-color: #747474;
+  background-color: #565656;
 }
 
 .counselor-image {
@@ -502,7 +587,7 @@ a {
 
   min-width: 0;
   margin-left: 14px;
-  padding-right: 72px;
+  padding-right: 70px;
 }
 
 .counselor-name {
@@ -512,9 +597,9 @@ a {
 
   color: #333333;
 
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 20px;
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -531,6 +616,10 @@ a {
   overflow: hidden;
 }
 
+/*
+  기본 counselor-tag는 지역 태그.
+  기존 HTML에서 두 번째 태그가 기본 클래스라 노란색으로 표시됨.
+*/
 .counselor-tag {
   display: inline-flex;
   align-items: center;
@@ -542,33 +631,50 @@ a {
   padding: 3px 10px;
 
   border-radius: 12px;
-  background-color: #919191;
+  background-color: #ffcc37;
 
-  color: #ffffff;
+  color: #4a3b00;
 
-  font-size: 9px;
-  font-weight: 400;
+  font-size: 8px;
+  font-weight: 500;
   line-height: 12px;
 
   white-space: nowrap;
 }
 
+/*
+  기존 HTML에서 상담 분야에 dark-tag가 붙어 있으므로
+  주황색 상담 분야 태그로 사용
+*/
 .counselor-tag.dark-tag {
-  background-color: #686868;
+  background-color: #f26239;
+
+  color: #2f2f2f;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.counselor-tag.region-tag {
+  background-color: #ffcc37;
+  color: #4a3b00;
+
+  font-size: 10px;
+  font-weight: 500;
 }
 
 /* 상담사 짧은 소개 */
 .counselor-short-intro {
-  max-width: 165px;
-  margin-top: 5px;
+  display: none;
+  max-width: 160px;
+  margin-top: 4px;
 
   overflow: hidden;
 
-  color: #666666;
+  color: #777777;
 
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 12px;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 11px;
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -639,12 +745,12 @@ a {
   align-items: center;
   justify-content: center;
 
-  min-width: 62px;
-  height: 20px;
+  min-width: 57px;
+  height: 18px;
   padding: 0 8px;
 
   border-radius: 10px;
-  background-color: #575757;
+  background-color: #363636;
 
   color: #ffffff;
 
@@ -661,14 +767,14 @@ a {
 
 .sort-result-info {
   position: absolute;
-  left: 88px;
-  bottom: 8px;
+  left: 81px;
+  bottom: 7px;
 
-  max-width: 150px;
+  max-width: 145px;
 
   overflow: hidden;
 
-  color: #666666;
+  color: #777777;
 
   font-size: 7px;
   font-weight: 400;
@@ -697,6 +803,9 @@ a {
 /* =========================
    하단 네비게이션
 ========================= */
+/* =========================
+   하단 네비게이션
+========================= */
 
 .bottom-navigation {
   position: absolute;
@@ -714,7 +823,7 @@ a {
   border-radius: 20px;
   background-color: #3c3c3c;
 
-  z-index: 100;
+  z-index: 20;
 }
 
 .nav-item {
@@ -734,10 +843,6 @@ a {
   transform: translateY(-3px);
 }
 
-.nav-item.active {
-  color: #ffffff;
-}
-
 .nav-icon {
   display: block;
 
@@ -751,7 +856,6 @@ a {
   color: #ffffff;
 
   font-size: 8px;
-  font-weight: 400;
   line-height: 10px;
 }
 
@@ -792,7 +896,6 @@ a {
   position: absolute;
   bottom: 0;
 }
-
 /* =========================
    작은 화면 대응
 ========================= */
@@ -803,6 +906,6 @@ a {
   }
 
   .bottom-navigation {
-    width: calc(100% - 32px);
+    width: calc(100% - 24px);
   }
 }

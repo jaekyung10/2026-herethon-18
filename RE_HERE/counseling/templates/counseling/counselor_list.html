@@ -285,7 +285,7 @@
                     </span>
 
                     {% if counselor.region %}
-                      <span class="counselor-tag">
+                      <span class="counselor-tag region-tag">
                         {{ counselor.region }}
                       </span>
                     {% endif %}
@@ -332,7 +332,7 @@
                     {% if counselor.id in favorite_counselor_ids %}
 
                       <img
-                        src="{% static 'counseling/assets/favorite.svg' %}"
+                        src="{% static 'counseling/assets/Favorite_fill.png' %}"
                         alt="찜됨"
                         class="heart-icon"
                       />
@@ -480,7 +480,7 @@
 
       <!-- 마이 -->
       <a
-        href="/mypage/"
+        href="{% url 'accounts:mypage' %}"
         class="nav-item"
       >
         <img
