@@ -3,8 +3,14 @@
 :root {
     --text-main: #333333;
     --text-sub: #8C8C8C;
-    --bg-pill: #D9D9D9;
-    --bg-pill-dark: #BFBFBF;
+    --bg-pill: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
+    --bg-pill-dark: #F9F4EF;
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #f6f4f0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
     --radius-pill: 999px;
     --radius-lg: 28px;
 }
@@ -15,7 +21,7 @@
     max-width: 340px;
     max-height: 85vh;
     overflow-y: auto;
-    background-color: #EDEDED;
+    background-image: var(--bg-card) !important;
     border-radius: var(--radius-lg);
     padding: 24px 20px;
     display: flex;
@@ -131,6 +137,7 @@
 .fav-row-counselor {
     flex-direction: column;
     align-items: stretch;
+    background-color: #f6f4f0;
 }
 
 .fav-row-top {
@@ -161,8 +168,8 @@
 .fav-tag {
     padding: 2px 10px;
     border-radius: var(--radius-pill);
-    background-color: #585858;
-    color: #FFFFFF;
+    background-color: #F26239;
+    color: #2F2F2F;
     font-size: 10px;
     font-weight: 300;
     white-space: nowrap;
@@ -171,8 +178,8 @@
 .fav-tag-region {
     padding: 2px 10px;
     border-radius: var(--radius-pill);
-    background-color: #848484;
-    color: #FFFFFF;
+    background-color: #FFD53D;
+    color: #2F2F2F;
     font-size: 10px;
     font-weight: 300;
     white-space: nowrap;

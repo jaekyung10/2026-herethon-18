@@ -1,18 +1,21 @@
 :root {
-    --bg-card: #EDEDED;
-    --bg-pill: #D9D9D9;
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #f6f4f0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --bg-card: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
     --text-main: #333333;
     --text-sub: #8C8C8C;
-    --accent: #666666;
-    --accent-dark: #333333;
-    --warn: #D9695E;
-    --radius-lg: 24px;
-    --radius-md: 16px;
-    --bottom-nav-height: 64px;
+    --radius-lg: 28px;
+    --radius-md: 30px;
+    --radius-pill: 999px;
 }
 
 body {
-    background-color: #F6F6F6 !important;
+    background-color: #f6f4f0 !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
@@ -30,13 +33,13 @@ button {
 }
 
 .main-container {
+    background-color: #f6f4f0;
     position: relative;
     letter-spacing: -0.32px;
     min-height: 100vh;
     width: 390px;
     display: flex;
     flex-direction: column;
-    background-color: #FFFFFF;
     padding-bottom: calc(32px + var(--bottom-nav-height) + 20px);
 }
 
@@ -94,17 +97,22 @@ button {
 /* 프로필 영역 + 찜한 활동/상담사 버튼을 하나의 배경으로 감싸는 카드 */
 .profile-card {
     width: 100%;
-    background-color: #F6F6F6;
+    background-color: #f6f4f0;
+    background-image:
+        radial-gradient(circle 220px at 80% 0%, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 280px at 80% 0%, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%);
     padding: 0 28px 28px;
+    box-shadow: 0 4px 20px rgba(58, 58, 58, 0.2);
 }
 
-/* ---------- 프로필 영역 ---------- */
-.profile-section {
+/* ---------- 프로필 영역 (그라데이션 히어로) ---------- */
+.profile-hero {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 28px 0px 8px 0px;
+    margin: 0 -28px;
+    padding: 40px 28px 20px;
 }
 
 .avatar-btn {
@@ -122,37 +130,28 @@ button {
     width: 88px;
     height: 88px;
     border-radius: 50%;
-    background-color: #D9D9D9;
+    background-color: #333333;
     object-fit: cover;
 }
 
-.name-row {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin-top: 14px;
-}
-
-.profile-name {
+.profile-greeting {
+    margin-top: 16px;
     font-size: 17px;
     font-weight: 700;
     color: var(--text-main);
+    text-align: center;
 }
 
 .utility-row {
-    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: 100%;
-    margin-top: 8px;
+    margin-top: 10px;
     padding: 0 4px;
 }
 
 .withdraw-link {
-    margin-right: 8px;
     background: none;
     border: none;
     font-size: 12px;
@@ -166,19 +165,16 @@ button {
 
 .popover {
     position: absolute;
-    top: 40px;
+    top: calc(100% + 4px);
+    right: 0;
     z-index: 20;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card) !important;
     border-radius: var(--radius-md);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
     padding: 6px;
     display: flex;
     flex-direction: column;
     min-width: 140px;
-}
-
-#settingsPopover {
-    left: 0;
 }
 
 .popover-item {
@@ -192,7 +188,7 @@ button {
 }
 
 .popover-item:active {
-    background-color: #F2F2F2;
+    background-color: #EEE8E0;
 }
 
 .popover-item-danger {
@@ -204,57 +200,83 @@ button {
     display: flex;
     align-items: center;
     justify-content: left;
-    gap: 6px;
-    margin-top: 0px;
+    gap: 8px;
+    margin-top: 16px;
     width: 100%;
-    padding: 24px 16px;
-    background-color: #D9D9D9;
-    border-radius: var(--radius-md);
-    font-size: 16px;
+    padding: 18px 16px;
+    background-color: #ffffff;
+    border: 1px solid #ECECEC;
+    border-radius: 12px;
+    font-size: 15px;
     font-weight: 700;
     color: #000;
 }
 
 .streak-emoji {
-    font-size: 15px;
+    font-size: 16px;
 }
 
-/* ---------- 마이페이지-1: 찜한 활동/상담사 ---------- */
-.wish-row {
+/* ---------- 마이페이지-1: 찜한 활동/상담사 + 설정 메뉴 리스트 ---------- */
+.menu-list {
     display: flex;
-    gap: 10px;
-    margin: 8px 0px 0px 0px;
+    flex-direction: column;
+    margin-top: 12px;
+    background-color: #FFFFFF;
+    border: 2px solid #d9d9d9;
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-.wish-card {
-    flex: 1;
+.menu-item-wrap {
+    position: relative;
+}
+
+.menu-item {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     background-color: #fff;
-    border-color: #D9D9D9;
-    border-width: 2px;
-    border-style: solid;
-    border-radius: var(--radius-md);
+    border: none;
+    border-bottom: 1px solid #F0F0F0;
     padding: 16px;
+    text-align: left;
 }
 
-.wish-label {
-    font-size: 16px;
+.menu-item-wrap .menu-item {
+    border-bottom: none;
+}
+
+.menu-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-label {
+    font-size: 15px;
     font-weight: 700;
     color: var(--text-main);
 }
 
-.wish-heart {
-    width: 30px;
-    height: 30px;
+.menu-icon {
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    border-width: 2px;
-    border-style: solid;
-    border-color: #D9D9D9;
+    border: 1.5px solid #D9D9D9;
+}
+
+.menu-icon .menu-icon-plain {
+    border: 1.5px transparent;
+    width: auto;
+    height: auto;
+}
+
+.menu-chevron {
+    flex-shrink: 0;
 }
 
 /* ---------- 도움말 ---------- */
@@ -281,7 +303,7 @@ button {
     justify-content: space-between;
     background: none;
     border: none;
-    border-bottom: 1px solid #F0F0F0;
+    border-bottom: 1px solid #d7d7d7;
     padding: 15px 2px;
     font-size: 12px;
     font-weight: 300;
@@ -318,7 +340,7 @@ button {
 .modal-card {
     width: 100%;
     max-width: 320px;
-    background-color: #FFFFFF;
+    background-image: var(--bg-card);
     border-radius: var(--radius-lg);
     padding: 24px 20px 20px;
     display: flex;
@@ -347,7 +369,7 @@ button {
     border: none;
     background-color: #F6F6F6;
     border-radius: var(--radius-md);
-    padding: 12px;
+    padding: 20px 12px 12px;
     font-size: 13px;
     font-family: inherit;
     color: var(--text-main);
@@ -376,13 +398,13 @@ button {
 }
 
 .modal-btn-cancel {
-    background-color: #EDEDED;
-    color: var(--text-main);
+    background-color: #2F2F2F;
+    color: #ffffff;
 }
 
 .modal-btn-confirm {
-    background-color: var(--warn);
-    color: #FFFFFF;
+    background-color: #8C8C8C;
+    color: var(--text-main);
 }
 
 #feedbackModal .modal-btn-confirm {
@@ -414,9 +436,6 @@ button {
 }
 /* =========================
    하단 네비게이션
-   (페이지 자체가 스크롤되는 구조라 position:fixed로 뷰포트 하단에 고정하고,
-    left:50% + translateX(-50%)로 중앙 정렬해 데스크톱 와이드 화면에서도
-    390px 모바일 폭 기준으로 고정되도록 함 — emotion 페이지와 동일한 원리)
 ========================= */
 
 .bottom-navigation {
@@ -547,10 +566,11 @@ button {
 
 .modal-confirm-solo {
     margin-top: 20px;
-    font-size: 14px;
+    padding: 8px 28px;
+    font-size: 12px;
     font-weight: 600;
-    background-color: var(--accent);
-    color: #333333;
+    background-color: var(--btn-black);
+    color: #ffffff;
     border-radius: 50px;
     align-self: center;
 }

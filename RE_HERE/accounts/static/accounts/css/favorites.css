@@ -1,7 +1,9 @@
-/* ---------- 찜 목록을 "단독 페이지"로 열었을 때(JS 없이 URL 직접 접근)의 배경/레이아웃 ---------- */
+:root {
+    --bg-card: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
+}
 
 body {
-    background-color: #F6F6F6 !important;
+    background-image: var(--bg-card) !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
@@ -13,6 +15,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #F6F6F6;
+    background-image: var(--bg-card) !important;
     padding: 24px;
 }
