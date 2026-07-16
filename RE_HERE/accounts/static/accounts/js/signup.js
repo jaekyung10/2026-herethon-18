@@ -46,30 +46,49 @@
         updateSubmitState();
     });
 
-    duplicateCheckBtn.addEventListener('click', () => {
-        const phone = phoneInput.value.trim();
+    duplicateCheckBtn.addEventListener('click', async () => {
+    const phone = phoneInput.value.trim();
 
-        if (!phone) {
+    if (!phone) {
+        phoneInput.classList.add('is-error');
+        showToast('전화번호를 입력해주세요.');
+        return;
+    }
+    if (!isValidPhoneFormat(phone)) {
+        phoneInput.classList.add('is-error');
+        setPhoneHelper('올바른 전화번호 형식이 아니에요.', 'error');
+        return;
+    }
+
+    duplicateCheckBtn.disabled = true;
+
+    try {
+        const response = await fetch(
+            `/check-phone/?phone_number=${encodeURIComponent(phone)}`
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
             phoneInput.classList.add('is-error');
-            showToast('전화번호를 입력해주세요.');
-            return;
-        }
-        if (!isValidPhoneFormat(phone)) {
+            setPhoneHelper(data.error || '전화번호를 확인해주세요.', 'error');
+            isPhoneVerified = false;
+        } else if (data.is_duplicate) {
             phoneInput.classList.add('is-error');
-            setPhoneHelper('올바른 전화번호 형식이 아니에요.', 'error');
-            return;
+            setPhoneHelper('이미 가입된 전화번호입니다.', 'error');
+            isPhoneVerified = false;
+        } else {
+            phoneInput.classList.remove('is-error');
+            isPhoneVerified = true;
+            setPhoneHelper('등록 가능한 번호입니다.', 'success');
         }
-
-        phoneInput.classList.remove('is-error');
-        isPhoneVerified = true;
-        setPhoneHelper('등록 가능한 번호입니다.', 'success');
+    } catch (err) {
+        showToast('중복 확인 중 오류가 발생했어요. 다시 시도해주세요.');
+        isPhoneVerified = false;
+    } finally {
+        duplicateCheckBtn.disabled = false;
         updateSubmitState();
-    });
-
-    passwordInput.addEventListener('input', () => {
-        passwordInput.classList.remove('is-error');
-        updateSubmitState();
-    });
+    }
+});
 
     form.addEventListener('submit', (e) => {
         const name = nameInput.value.trim();
