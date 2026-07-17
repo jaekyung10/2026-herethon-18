@@ -30,22 +30,22 @@
                             <img src="{{ bandage.image.url }}" alt="{{ bandage.name }}" class="bandage__img">
                         {% endif %}
                     </div>
-                    <div cla">
+
+                    <div class="result-box">
                         <div class="result-container">
                             <p class="result-label">오늘의 반창고 :</p>
                             <p class="result-title">{{ bandage.name }}</p>
                         </div>
                         <div class="result-card">{{ bandage.description }}</div>
+                        <div class="bottom-action-bar">
+                        {% if is_sunday %}
+                            <a href="{% url 'routines:weekly_box_intro' %}" class="btn btn-primary">다음</a>
+                        {% else %}
+                            <a href="{% url 'routines:routine_today' %}" class="btn btn-primary">홈으로</a>
+                        {% endif %}
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="bottom-action-bar">
-                {% if is_sunday %}
-                    <a href="{% url 'routines:weekly_box_intro' %}" class="btn btn-primary">다음</a>
-                {% else %}
-                    <a href="{% url 'routines:routine_today' %}" class="btn btn-primary">홈으로</a>
-                {% endif %}
             </div>
         </div>
 

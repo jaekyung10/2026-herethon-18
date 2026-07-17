@@ -25,34 +25,22 @@
                     <p class="week-header__date">{{ selected_box.week_start|date:"d . F Y" }}</p>
                 </div>
 
-                <!-- 주간 히스토리 탭: 최근 상자들을 링크로 나열, 클릭하면 그 주 결과를 보여줌 -->
-                <div class="week-tabs">
-                    {% for box in recent_boxes %}
-                        <a
-                            href="?week={{ box.week_start|date:'Y-m-d' }}"
-                            class="{% if box.week_start == selected_week_start %}is-active{% endif %}"
-                        >
-                            <div class="tab-card">
-                                <div
-                                    class="tab-card__inner{% if not box.color_code %} is-empty{% endif %}"
-                                    {% if box.color_code %}style="background-color: {{ box.color_code }};"{% endif %}
-                                ></div>
-                            </div>
-                        </a>
-                    {% endfor %}
-                </div>
-                <div class="week-tabs__labels">
-                    {% for box in recent_boxes %}
-                        <span class="{% if box.week_start == selected_week_start %}is-active{% endif %}">
-                            {{ box.label }}
-                        </span>
-                    {% endfor %}
-                </div>
+                <!-- 주간 히스토리 탭: [이전 2주, 이전 1주, 이번 주, 다음 1주, 다음 2주] 5칸.
+                     날짜 계산이 필요해서 내용은 weekly_box_result.js가 그려주고,
+                     서버는 아래 data-* 와 #weekBoxData 로 원본 기록만 내려준다. -->
+                <div class="week-tabs"
+                     id="weekTabs"
+                     data-current-week="{{ week_start|date:'Y-m-d' }}"
+                     data-selected-week="{{ selected_week_start|date:'Y-m-d' }}"></div>
+                <div class="week-tabs__labels" id="weekTabLabels"></div>
 
+                <!-- 담긴 색이 없으면 is-empty가 붙고, CSS가 EMOTION 라벨/글로우를 자동으로 숨긴다 -->
                 <div
                     class="week-box{% if not selected_box.color_code %} is-empty{% endif %}"
-                    {% if selected_box.color_code %}style="background-color: {{ selected_box.color_code }};"{% endif %}
-                ></div>
+                    {% if selected_box.color_code %}style="--box-color: {{ selected_box.color_code }};"{% endif %}
+                >
+                    <span class="week-box__label">EMOTION</span>
+                </div>
 
                 <p class="week-message">
                     이번 주는
@@ -66,7 +54,7 @@
                 </p>
             </div>
             <div class="bottom-action-bar">
-                <a href="{% url 'routines:routine_list' %}" class="btn btn-primary">홈으로 돌아가기</a>
+                <a href="{% url 'routines:routine_today' %}" class="btn btn-primary">홈으로 돌아가기</a>
             </div>
         </div>
 
@@ -97,5 +85,9 @@
             </a>
         </nav>
     </div>
+
+    <!-- 서버가 내려주는 WeeklyBox 기록 원본 (recent_boxes) -->
+    <script id="weekBoxData" type="application/json">[{% for box in recent_boxes %}{"week_start": "{{ box.week_start|date:'Y-m-d' }}", "color_code": "{{ box.color_code|escapejs }}"}{% if not forloop.last %}, {% endif %}{% endfor %}]</script>
+    <script src="{% static 'routines/emotion/js/weekly_box_result.js' %}"></script>
 </body>
 </html>
