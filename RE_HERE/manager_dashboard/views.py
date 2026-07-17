@@ -487,9 +487,6 @@ def statistics(request):
     #
     # 이전 7일에 활동했던 사용자 중
     # 최근 7일에도 3일 이상 활동한 사용자를 계산한다.
-    #
-    # 시연 데이터 기준:
-    # 1,860명 / 2,480명 = 75%
 
     retained_user_ids = {
         user_id
@@ -634,11 +631,17 @@ def statistics(request):
     # -----------------------------------
     # 6. 최근 30일 상담 지원 현황
     # -----------------------------------
+    #
+    # 상담 예정일(start_at)이 아니라
+    # 상담 신청이 생성된 날짜(created_at)를 기준으로 집계한다.
+    #
+    # 따라서 상담일이 미래인 신청 완료·상담 확정 기록도
+    # 최근 30일 이내 신청된 기록이라면 통계에 포함된다.
 
     recent_counseling = (
         CounselingReservation.objects
         .filter(
-            start_at__date__range=(
+            created_at__date__range=(
                 recent_30_days_start,
                 today,
             ),
