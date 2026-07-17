@@ -1,42 +1,162 @@
 /* ---------- 내가 찜한 활동 페이지 전용 스타일 ----------
-   favorites-list.css 뒤에 로드해서 활동 목록 행만 덮어씀
-   (상담사 페이지에는 링크하지 않음) */
+   favorites.css 와 함께 단독으로 사용 (favorites-list.css 불필요) */
 
-/* 태그 / 모집 상태 배지는 활동 목록에서 노출하지 않음 */
-.fav-tag-row,
-.fav-mode-badge {
-    display: none;
+:root {
+    --text-main: #333333;
+    --text-sub: #8C8C8C;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --bg-pill: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
+    --radius-lg: 28px;
 }
 
-/* 카드 → 썸네일 + 제목 + 하트 한 줄 배치로 되돌림 */
-.fav-row-counselor {
-    flex-direction: row;
+/* ---------- 찜 모달 틀 ---------- */
+.fav-modal-card {
+    width: 100%;
+    max-width: 340px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-image: var(--bg-pill);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    background-image:
+        radial-gradient(circle 320px at 80% -30%, rgba(255, 213, 61, 0.8) 0%, rgba(238, 232, 224, 100) 55%);
+}
+
+.fav-modal-header-row {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+}
+
+.fav-modal-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #000000;
+}
+
+.fav-modal-close-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: #000000;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.fav-modal-divider {
+    border: none;
+    border-top: 2px solid #000000;
+    margin: 12px 0 20px;
+}
+
+/* ---------- 활동 목록 ---------- */
+.fav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 마이페이지 모달에서는 favorites-list.css(상담사용)가 함께 로드되므로
+   활동 전용 규칙은 모두 .fav-row-activity 안으로 한정해 충돌을 막음 */
+
+/* 한 줄(row) = 썸네일 - 타이틀 - 하트 */
+.fav-row-activity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     padding: 14px 20px;
     border-radius: 20px;
     background-color: var(--color-bg-light);
 }
 
-.fav-row-top {
-    margin-bottom: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.fav-row-top .fav-row-link {
+/* 썸네일 + 타이틀 (클릭 시 상세 이동) */
+.fav-row-activity .fav-row-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
     align-items: center;
     gap: 16px;
+    text-decoration: none;
+    color: inherit;
 }
 
 .fav-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #535353;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* favorites-list.css의 .fav-thumb { margin-bottom: 16px }가 넘어와
+   썸네일이 위로 밀리던 문제 -> 활동 목록에서만 리셋 */
+.fav-row-activity .fav-thumb {
     margin-bottom: 0;
 }
 
-.fav-counselor-body {
-    gap: 0;
+.fav-row-activity .fav-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.fav-title {
-    margin-left: 0;
+/* 활동 목록에서는 카테고리 태그 / 모집 상태 배지를 노출하지 않음 */
+.fav-row-activity .fav-tag-row,
+.fav-row-activity .fav-mode-badge {
+    display: none;
+}
+
+/* ---------- 찜 하트 ---------- */
+.fav-heart-form {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.fav-heart-btn {
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* Favorite_fill.svg는 어두운 배경(하단 네비)용 흰색 아이콘이라
+   밝은 배경인 이 목록에서는 filter로 반전시켜 진한 색으로 보이게 함 */
+.fav-heart-btn img {
+    filter: invert(1);
+}
+
+.fav-heart-btn:active {
+    opacity: 0.6;
+}
+
+/* ---------- 빈 상태 ---------- */
+.empty-state {
+    padding: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.6;
 }

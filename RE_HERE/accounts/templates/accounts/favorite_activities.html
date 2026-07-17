@@ -7,8 +7,7 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
     <link rel="stylesheet" href="{% static 'accounts/css/favorites.css' %}">
-    <link rel="stylesheet" href="{% static 'accounts/css/favorites-list.css' %}">
-<link rel="stylesheet" href="{% static 'accounts/css/favorites-activities.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/favorites-activities.css' %}">
     <title>내가 찜한 활동</title>
 </head>
 <body>
@@ -25,30 +24,23 @@
             {% if favorites %}
                 <ul class="fav-list">
                     {% for fav in favorites %}
-                        <li class="fav-row fav-row-counselor">
-                            <div class="fav-row-top">
-                                <a class="fav-row-link" href="{% url 're_acts:activity_detail' fav.activity.id %}">
-                                    {% if fav.activity.image %}
-                                        <img class="fav-thumb" src="{{ fav.activity.image.url }}" alt="">
-                                    {% else %}
-                                        <span class="fav-thumb"></span>
-                                    {% endif %}
-                                    <span class="fav-counselor-body">
-                                        <span class="fav-title">{{ fav.activity.title }}</span>
-                                        <span class="fav-tag-row">
-                                            <span class="fav-tag">{{ fav.activity.get_category_display }}</span>
-                                        </span>
-                                    </span>
-                                </a>
-                                <form method="post" action="{% url 're_acts:toggle_favorite' fav.activity.id %}" class="fav-heart-form">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="next" value="{% url 'accounts:favorite_activity_list' %}">
-                                    <button type="submit" class="fav-heart-btn" aria-label="찜 해제">
-                                        <img src="{% static 'accounts/assets/img/Favorite_fill.svg' %}" alt="" width="20" height="20">
-                                    </button>
-                                </form>
-                            </div>
-                            <span class="fav-mode-badge">{% if fav.activity.is_recruiting %}모집중{% else %}모집마감{% endif %}</span>
+                        <li class="fav-row fav-row-activity">
+                            <a class="fav-row-link" href="{% url 're_acts:activity_detail' fav.activity.id %}">
+                                {% if fav.activity.image %}
+                                    <img class="fav-thumb" src="{{ fav.activity.image.url }}" alt="">
+                                {% else %}
+                                    <span class="fav-thumb"></span>
+                                {% endif %}
+                                <span class="fav-title">{{ fav.activity.title }}</span>
+                            </a>
+
+                            <form method="post" action="{% url 're_acts:toggle_favorite' fav.activity.id %}" class="fav-heart-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{% url 'accounts:favorite_activity_list' %}">
+                                <button type="submit" class="fav-heart-btn" aria-label="찜 해제">
+                                    <img src="{% static 'accounts/assets/img/Favorite_fill.svg' %}" alt="" width="20" height="20">
+                                </button>
+                            </form>
                         </li>
                     {% endfor %}
                 </ul>

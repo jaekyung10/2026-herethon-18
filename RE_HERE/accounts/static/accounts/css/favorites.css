@@ -1,9 +1,17 @@
 :root {
+    --color-orange: #F26239;
+    --color-yellow: #FFD53D;
+    --color-bg: #EEE8E0;
+    --color-bg-light: #F6F4F0;
+    --btn-black: #2F2F2F;
+    --btn-black-text: #EDEDED;
+    --btn-white: #F9F4EF;
+    --radius-pill: 999px;
     --bg-card: linear-gradient(to bottom, var(--color-bg-light), var(--color-bg));
 }
 
 body {
-    background-image: var(--bg-card) !important;
+    background-image: var(--bg-card);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
