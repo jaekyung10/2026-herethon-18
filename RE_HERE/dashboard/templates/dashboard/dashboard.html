@@ -95,27 +95,36 @@
                 </p>
             </section>
 
-            <!-- 밴드 모양 -->
-            <section class="home-band-visual" aria-label="이번 주 밴드 현황">
-                <div class="
-                        band-shape
-                        band-shape--bar-left
-                    "></div>
+            <!-- 이번 주에 획득한 반창고 이미지 -->
+            <section class="home-band-visual" aria-label="이번 주 반창고 현황">
+                {% if weekly_bandages.items %}
+                    <div class="bandage-gallery">
+                        {% for tag in weekly_bandages.items|slice:":4" %}
+                            <article class="bandage-item">
+                                {% if tag.bandage.image %}
+                                    <img
+                                        src="{{ tag.bandage.image.url }}"
+                                        alt="{{ tag.bandage.name }}"
+                                        class="bandage-item__image"
+                                    >
+                                {% else %}
+                                    <div
+                                        class="bandage-item__placeholder"
+                                        aria-label="{{ tag.bandage.name }} 이미지 없음"
+                                    ></div>
+                                {% endif %}
 
-                <div class="
-                        band-shape
-                        band-shape--circle-left
-                    "></div>
-
-                <div class="
-                        band-shape
-                        band-shape--circle-right
-                    "></div>
-
-                <div class="
-                        band-shape
-                        band-shape--bar-bottom
-                    "></div>
+                                <span class="bandage-item__name">
+                                    {{ tag.bandage.name }}
+                                </span>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="bandage-gallery__empty">
+                        이번 주에 모은 반창고가 아직 없어요.
+                    </p>
+                {% endif %}
             </section>
 
             <!-- 연속 루틴 및 달력 -->
@@ -126,7 +135,7 @@
                     </strong>
 
                     <h2 class="streak-heading__text">
-                        일째 지속중
+                        일째 달성중
                     </h2>
                 </div>
 

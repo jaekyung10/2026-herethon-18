@@ -251,56 +251,152 @@
 
 
 /* ========================================
-   밴드 모양
+   이번 주 반창고 이미지
 ======================================== */
 
 .home-band-visual {
     position: relative;
+
     width: 100%;
     height: 475px;
+
     overflow: hidden;
-    background: #EEE8E0;
+
+    background:
+        radial-gradient(
+            circle at 24% 73%,
+            rgba(242, 98, 57, 0.18) 0%,
+            rgba(242, 98, 57, 0.08) 20%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 72% 77%,
+            rgba(255, 213, 61, 0.18) 0%,
+            rgba(255, 213, 61, 0.07) 22%,
+            transparent 50%
+        ),
+        #EEE8E0;
 }
 
-.band-shape {
+.bandage-gallery {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+}
+
+.bandage-item {
     position: absolute;
-    background-color: var(--color-gray-middle);
-}
 
-.band-shape--bar-left {
-    top: 115px;
-    left: 23px;
-    width: 204.6px;
-    height: 63.56px;
-    border-radius: 40px;
-    transform: rotate(41.05deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+
     transform-origin: center;
 }
 
-.band-shape--circle-left {
-    top: 249px;
-    left: 23px;
-    width: 113px;
-    height: 113px;
-    border-radius: 50%;
+.bandage-item__image {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 7px 9px rgba(0, 0, 0, 0.12));
 }
 
-.band-shape--circle-right {
-    top: 204px;
-    left: 227px;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
+.bandage-item__placeholder {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 28px;
+
+    background-color: var(--color-gray-middle);
 }
 
-.band-shape--bar-bottom {
-    top: 363px;
-    left: 110px;
+.bandage-item__name {
+    position: absolute;
 
-    width: 257px;
-    height: 80px;
+    width: 1px;
+    height: 1px;
 
-    border-radius: 40px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 피그마 배치: 첫 번째 긴 반창고 */
+.bandage-item:nth-child(1) {
+    top: 88px;
+    left: 57px;
+
+    width: 174px;
+    height: 105px;
+
+    transform: rotate(18deg);
+}
+
+/* 피그마 배치: 오른쪽 원형 반창고 */
+.bandage-item:nth-child(2) {
+    top: 153px;
+    right: 22px;
+
+    width: 124px;
+    height: 124px;
+
+    transform: rotate(-7deg);
+}
+
+/* 피그마 배치: 왼쪽 아래 원형 반창고 */
+.bandage-item:nth-child(3) {
+    top: 245px;
+    left: 22px;
+
+    width: 136px;
+    height: 136px;
+
+    transform: rotate(-9deg);
+}
+
+/* 피그마 배치: 오른쪽 아래 긴 반창고 */
+.bandage-item:nth-child(4) {
+    top: 289px;
+    right: 35px;
+
+    width: 172px;
+    height: 82px;
+
+    transform: rotate(4deg);
+}
+
+.bandage-gallery__empty {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: calc(100% - 64px);
+
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+
+    transform: translate(-50%, -50%);
 }
 
 
