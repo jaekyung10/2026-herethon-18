@@ -11,7 +11,6 @@
 }
 
 body {
-    background-image: var(--bg-card);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     display: flex;
     justify-content: center;
