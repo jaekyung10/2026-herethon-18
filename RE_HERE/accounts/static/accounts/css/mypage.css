@@ -12,6 +12,7 @@
     --radius-lg: 28px;
     --radius-md: 30px;
     --radius-pill: 999px;
+    --bottom-nav-height: 64px;
 }
 
 body {

@@ -1,0 +1,42 @@
+/* ---------- 내가 찜한 활동 페이지 전용 스타일 ----------
+   favorites-list.css 뒤에 로드해서 활동 목록 행만 덮어씀
+   (상담사 페이지에는 링크하지 않음) */
+
+/* 태그 / 모집 상태 배지는 활동 목록에서 노출하지 않음 */
+.fav-tag-row,
+.fav-mode-badge {
+    display: none;
+}
+
+/* 카드 → 썸네일 + 제목 + 하트 한 줄 배치로 되돌림 */
+.fav-row-counselor {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 20px;
+    border-radius: 20px;
+    background-color: var(--color-bg-light);
+}
+
+.fav-row-top {
+    margin-bottom: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.fav-row-top .fav-row-link {
+    align-items: center;
+    gap: 16px;
+}
+
+.fav-thumb {
+    margin-bottom: 0;
+}
+
+.fav-counselor-body {
+    gap: 0;
+}
+
+.fav-title {
+    margin-left: 0;
+}
