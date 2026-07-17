@@ -14,8 +14,8 @@ body {
 .routine-page {
     position: relative;
 
+    height: 100vh;
     width: 390px;
-    height: 845px;
 
     margin: 0 auto;
 
@@ -150,35 +150,37 @@ body {
     line-height: 1;
 }
 
-.routine-next {
+/* ========================================
+   홈 버튼
+======================================== */
+
+.routine-home-button {
     position: absolute;
 
     top: 26px;
-    left: 314px;
+    right: 22px;
 
-    width: 54px;
-    height: 54px;
+    width: 45px;
+    height: 45px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     border-radius: 50%;
-
-    background-color: var(--routine-dark);
+    background: #2F2F2F;
 
     text-decoration: none;
+
+    z-index: 100;
 }
 
-.routine-next__image {
-    width: 22px;
-    height: 22px;
-
-    display: block;
+.routine-home-button__icon {
+    width: 25px;
+    height: 25px;
 
     object-fit: contain;
-
-    filter: brightness(0) invert(1);
+    display: block;
 }
 
 

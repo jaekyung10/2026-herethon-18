@@ -10,8 +10,8 @@
 }
 
 .home {
-    width: 100%;
-    min-height: 2306px;
+    height: 100vh;
+    width: 390px;
     padding-bottom: 90px;
     background: #F6F4F0;
 }
@@ -303,7 +303,7 @@
 
 .bandage-item__image {
     filter: drop-shadow(
-        0 5px 8px rgba(0, 0, 0, 0.12)
+        0 6px 10px rgba(0,0,0,.14)
     );
 }
 
@@ -356,235 +356,239 @@
 ======================================== */
 
 .band-count-1 .bandage-item--1 {
-    top: 132px;
-    left: 80px;
+    top: 92px;
+    left: 45px;
 
-    width: 230px;
-    height: 180px;
+    width: 300px;
+    height: 260px;
 
     transform: rotate(-10deg);
 }
+
 
 /* ========================================
    반창고 2개
 ======================================== */
 
 .band-count-2 .bandage-item--1 {
-    top: 82px;
-    left: 38px;
+    top: 45px;
+    left: 15px;
 
-    width: 205px;
-    height: 145px;
+    width: 275px;
+    height: 200px;
 
-    transform: rotate(17deg);
+    transform: rotate(15deg);
 }
 
 .band-count-2 .bandage-item--2 {
-    top: 230px;
-    right: 38px;
+    top: 225px;
+    right: 5px;
 
-    width: 150px;
-    height: 150px;
+    width: 215px;
+    height: 215px;
 
-    transform: rotate(-7deg);
+    transform: rotate(-9deg);
 }
+
 
 /* ========================================
    반창고 3개
 ======================================== */
 
 .band-count-3 .bandage-item--1 {
-    top: 55px;
-    left: 52px;
+    top: 18px;
+    left: 5px;
 
-    width: 190px;
-    height: 135px;
+    width: 280px;
+    height: 205px;
 
-    transform: rotate(16deg);
+    transform: rotate(14deg);
 }
 
 .band-count-3 .bandage-item--2 {
-    top: 158px;
-    right: 28px;
+    top: 135px;
+    right: -12px;
 
-    width: 145px;
-    height: 145px;
+    width: 220px;
+    height: 220px;
 
-    transform: rotate(-7deg);
+    transform: rotate(-10deg);
 }
 
 .band-count-3 .bandage-item--3 {
-    top: 273px;
-    left: 42px;
+    top: 250px;
+    left: -2px;
 
-    width: 158px;
-    height: 130px;
+    width: 245px;
+    height: 190px;
 
-    transform: rotate(-12deg);
+    transform: rotate(-16deg);
 }
+
 
 /* ========================================
    반창고 4개
 ======================================== */
 
 .band-count-4 .bandage-item--1 {
-    top: 52px;
-    left: 45px;
+    top: 5px;
+    left: 2px;
 
-    width: 178px;
-    height: 128px;
+    width: 255px;
+    height: 180px;
 
-    transform: rotate(16deg);
+    transform: rotate(14deg);
 }
 
 .band-count-4 .bandage-item--2 {
-    top: 82px;
-    right: 26px;
+    top: 50px;
+    right: -3px;
 
-    width: 132px;
-    height: 132px;
+    width: 185px;
+    height: 185px;
 
-    transform: rotate(-7deg);
+    transform: rotate(-8deg);
 }
 
 .band-count-4 .bandage-item--3 {
-    top: 224px;
-    left: 18px;
+    top: 220px;
+    left: -8px;
 
-    width: 145px;
-    height: 145px;
+    width: 200px;
+    height: 200px;
 
-    transform: rotate(-10deg);
+    transform: rotate(-12deg);
 }
 
 .band-count-4 .bandage-item--4 {
-    top: 263px;
-    right: 24px;
+    top: 250px;
+    right: -5px;
 
-    width: 185px;
-    height: 100px;
+    width: 245px;
+    height: 160px;
 
-    transform: rotate(4deg);
+    transform: rotate(6deg);
 }
+
 
 /* ========================================
    반창고 5개
 ======================================== */
 
 .band-count-5 .bandage-item--1 {
-    top: 34px;
-    left: 28px;
+    top: -5px;
+    left: -5px;
 
-    width: 160px;
-    height: 112px;
+    width: 225px;
+    height: 160px;
 
-    transform: rotate(14deg);
+    transform: rotate(13deg);
 }
 
 .band-count-5 .bandage-item--2 {
-    top: 42px;
-    right: 22px;
+    top: 5px;
+    right: -8px;
 
-    width: 122px;
-    height: 122px;
+    width: 170px;
+    height: 170px;
 
     transform: rotate(-7deg);
 }
 
 .band-count-5 .bandage-item--3 {
-    top: 170px;
-    left: 112px;
+    top: 145px;
+    left: 82px;
 
-    width: 166px;
-    height: 120px;
+    width: 225px;
+    height: 165px;
 
-    transform: rotate(-3deg);
+    transform: rotate(-4deg);
 }
 
 .band-count-5 .bandage-item--4 {
-    top: 302px;
-    left: 20px;
+    top: 285px;
+    left: -8px;
 
-    width: 132px;
-    height: 132px;
+    width: 180px;
+    height: 180px;
 
     transform: rotate(-11deg);
 }
 
 .band-count-5 .bandage-item--5 {
-    top: 310px;
-    right: 18px;
+    top: 300px;
+    right: -8px;
 
-    width: 175px;
-    height: 98px;
+    width: 225px;
+    height: 145px;
 
     transform: rotate(7deg);
 }
+
 
 /* ========================================
    반창고 6개
 ======================================== */
 
 .band-count-6 .bandage-item--1 {
-    top: 25px;
-    left: 22px;
+    top: -10px;
+    left: -10px;
 
-    width: 148px;
-    height: 104px;
+    width: 205px;
+    height: 145px;
 
-    transform: rotate(13deg);
+    transform: rotate(12deg);
 }
 
 .band-count-6 .bandage-item--2 {
-    top: 25px;
-    right: 20px;
+    top: -5px;
+    right: -10px;
 
-    width: 116px;
-    height: 116px;
+    width: 155px;
+    height: 155px;
 
-    transform: rotate(-6deg);
+    transform: rotate(-7deg);
 }
 
 .band-count-6 .bandage-item--3 {
-    top: 155px;
-    left: 15px;
+    top: 135px;
+    left: -12px;
 
-    width: 125px;
-    height: 125px;
+    width: 175px;
+    height: 175px;
 
-    transform: rotate(-10deg);
+    transform: rotate(-11deg);
 }
 
 .band-count-6 .bandage-item--4 {
-    top: 162px;
-    right: 24px;
+    top: 140px;
+    right: -8px;
 
-    width: 165px;
-    height: 95px;
+    width: 225px;
+    height: 145px;
 
     transform: rotate(5deg);
 }
 
 .band-count-6 .bandage-item--5 {
-    top: 292px;
-    left: 42px;
+    top: 285px;
+    left: 5px;
 
-    width: 145px;
-    height: 108px;
+    width: 205px;
+    height: 150px;
 
     transform: rotate(8deg);
 }
 
 .band-count-6 .bandage-item--6 {
-    top: 286px;
-    right: 26px;
+    top: 285px;
+    right: -5px;
 
-    width: 125px;
-    height: 125px;
+    width: 170px;
+    height: 170px;
 
     transform: rotate(-6deg);
 }
-
 
 /* ========================================
    연속 루틴 / 달력
@@ -833,57 +837,101 @@
 
 .weekly-routine {
     width: 100%;
+    min-height: 330px;
 
-    padding: 0 0 70px 36px;
+    padding: 0 32px 70px;
 
     overflow: hidden;
 
-    background: #F6F4F0;
+    background-color: #F6F4F0;
 }
 
 .weekly-routine__title {
-    width: 329px;
+    width: 100%;
 
-    margin: 0 0 28px;
+    margin: 0 0 30px;
 
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 38px;
     letter-spacing: -0.32px;
 }
 
-.weekly-routine__underline {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
 .routine-bars {
     width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .routine-bar-row {
     width: 100%;
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.routine-bar {
+    /*
+     * 0~100의 달성률 숫자를 최대 255px 너비로 변환
+     * 최소 너비는 37px로 유지
+     */
+    width: clamp(
+        37px,
+        calc(var(--achievement-rate, 0) * 2.55px),
+        255px
+    );
+
     height: 55px;
 
     display: flex;
     align-items: center;
 
-    margin-bottom: 8px;
+    flex-shrink: 0;
+
+    padding: 0 15px;
+
+    overflow: hidden;
+
+    border: 1px solid #212121;
+    border-radius: 15px;
+
+    background-color: transparent;
+    color: #212121;
+
+    transition: width 0.25s ease;
 }
 
-.routine-bar {
-    width: max(37px, var(--achievement-rate, 37px));
+/* 달성률이 가장 높은 첫 번째 루틴 */
+.routine-bar--1 {
+    border-color: #2F2F2F;
+
+    background-color: #2F2F2F;
+    color: #FFFFFF;
 }
 
-.routine-bar--89,
-.routine-bar--63,
-.routine-bar--37,
-.routine-bar--8 {
-    width: max(37px, var(--achievement-rate, 37px));
+/* 두 번째 */
+.routine-bar--2 {
+    background-color: #F6F4F0;
+}
+
+/* 세 번째 */
+.routine-bar--3 {
+    background-color: #F6F4F0;
+}
+
+/* 네 번째처럼 너비가 아주 짧아도 원형에 가깝게 유지 */
+.routine-bar--4 {
+    padding: 0;
+
+    justify-content: center;
 }
 
 .routine-bar__icon {
-    width: 17px;
+    width: 20px;
     height: 32px;
 
     display: flex;
@@ -892,42 +940,62 @@
 
     flex-shrink: 0;
 
-    margin-left: 18px;
+    margin-right: 9px;
 
-    font-size: 10px;
+    font-size: 13px;
+    line-height: 1;
 }
 
 .routine-bar__text {
-    width: 100px;
-    height: 32px;
+    min-width: 0;
 
-    display: flex;
-    align-items: center;
-
-    margin-left: 9px;
+    overflow: hidden;
 
     font-size: 10px;
     font-weight: 500;
-    line-height: 38px;
+    line-height: 20px;
     letter-spacing: -0.32px;
 
+    text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* 막대가 너무 짧으면 제목은 숨김 */
+.routine-bar[style*="--achievement-rate: 0;"]
+.routine-bar__text {
+    display: none;
 }
 
 .routine-bar-row__percent {
-    margin-top: 20px;
-    margin-left: 6px;
+    flex-shrink: 0;
+
+    color: #212121;
 
     font-size: 10px;
     font-weight: 400;
-    line-height: 25px;
+    line-height: 20px;
     letter-spacing: -0.32px;
 
     white-space: nowrap;
 }
 
-.routine-bar-row__percent--last {
-    margin-left: 11px;
+.weekly-routine__empty {
+    width: 100%;
+
+    padding-top: 4px;
+}
+
+.weekly-routine__empty p {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: -0.32px;
+}
+
+.weekly-routine__empty p + p {
+    margin-top: 2px;
 }
 
 

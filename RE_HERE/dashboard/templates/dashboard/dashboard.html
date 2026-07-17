@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="{% static 'dashboard/css/common.css' %}">
 
-    <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}?v=20260720-3">
+    <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}?v=20260720-4">
 </head>
 
 <body>
@@ -96,22 +96,15 @@
             </section>
 
             <!-- 이번 주에 획득한 반창고 이미지 -->
-            <section
-                class="
+            <section class="
                     home-band-visual
                     band-count-{{ weekly_bandages.count|default:0 }}
-                "
-                aria-label="이번 주 밴드 현황"
-            >
+                " aria-label="이번 주 밴드 현황">
                 <div class="bandage-gallery">
                     {% for tag in weekly_bandages.items|slice:":6" %}
                     <figure class="bandage-item bandage-item--{{ forloop.counter }}">
                         {% if tag.bandage.image %}
-                        <img
-                            src="{{ tag.bandage.image.url }}"
-                            alt="{{ tag.bandage.name }}"
-                            class="bandage-item__image"
-                        >
+                        <img src="{{ tag.bandage.image.url }}" alt="{{ tag.bandage.name }}" class="bandage-item__image">
                         {% else %}
                         <div class="bandage-item__placeholder" aria-hidden="true"></div>
                         {% endif %}
@@ -221,50 +214,45 @@
                     <div class="routine-bar-row">
                         <div class="
                         routine-bar
-                        {% if forloop.counter == 1 %}
-                            routine-bar--89
-                        {% elif forloop.counter == 2 %}
-                            routine-bar--63
-                        {% elif forloop.counter == 3 %}
-                            routine-bar--37
-                        {% else %}
-                            routine-bar--8
-                        {% endif %}
-                    " style="--achievement-rate: {{ item.achievement_rate }}%;">
-                            {% if forloop.counter <= 3 %} <span class="routine-bar__icon">
-                                {% if forloop.counter == 1 %}
+                        routine-bar--{{ forloop.counter }}
+                    " style="--achievement-rate: {{ item.achievement_rate }};">
+                            <span class="routine-bar__icon" aria-hidden="true">
+                                {% if "물" in item.title or "수분" in item.title %}
                                 💧
-                                {% elif forloop.counter == 2 %}
+                                {% elif "반신욕" in item.title or "목욕" in item.title %}
                                 🛁
-                                {% else %}
+                                {% elif "채소" in item.title or "식사" in item.title %}
                                 🥕
+                                {% elif "산책" in item.title %}
+                                🚶
+                                {% elif "우유" in item.title %}
+                                🥛
+                                {% elif "취침" in item.title or "잠" in item.title %}
+                                🛏️
+                                {% else %}
+                                🌿
                                 {% endif %}
-                                </span>
+                            </span>
 
-                                <span class="routine-bar__text">
-                                    {{ item.title }}
-                                </span>
-                                {% endif %}
+                            <span class="routine-bar__text">
+                                {{ item.title }}
+                            </span>
                         </div>
 
-                        <span class="
-                        routine-bar-row__percent
-                        {% if forloop.counter == 4 %}
-                            routine-bar-row__percent--last
-                        {% endif %}
-                    ">
+                        <span class="routine-bar-row__percent">
                             {{ item.achievement_rate }}%
-
-                            {% if forloop.counter == 4 %}
-                            {{ item.title }}
-                            {% endif %}
                         </span>
                     </div>
                     {% empty %}
-                    <p class="weekly-routine__empty">
-                        지난주 활동 기록이 아직 없어요.<br>
-                        이번 주부터 하나씩 시작해 보세요.
-                    </p>
+                    <div class="weekly-routine__empty">
+                        <p>
+                            지난주 활동 기록이 아직 없어요.
+                        </p>
+
+                        <p>
+                            이번 주부터 하나씩 시작해 보세요.
+                        </p>
+                    </div>
                     {% endfor %}
                 </div>
             </section>

@@ -5,21 +5,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>하루 루틴 페이지</title>
 
-    <link
-        rel="stylesheet"
-        href="{% static 'routines/css/common.css' %}"
-    >
-    <link
-        rel="stylesheet"
-        href="{% static 'routines/css/routine.css' %}?v=20260719-90"
-    >
+    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'routines/css/routine.css' %}?v=20260719-90">
 </head>
 
 <body>
@@ -49,49 +40,26 @@
             </div>
 
             <!-- 우측 > 버튼: 홈으로 이동 -->
-            <a
-                href="{% url 'dashboard:dashboard' %}"
-                class="routine-next"
-                aria-label="홈 화면으로 이동"
-            >
-                <img
-                    src="{% static 'routines/img/Expand_right.svg' %}"
-                    alt=""
-                    class="routine-next__image"
-                >
+            <a href="{% url 'dashboard:dashboard' %}" class="routine-home-button">
+                <img src="{% static 'routines/img/Home.svg' %}" alt="홈" class="routine-home-button__icon">
             </a>
         </header>
 
         <!-- JS가 실제 루틴 시간으로 원호를 생성할 때 사용하는 데이터 -->
         <div id="routineClockData" hidden>
             {% for item in todo_routines %}
-                <span
-                    data-title="{{ item.routine.title }}"
-                    data-start="{{ item.routine.start_time|time:'H:i' }}"
-                    data-end="{{ item.routine.end_time|time:'H:i' }}"
-                    data-completed="false"
-                ></span>
+            <span data-title="{{ item.routine.title }}" data-start="{{ item.routine.start_time|time:'H:i' }}"
+                data-end="{{ item.routine.end_time|time:'H:i' }}" data-completed="false"></span>
             {% endfor %}
 
             {% for item in completed_routines %}
-                <span
-                    data-title="{{ item.routine.title }}"
-                    data-start="{{ item.routine.start_time|time:'H:i' }}"
-                    data-end="{{ item.routine.end_time|time:'H:i' }}"
-                    data-completed="true"
-                ></span>
+            <span data-title="{{ item.routine.title }}" data-start="{{ item.routine.start_time|time:'H:i' }}"
+                data-end="{{ item.routine.end_time|time:'H:i' }}" data-completed="true"></span>
             {% endfor %}
         </div>
 
-        <section
-            class="routine-clock"
-            id="routineClock"
-            aria-label="드래그해서 시간을 변경하는 루틴 시계"
-        >
-            <div
-                class="routine-clock__wheel"
-                id="routineClockWheel"
-            >
+        <section class="routine-clock" id="routineClock" aria-label="드래그해서 시간을 변경하는 루틴 시계">
+            <div class="routine-clock__wheel" id="routineClockWheel">
                 <div class="routine-clock__circle routine-clock__circle--outer"></div>
                 <div class="routine-clock__circle routine-clock__circle--middle"></div>
                 <div class="routine-clock__circle routine-clock__circle--inner"></div>
@@ -111,12 +79,7 @@
                     <span class="clock-guide" style="--index: 11"></span>
                 </div>
 
-                <svg
-                    class="routine-arcs"
-                    id="routineArcs"
-                    viewBox="0 0 595 595"
-                    aria-hidden="true"
-                ></svg>
+                <svg class="routine-arcs" id="routineArcs" viewBox="0 0 595 595" aria-hidden="true"></svg>
 
                 <div class="clock-numbers">
                     <span class="clock-number" data-hour="12">12</span>
@@ -146,111 +109,73 @@
             <div class="clock-hand-center" aria-hidden="true"></div>
 
             {% with first_item=todo_routines.0 %}
-                {% if first_item %}
-                    <time
-                        class="routine-current-time"
-                        id="routineCurrentTime"
-                        datetime="{{ first_item.routine.start_time|time:'H:i' }}"
-                        data-initial-time="{{ first_item.routine.start_time|time:'H:i' }}"
-                    >
-                        {{ first_item.routine.start_time|time:"H:i" }}
-                    </time>
-                {% else %}
-                    {% with first_completed=completed_routines.0 %}
-                        {% if first_completed %}
-                            <time
-                                class="routine-current-time"
-                                id="routineCurrentTime"
-                                datetime="{{ first_completed.routine.start_time|time:'H:i' }}"
-                                data-initial-time="{{ first_completed.routine.start_time|time:'H:i' }}"
-                            >
-                                {{ first_completed.routine.start_time|time:"H:i" }}
-                            </time>
-                        {% else %}
-                            <time
-                                class="routine-current-time"
-                                id="routineCurrentTime"
-                                datetime="00:00"
-                                data-initial-time="00:00"
-                            >
-                                00:00
-                            </time>
-                        {% endif %}
-                    {% endwith %}
-                {% endif %}
+            {% if first_item %}
+            <time class="routine-current-time" id="routineCurrentTime"
+                datetime="{{ first_item.routine.start_time|time:'H:i' }}"
+                data-initial-time="{{ first_item.routine.start_time|time:'H:i' }}">
+                {{ first_item.routine.start_time|time:"H:i" }}
+            </time>
+            {% else %}
+            {% with first_completed=completed_routines.0 %}
+            {% if first_completed %}
+            <time class="routine-current-time" id="routineCurrentTime"
+                datetime="{{ first_completed.routine.start_time|time:'H:i' }}"
+                data-initial-time="{{ first_completed.routine.start_time|time:'H:i' }}">
+                {{ first_completed.routine.start_time|time:"H:i" }}
+            </time>
+            {% else %}
+            <time class="routine-current-time" id="routineCurrentTime" datetime="00:00" data-initial-time="00:00">
+                00:00
+            </time>
+            {% endif %}
+            {% endwith %}
+            {% endif %}
             {% endwith %}
         </section>
 
         <!-- 루틴 관리 목록 -->
-        <a
-            href="{% url 'routines:routine_list' %}"
-            class="routine-menu"
-            aria-label="루틴 관리 목록 열기"
-        >
-            <img
-                src="{% static 'routines/img/menu.svg' %}"
-                alt=""
-                class="routine-menu__image"
-            >
+        <a href="{% url 'routines:routine_list' %}" class="routine-menu" aria-label="루틴 관리 목록 열기">
+            <img src="{% static 'routines/img/menu.svg' %}" alt="" class="routine-menu__image">
         </a>
 
         <!-- 이전 2일 + 선택 날짜 + 미래 빈 원 2개 -->
-        <section
-            class="routine-status"
-            aria-label="날짜별 루틴 달성률"
-        >
+        <section class="routine-status" aria-label="날짜별 루틴 달성률">
             {% for day in day_summaries %}
-                {% if day.is_selected %}
-                    <div
-                        class="routine-status__item routine-status__item--current"
-                        aria-label="{{ day.date|date:'m월 d일' }} 달성률 {{ day.achievement_rate }}%"
-                    >
-                        <span class="routine-status__pointer"></span>
+            {% if day.is_selected %}
+            <div class="routine-status__item routine-status__item--current"
+                aria-label="{{ day.date|date:'m월 d일' }} 달성률 {{ day.achievement_rate }}%">
+                <span class="routine-status__pointer"></span>
 
-                        <span
-                            class="routine-status__current-circle"
-                            style="--achievement-rate: {{ day.achievement_rate }};"
-                        >
-                            <strong class="routine-status__percent">
-                                {{ day.achievement_rate }}%
-                            </strong>
-                        </span>
-                    </div>
-                {% else %}
-                    <a
-                        href="{% url 'routines:routine_today' %}?date={{ day.date|date:'Y-m-d' }}"
-                        class="routine-status__item routine-status__item--history"
-                        style="--achievement-rate: {{ day.achievement_rate }};"
-                        aria-label="{{ day.date|date:'m월 d일' }} 루틴 보기, 달성률 {{ day.achievement_rate }}%"
-                        title="{{ day.date|date:'m월 d일' }} {{ day.achievement_rate }}%"
-                    ></a>
-                {% endif %}
+                <span class="routine-status__current-circle" style="--achievement-rate: {{ day.achievement_rate }};">
+                    <strong class="routine-status__percent">
+                        {{ day.achievement_rate }}%
+                    </strong>
+                </span>
+            </div>
+            {% else %}
+            <a href="{% url 'routines:routine_today' %}?date={{ day.date|date:'Y-m-d' }}"
+                class="routine-status__item routine-status__item--history"
+                style="--achievement-rate: {{ day.achievement_rate }};"
+                aria-label="{{ day.date|date:'m월 d일' }} 루틴 보기, 달성률 {{ day.achievement_rate }}%"
+                title="{{ day.date|date:'m월 d일' }} {{ day.achievement_rate }}%"></a>
+            {% endif %}
             {% empty %}
-                <span class="routine-status__item routine-status__item--history"></span>
-                <span class="routine-status__item routine-status__item--history"></span>
+            <span class="routine-status__item routine-status__item--history"></span>
+            <span class="routine-status__item routine-status__item--history"></span>
 
-                <div class="routine-status__item routine-status__item--current">
-                    <span class="routine-status__pointer"></span>
+            <div class="routine-status__item routine-status__item--current">
+                <span class="routine-status__pointer"></span>
 
-                    <span
-                        class="routine-status__current-circle"
-                        style="--achievement-rate: 0;"
-                    >
-                        <strong class="routine-status__percent">0%</strong>
-                    </span>
-                </div>
+                <span class="routine-status__current-circle" style="--achievement-rate: 0;">
+                    <strong class="routine-status__percent">0%</strong>
+                </span>
+            </div>
             {% endfor %}
 
             <!-- PM 요청: 오늘 오른쪽 두 칸은 항상 빈칸 -->
-            <span
-                class="routine-status__item routine-status__item--future"
-                aria-hidden="true"
-            ></span>
+            <span class="routine-status__item routine-status__item--future" aria-hidden="true"></span>
 
-            <span
-                class="routine-status__item routine-status__item--future"
-                aria-hidden="true"
-            ></span>
+            <span class="routine-status__item routine-status__item--future" aria-hidden="true"></span>
         </section>
     </main>
 
