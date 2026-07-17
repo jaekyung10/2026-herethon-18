@@ -223,7 +223,7 @@ body {
     cursor: grabbing;
 }
 
-.routine-clock__wheel > * {
+.routine-clock__wheel>* {
     pointer-events: none;
 }
 
@@ -560,20 +560,16 @@ body {
 /* 흰색이 일부 잘린 파이 형태 */
 .routine-status__item--done-first {
     background:
-        conic-gradient(
-            from 45deg,
+        conic-gradient(from 45deg,
             #FFFFFF 0deg 45deg,
-            #2F2F2F 45deg 360deg
-        );
+            #2F2F2F 45deg 360deg);
 }
 
 .routine-status__item--done-second {
     background:
-        conic-gradient(
-            from 79deg,
+        conic-gradient(from 79deg,
             #FFFFFF 0deg 30deg,
-            #2F2F2F 30deg 360deg
-        );
+            #2F2F2F 30deg 360deg);
 }
 
 /* 현재 선택된 루틴 */
@@ -609,11 +605,9 @@ body {
     border-radius: 50%;
 
     background:
-        conic-gradient(
-            from 290deg,
+        conic-gradient(from 290deg,
             #FFFFFF 0% 44%,
-            #F26239 44% 100%
-        );
+            #F26239 44% 100%);
 }
 
 .routine-status__percent {
@@ -641,8 +635,7 @@ body {
     background-color: #2F2F2F;
 
     transform:
-        translateX(-50%)
-        rotate(45deg);
+        translateX(-50%) rotate(45deg);
 }
 
 @media (max-width: 389px) {
@@ -653,11 +646,9 @@ body {
 
 .routine-status__item--history {
     background:
-        conic-gradient(
-            from 290deg,
+        conic-gradient(from 290deg,
             #2F2F2F 0 calc(var(--achievement-rate) * 1%),
-            #FFFFFF calc(var(--achievement-rate) * 1%) 100%
-        );
+            #FFFFFF calc(var(--achievement-rate) * 1%) 100%);
 }
 
 .routine-status__item--future {
@@ -677,9 +668,28 @@ body {
     border-radius: 50%;
 
     background:
-        conic-gradient(
-            from 290deg,
+        conic-gradient(from 290deg,
             #F26239 0 calc(var(--achievement-rate) * 1%),
-            #FFFFFF calc(var(--achievement-rate) * 1%) 100%
-        );
+            #FFFFFF calc(var(--achievement-rate) * 1%) 100%);
+}
+
+/* ========================================
+   루틴 원호 아이콘
+======================================== */
+
+.routine-arc-icon-group {
+    pointer-events: none;
+}
+
+.routine-arc-icon-bg {
+    fill: #2f2f2f;
+}
+
+.routine-arc-icon-bg--completed {
+    fill: #f6f4f0;
+}
+
+.routine-arc-icon-text {
+    font-size: 14px;
+    pointer-events: none;
 }
