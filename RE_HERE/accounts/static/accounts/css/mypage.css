@@ -557,6 +557,11 @@ button {
     line-height: 1.35;
 }
 
+/* 시안: 두 번째 줄에 형광펜처럼 깔리는 주황 밑줄 */
+.modal-question-mark {
+    background-image: linear-gradient(to top, var(--color-orange) 32%, transparent 32%);
+}
+
 .modal-subtext {
     margin-top: -8px;
     font-size: 8px;
