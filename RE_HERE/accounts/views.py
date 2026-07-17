@@ -13,6 +13,7 @@ from .models import UserProfile
 from counseling.models import CounselorFavorite
 from re_acts.models import ReActFavorite
 from routines.models import Routine, RoutineTemplate
+from routines.services import get_today
 
 
 def index(request):
@@ -401,10 +402,13 @@ def mypage(request):
     joined_date = timezone.localtime(
         user.date_joined
     ).date()
-    today = timezone.localdate()
-    usage_days = (today - joined_date).days + 1
 
-    # 사용자 이름 표시
+    today = get_today()
+
+    usage_days = (
+        today - joined_date
+    ).days + 1
+
     display_name = (
         user.get_full_name()
         or getattr(user, "name", "")
