@@ -133,7 +133,7 @@
                 <div class="calendar-header">
                     <div class="calendar-month">
                         <button type="button" class="month-button">
-                            {% now "F" %}
+                            {{ today|date:"F" }}
 
                             <span class="month-button__arrow">
                                 ⌄
@@ -147,11 +147,11 @@
 
                     <div class="calendar-date">
                         <span class="calendar-date__day">
-                            {% now "D" %}
+                            {{ today|date:"D" }}
                         </span>
 
                         <strong class="calendar-date__number">
-                            {% now "j" %}
+                            {{ today|date:"j" }}
                         </strong>
                     </div>
                 </div>
