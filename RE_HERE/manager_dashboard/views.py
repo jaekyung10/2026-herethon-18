@@ -1,4 +1,4 @@
-import logging
+from collections import defaultdict
 from datetime import timedelta
 
 from django.contrib import messages
@@ -16,30 +16,153 @@ from counseling.models import (
 )
 from routines.models import EmotionTag, RoutineRecord
 
+def _get_activity_dates_by_user(start_date, end_date):
+    """
+    지정한 기간에 사용자가 활동한 날짜를 사용자별로 반환한다.
 
-logger = logging.getLogger(__name__)
+    활동 기준
+    - 완료된 루틴이 1개 이상 있는 날
+    - 감정 기록을 작성한 날
+
+    같은 날 루틴을 여러 개 완료하고 감정 기록도 작성해도
+    활동일은 1일로 계산한다.
+    """
+    activity_dates_by_user = defaultdict(set)
+
+    routine_activity_rows = (
+        RoutineRecord.objects
+        .filter(
+            is_completed=True,
+            date__range=(start_date, end_date),
+            routine__user__is_staff=False,
+            routine__user__is_active=True,
+        )
+        .values_list(
+            "routine__user_id",
+            "date",
+        )
+    )
+
+    emotion_activity_rows = (
+        EmotionTag.objects
+        .filter(
+            date__range=(start_date, end_date),
+            user__is_staff=False,
+            user__is_active=True,
+        )
+        .values_list(
+            "user_id",
+            "date",
+        )
+    )
+
+    for user_id, activity_date in routine_activity_rows:
+        activity_dates_by_user[user_id].add(
+            activity_date
+        )
+
+    for user_id, activity_date in emotion_activity_rows:
+        activity_dates_by_user[user_id].add(
+            activity_date
+        )
+
+    return activity_dates_by_user
 
 #관리자 대시보드 홈
+# 관리자 대시보드 홈
 @staff_member_required
 def dashboard_home(request):
+    """
+    관리자에게 즉시 확인이 필요한 운영 정보와
+    최근 서비스 참여 현황을 제공한다.
+    """
     User = get_user_model()
 
-    pending_report_count = CounselorReport.objects.filter(
-        status=CounselorReport.ReportStatus.PENDING,
-    ).count()
+    today = timezone.localdate()
 
-    resolved_report_count = CounselorReport.objects.filter(
-        status=CounselorReport.ReportStatus.RESOLVED,
-    ).count()
+    recent_7_days_start = (
+        today - timedelta(days=6)
+    )
 
-    hidden_counselor_count = Counselor.objects.filter(
-        is_active=False,
-    ).count()
+    recent_30_days_start = (
+        today - timedelta(days=29)
+    )
 
-    total_user_count = User.objects.filter(
-        is_staff=False,
-        is_active=True,
-    ).count()
+    # ------------------------------
+    # 1. 신고·상담사 운영 현황
+    # ------------------------------
+
+    pending_report_count = (
+        CounselorReport.objects
+        .filter(
+            status=(
+                CounselorReport
+                .ReportStatus
+                .PENDING
+            ),
+        )
+        .count()
+    )
+
+    hidden_counselor_count = (
+        Counselor.objects
+        .filter(is_active=False)
+        .count()
+    )
+
+    # ------------------------------
+    # 2. 최근 서비스 참여 현황
+    # ------------------------------
+
+    total_user_count = (
+        User.objects
+        .filter(
+            is_staff=False,
+            is_active=True,
+        )
+        .count()
+    )
+
+    recent_activity = (
+        _get_activity_dates_by_user(
+            recent_7_days_start,
+            today,
+        )
+    )
+
+    recent_active_user_count = len(
+        recent_activity
+    )
+
+    if total_user_count:
+        recent_active_user_rate = round(
+            recent_active_user_count
+            / total_user_count
+            * 100,
+            1,
+        )
+    else:
+        recent_active_user_rate = 0
+
+    completed_counseling_count_30d = (
+        CounselingReservation.objects
+        .filter(
+            status=(
+                CounselingReservation
+                .ReservationStatus
+                .COMPLETED
+            ),
+            start_at__date__range=(
+                recent_30_days_start,
+                today,
+            ),
+        )
+        .count()
+    )
+
+    # ------------------------------
+    # 3. 최근 신고
+    # ------------------------------
 
     recent_reports = (
         CounselorReport.objects
@@ -50,16 +173,29 @@ def dashboard_home(request):
         .order_by("-created_at")[:5]
     )
 
+    context = {
+        "pending_report_count": (
+            pending_report_count
+        ),
+        "hidden_counselor_count": (
+            hidden_counselor_count
+        ),
+        "recent_active_user_count": (
+            recent_active_user_count
+        ),
+        "recent_active_user_rate": (
+            recent_active_user_rate
+        ),
+        "completed_counseling_count_30d": (
+            completed_counseling_count_30d
+        ),
+        "recent_reports": recent_reports,
+    }
+
     return render(
         request,
         "manager_dashboard/home.html",
-        {
-            "pending_report_count": pending_report_count,
-            "resolved_report_count": resolved_report_count,
-            "hidden_counselor_count": hidden_counselor_count,
-            "total_user_count": total_user_count,
-            "recent_reports": recent_reports,
-        },
+        context,
     )
 
 #신고 목록
@@ -232,188 +368,373 @@ def statistics(request):
     """
     전체 사용자의 비식별 활동 통계를 제공한다.
 
-    통계 기준
-    - 일반 사용자: is_staff=False, is_active=True
-    - 상담 건수: 취소되지 않은 상담 신청
-    - 활동 참여: 완료된 RoutineRecord
-    - 반창고 발급: EmotionTag 1건을 반창고 1개로 계산
-    - 그래프: 최근 4개 달력 주의 반창고 발급 수
+    활동 기준
+    - 완료된 루틴이 있는 날
+    - 감정 기록을 작성한 날
+
+    주요 지표
+    - 최근 7일 활동 사용자
+    - 최근 7일 중 3일 이상 참여한 사용자
+    - 활동 사용자 1인당 평균 활동일
+    - 전주 활동 사용자의 이번 주 재참여율
+    - 최근 4주 활동 사용자 추이
+    - 최근 30일 상담 지원 현황
     """
     User = get_user_model()
     today = timezone.localdate()
 
     # -----------------------------------
-    # 1. 전체 누적 통계
+    # 1. 기간 설정
     # -----------------------------------
 
-    total_user_count = User.objects.filter(
-        is_staff=False,
-        is_active=True,
-    ).count()
+    recent_7_days_start = (
+        today - timedelta(days=6)
+    )
 
-    total_counseling_count = (
+    previous_7_days_end = (
+        recent_7_days_start
+        - timedelta(days=1)
+    )
+
+    previous_7_days_start = (
+        previous_7_days_end
+        - timedelta(days=6)
+    )
+
+    recent_30_days_start = (
+        today - timedelta(days=29)
+    )
+
+    # -----------------------------------
+    # 2. 최근 7일 핵심 지표
+    # -----------------------------------
+
+    total_user_count = (
+        User.objects
+        .filter(
+            is_staff=False,
+            is_active=True,
+        )
+        .count()
+    )
+
+    recent_activity = (
+        _get_activity_dates_by_user(
+            recent_7_days_start,
+            today,
+        )
+    )
+
+    previous_activity = (
+        _get_activity_dates_by_user(
+            previous_7_days_start,
+            previous_7_days_end,
+        )
+    )
+
+    recent_active_user_ids = set(
+        recent_activity.keys()
+    )
+
+    previous_active_user_ids = set(
+        previous_activity.keys()
+    )
+
+    recent_active_user_count = len(
+        recent_active_user_ids
+    )
+
+    # 최근 7일 중 3일 이상 활동
+    consistent_user_count = sum(
+        1
+        for activity_dates in recent_activity.values()
+        if len(activity_dates) >= 3
+    )
+
+    # 활동 사용자 1인당 평균 활동일
+    if recent_active_user_count:
+        total_activity_days = sum(
+            len(activity_dates)
+            for activity_dates
+            in recent_activity.values()
+        )
+
+        average_activity_days = round(
+            total_activity_days
+            / recent_active_user_count,
+            1,
+        )
+    else:
+        average_activity_days = 0
+
+    # 전체 사용자 중 최근 7일 활동 사용자 비율
+    if total_user_count:
+        active_user_rate = round(
+            recent_active_user_count
+            / total_user_count
+            * 100,
+            1,
+        )
+    else:
+        active_user_rate = 0
+
+    # 지난 7일 활동 사용자가
+    # 최근 7일에도 활동했는지 확인
+    retained_user_ids = (
+        recent_active_user_ids
+        & previous_active_user_ids
+    )
+
+    retained_user_count = len(
+        retained_user_ids
+    )
+
+    if previous_active_user_ids:
+        retention_rate = round(
+            retained_user_count
+            / len(previous_active_user_ids)
+            * 100,
+            1,
+        )
+    else:
+        retention_rate = None
+
+    # -----------------------------------
+    # 3. 최근 4주 활동 사용자 추이
+    # -----------------------------------
+
+    current_week_start = (
+        today - timedelta(
+            days=today.weekday(),
+        )
+    )
+
+    first_week_start = (
+        current_week_start
+        - timedelta(weeks=3)
+    )
+
+    weekly_labels = []
+    weekly_active_user_counts = []
+    weekly_consistent_user_counts = []
+
+    for week_index in range(4):
+        week_start = (
+            first_week_start
+            + timedelta(weeks=week_index)
+        )
+
+        week_end = (
+            week_start
+            + timedelta(days=6)
+        )
+
+        # 현재 주차는 미래 날짜가 포함되지 않도록 제한
+        actual_week_end = min(
+            week_end,
+            today,
+        )
+
+        weekly_activity = (
+            _get_activity_dates_by_user(
+                week_start,
+                actual_week_end,
+            )
+        )
+
+        active_count = len(
+            weekly_activity
+        )
+
+        consistent_count = sum(
+            1
+            for activity_dates
+            in weekly_activity.values()
+            if len(activity_dates) >= 3
+        )
+
+        weekly_labels.append(
+            f"{week_start:%m/%d}"
+            f"~{actual_week_end:%m/%d}"
+        )
+
+        weekly_active_user_counts.append(
+            active_count
+        )
+
+        weekly_consistent_user_counts.append(
+            consistent_count
+        )
+
+    four_week_activity = (
+        _get_activity_dates_by_user(
+            first_week_start,
+            today,
+        )
+    )
+
+    four_week_active_user_count = len(
+        four_week_activity
+    )
+
+    # 민감 서비스의 비식별 보호를 위해
+    # 최근 4주 활동 사용자가 5명 이상일 때만 표시
+    minimum_user_count = 5
+
+    show_activity_chart = (
+        four_week_active_user_count
+        >= minimum_user_count
+    )
+
+    # -----------------------------------
+    # 4. 최근 7일 활동일 분포
+    # -----------------------------------
+
+    one_day_user_count = sum(
+        1
+        for activity_dates in recent_activity.values()
+        if len(activity_dates) == 1
+    )
+
+    two_three_day_user_count = sum(
+        1
+        for activity_dates in recent_activity.values()
+        if 2 <= len(activity_dates) <= 3
+    )
+
+    four_plus_day_user_count = sum(
+        1
+        for activity_dates in recent_activity.values()
+        if len(activity_dates) >= 4
+    )
+
+    # -----------------------------------
+    # 5. 최근 30일 상담 지원 현황
+    # -----------------------------------
+
+    recent_counseling = (
         CounselingReservation.objects
-        .exclude(
+        .filter(
+            start_at__date__range=(
+                recent_30_days_start,
+                today,
+            ),
+        )
+    )
+
+    pending_counseling_count = (
+        recent_counseling
+        .filter(
+            status=(
+                CounselingReservation
+                .ReservationStatus
+                .PENDING
+            ),
+        )
+        .count()
+    )
+
+    confirmed_counseling_count = (
+        recent_counseling
+        .filter(
+            status=(
+                CounselingReservation
+                .ReservationStatus
+                .CONFIRMED
+            ),
+        )
+        .count()
+    )
+
+    completed_counseling_count = (
+        recent_counseling
+        .filter(
+            status=(
+                CounselingReservation
+                .ReservationStatus
+                .COMPLETED
+            ),
+        )
+        .count()
+    )
+
+    canceled_counseling_count = (
+        recent_counseling
+        .filter(
             status=(
                 CounselingReservation
                 .ReservationStatus
                 .CANCELED
-            )
+            ),
         )
         .count()
-    )
-
-    completed_routine_records = RoutineRecord.objects.filter(
-        is_completed=True,
-    )
-
-    # 완료된 루틴 체크 건수
-    total_activity_count = completed_routine_records.count()
-
-    # 루틴을 한 번 이상 완료한 고유 사용자 수
-    participating_user_count = (
-        completed_routine_records
-        .values("routine__user_id")
-        .distinct()
-        .count()
-    )
-
-    # EmotionTag 한 건당 반창고 한 개가 연결됨
-    total_bandage_count = EmotionTag.objects.count()
-
-    # -----------------------------------
-    # 2. 이번 달·지난달 반창고 통계
-    # -----------------------------------
-
-    current_month_start = today.replace(day=1)
-
-    previous_month_last_day = (
-        current_month_start - timedelta(days=1)
-    )
-
-    previous_month_start = (
-        previous_month_last_day.replace(day=1)
-    )
-
-    current_month_bandage_count = EmotionTag.objects.filter(
-        date__gte=current_month_start,
-        date__lte=today,
-    ).count()
-
-    previous_month_bandage_count = EmotionTag.objects.filter(
-        date__gte=previous_month_start,
-        date__lte=previous_month_last_day,
-    ).count()
-
-    # 일반적인 증감률:
-    # (이번 달 - 지난달) / 지난달 * 100
-    if previous_month_bandage_count == 0:
-        if current_month_bandage_count > 0:
-            change_rate = None
-            change_rate_abs = None
-            change_direction = "new"
-        else:
-            change_rate = 0
-            change_rate_abs = 0
-            change_direction = "same"
-    else:
-        change_rate = round(
-            (
-                current_month_bandage_count
-                - previous_month_bandage_count
-            )
-            / previous_month_bandage_count
-            * 100,
-            1,
-        )
-
-        change_rate_abs = abs(change_rate)
-
-        if change_rate > 0:
-            change_direction = "increase"
-        elif change_rate < 0:
-            change_direction = "decrease"
-        else:
-            change_direction = "same"
-
-    # -----------------------------------
-    # 3. 최근 4주 주차별 반창고 통계
-    # -----------------------------------
-
-    weekly_labels = []
-    weekly_counts = []
-    chart_error = False
-
-    try:
-        # 이번 주 월요일
-        current_week_start = (
-            today - timedelta(days=today.weekday())
-        )
-
-        # 이번 주를 포함해 총 4주
-        first_week_start = (
-            current_week_start - timedelta(weeks=3)
-        )
-
-        for week_index in range(4):
-            week_start = (
-                first_week_start
-                + timedelta(weeks=week_index)
-            )
-
-            week_end = week_start + timedelta(days=6)
-
-            count = EmotionTag.objects.filter(
-                date__gte=week_start,
-                date__lte=week_end,
-            ).count()
-
-            weekly_labels.append(
-                f"{week_start:%m/%d}~{week_end:%m/%d}"
-            )
-            weekly_counts.append(count)
-
-    except Exception:
-        # 요약 통계는 보여주되 그래프 영역만 숨김
-        logger.exception(
-            "관리자 통계 그래프 데이터를 계산하지 못했습니다."
-        )
-        chart_error = True
-        weekly_labels = []
-        weekly_counts = []
-
-    # 기획 명세에 따라 누적 반창고 20개 미만이면
-    # 그래프 대신 안내 문구 노출
-    minimum_bandage_count = 20
-
-    show_chart = (
-        not chart_error
-        and total_bandage_count >= minimum_bandage_count
     )
 
     context = {
+        # 핵심 지표
         "total_user_count": total_user_count,
-        "total_counseling_count": total_counseling_count,
-        "total_activity_count": total_activity_count,
-        "participating_user_count": participating_user_count,
-        "total_bandage_count": total_bandage_count,
-
-        "current_month_bandage_count": (
-            current_month_bandage_count
+        "recent_active_user_count": (
+            recent_active_user_count
         ),
-        "previous_month_bandage_count": (
-            previous_month_bandage_count
+        "consistent_user_count": (
+            consistent_user_count
         ),
+        "average_activity_days": (
+            average_activity_days
+        ),
+        "active_user_rate": active_user_rate,
 
-        "change_rate": change_rate,
-        "change_rate_abs": change_rate_abs,
-        "change_direction": change_direction,
+        # 재참여
+        "retained_user_count": (
+            retained_user_count
+        ),
+        "previous_active_user_count": (
+            len(previous_active_user_ids)
+        ),
+        "retention_rate": retention_rate,
 
+        # 최근 4주 추이
         "weekly_labels": weekly_labels,
-        "weekly_counts": weekly_counts,
-        "chart_error": chart_error,
-        "show_chart": show_chart,
-        "minimum_bandage_count": minimum_bandage_count,
+        "weekly_active_user_counts": (
+            weekly_active_user_counts
+        ),
+        "weekly_consistent_user_counts": (
+            weekly_consistent_user_counts
+        ),
+        "four_week_active_user_count": (
+            four_week_active_user_count
+        ),
+        "minimum_user_count": (
+            minimum_user_count
+        ),
+        "show_activity_chart": (
+            show_activity_chart
+        ),
+
+        # 활동일 분포
+        "one_day_user_count": (
+            one_day_user_count
+        ),
+        "two_three_day_user_count": (
+            two_three_day_user_count
+        ),
+        "four_plus_day_user_count": (
+            four_plus_day_user_count
+        ),
+
+        # 상담 지원
+        "pending_counseling_count": (
+            pending_counseling_count
+        ),
+        "confirmed_counseling_count": (
+            confirmed_counseling_count
+        ),
+        "completed_counseling_count": (
+            completed_counseling_count
+        ),
+        "canceled_counseling_count": (
+            canceled_counseling_count
+        ),
     }
 
     return render(

@@ -1,35 +1,36 @@
 {% extends "manager_dashboard/base.html" %}
 
 {% block title %}
-  전체 사용자 활동 통계
+  사용자 활동 통계
 {% endblock %}
 
 {% block content %}
   <style>
     .statistics-header {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .statistics-header h2 {
-      margin-bottom: 8px;
+      margin: 0 0 8px;
     }
 
     .statistics-header p {
       margin: 0;
       color: #666666;
+      line-height: 1.6;
     }
 
     .statistics-grid {
       display: grid;
       grid-template-columns:
-        repeat(auto-fit, minmax(180px, 1fr));
+        repeat(auto-fit, minmax(190px, 1fr));
       gap: 16px;
       margin-bottom: 28px;
     }
 
     .statistics-card {
       box-sizing: border-box;
-      min-height: 140px;
+      min-height: 150px;
       padding: 22px;
       border-radius: 14px;
       background-color: #ffffff;
@@ -46,7 +47,6 @@
 
     .statistics-card-value {
       margin: 0;
-      color: #222222;
       font-size: 30px;
       font-weight: bold;
     }
@@ -68,64 +68,27 @@
     }
 
     .statistics-section h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
+      margin: 0 0 8px;
     }
 
-    .statistics-section-description {
-      margin-top: 0;
-      margin-bottom: 24px;
+    .section-description {
+      margin: 0 0 24px;
       color: #777777;
       font-size: 14px;
-    }
-
-    .comparison-wrapper {
-      display: grid;
-      grid-template-columns:
-        repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .comparison-item {
-      padding: 18px;
-      border-radius: 10px;
-      background-color: #f6f7f9;
-    }
-
-    .comparison-label {
-      display: block;
-      margin-bottom: 8px;
-      color: #777777;
-      font-size: 14px;
-    }
-
-    .comparison-value {
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    .change-message {
-      padding: 18px;
-      border-radius: 10px;
-      margin: 0;
-      background-color: #f1f3f5;
-      font-size: 17px;
-      font-weight: bold;
       line-height: 1.6;
     }
 
-    .change-message.increase {
-      background-color: #edf8f0;
-    }
-
-    .change-message.decrease {
-      background-color: #fff2f1;
+    .insight-message {
+      padding: 18px;
+      border-radius: 10px;
+      margin: 20px 0 0;
+      background-color: #edf7f0;
+      line-height: 1.6;
+      font-weight: bold;
     }
 
     .chart-wrapper {
       position: relative;
-      width: 100%;
       min-height: 360px;
     }
 
@@ -134,230 +97,283 @@
       min-height: 260px;
       align-items: center;
       justify-content: center;
-      box-sizing: border-box;
       padding: 30px;
       border-radius: 12px;
-      background-color: #f7f7f7;
+      background-color: #f5f6f7;
       text-align: center;
-    }
-
-    .chart-empty p {
-      max-width: 480px;
-      margin: 0;
-      color: #555555;
-      font-size: 17px;
+      color: #666666;
       line-height: 1.7;
     }
 
+    .distribution-grid,
+    .counseling-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .distribution-card,
+    .counseling-card {
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f6f7f8;
+    }
+
+    .distribution-card span,
+    .counseling-card span {
+      display: block;
+      margin-bottom: 10px;
+      color: #777777;
+      font-size: 14px;
+    }
+
+    .distribution-card strong,
+    .counseling-card strong {
+      font-size: 24px;
+    }
+
     .privacy-notice {
-      margin-top: 18px;
+      margin: 18px 0 0;
       color: #888888;
       font-size: 13px;
       line-height: 1.6;
     }
 
-    @media (max-width: 720px) {
-      .statistics-grid {
-        grid-template-columns: 1fr 1fr;
+    .interpretation-notice {
+      padding: 18px;
+      border-radius: 12px;
+      background-color: #fff8e8;
+      color: #5d5136;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 560px) {
+      .statistics-grid,
+      .distribution-grid,
+      .counseling-grid {
+        grid-template-columns: 1fr;
       }
 
       .statistics-section {
         padding: 20px;
       }
     }
-
-    @media (max-width: 480px) {
-      .statistics-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .comparison-wrapper {
-        grid-template-columns: 1fr;
-      }
-    }
   </style>
 
   <header class="statistics-header">
-    <h2>전체 사용자 활동 통계</h2>
+    <h2>사용자 활동 통계</h2>
 
     <p>
-      개인을 식별할 수 없는 전체 누적 데이터와
-      최근 반창고 발급 추이를 확인합니다.
+      개인을 식별하지 않고, 사용자가 일상 회복 활동을
+      시작하고 꾸준히 이어가는지를 확인합니다.
     </p>
   </header>
 
-  <!-- 전체 누적 통계 -->
+  <!-- 핵심 참여 지표 -->
   <section class="statistics-grid">
     <article class="statistics-card">
       <h3 class="statistics-card-title">
-        전체 사용자
+        최근 7일 활동 사용자
       </h3>
 
       <p class="statistics-card-value">
-        {{ total_user_count }}명
+        {{ recent_active_user_count }}명
       </p>
 
       <p class="statistics-card-description">
-        관리자 계정을 제외한 활성 사용자 수입니다.
+        전체 활성 사용자 {{ total_user_count }}명 중
+        {{ active_user_rate|floatformat:1 }}%가
+        루틴 또는 감정 기록에 참여했습니다.
       </p>
     </article>
 
     <article class="statistics-card">
       <h3 class="statistics-card-title">
-        누적 상담 신청
+        꾸준한 참여 사용자
       </h3>
 
       <p class="statistics-card-value">
-        {{ total_counseling_count }}건
+        {{ consistent_user_count }}명
       </p>
 
       <p class="statistics-card-description">
-        취소된 신청을 제외한 전체 상담 신청 수입니다.
+        최근 7일 동안 3일 이상
+        회복 활동을 이어간 사용자입니다.
       </p>
     </article>
 
     <article class="statistics-card">
       <h3 class="statistics-card-title">
-        누적 활동 참여
+        평균 활동 일수
       </h3>
 
       <p class="statistics-card-value">
-        {{ total_activity_count }}회
+        {{ average_activity_days|floatformat:1 }}일
       </p>
 
       <p class="statistics-card-description">
-        사용자가 완료한 전체 루틴 기록 수입니다.
+        최근 활동 사용자 한 명이
+        평균적으로 참여한 날짜 수입니다.
       </p>
     </article>
 
     <article class="statistics-card">
       <h3 class="statistics-card-title">
-        활동 참여 사용자
+        주간 참여 유지율
       </h3>
 
       <p class="statistics-card-value">
-        {{ participating_user_count }}명
+        {% if retention_rate is None %}
+          산정 전
+        {% else %}
+          {{ retention_rate|floatformat:1 }}%
+        {% endif %}
       </p>
 
       <p class="statistics-card-description">
-        루틴을 한 번 이상 완료한 사용자 수입니다.
-      </p>
-    </article>
-
-    <article class="statistics-card">
-      <h3 class="statistics-card-title">
-        누적 반창고
-      </h3>
-
-      <p class="statistics-card-value">
-        {{ total_bandage_count }}개
-      </p>
-
-      <p class="statistics-card-description">
-        사용자에게 발급된 전체 반창고 수입니다.
+        지난 7일 활동 사용자가
+        최근 7일에도 다시 참여한 비율입니다.
       </p>
     </article>
   </section>
 
-  <!-- 월간 비교 -->
+  <!-- 재참여 해석 -->
   <section class="statistics-section">
-    <h3>월간 반창고 발급 비교</h3>
+    <h3>활동 지속 현황</h3>
 
-    <p class="statistics-section-description">
-      이번 달과 지난달의 반창고 발급 수를 비교합니다.
-    </p>
-
-    <div class="comparison-wrapper">
-      <div class="comparison-item">
-        <span class="comparison-label">
-          지난달 발급 수
-        </span>
-
-        <strong class="comparison-value">
-          {{ previous_month_bandage_count }}개
-        </strong>
-      </div>
-
-      <div class="comparison-item">
-        <span class="comparison-label">
-          이번 달 발급 수
-        </span>
-
-        <strong class="comparison-value">
-          {{ current_month_bandage_count }}개
-        </strong>
-      </div>
-    </div>
-
-    {% if change_direction == "increase" %}
-      <p class="change-message increase">
-        이번 달 반창고 발급 활동이 지난달보다
-        {{ change_rate_abs|floatformat:1 }}% 증가했어요.
+    {% if retention_rate is None %}
+      <p class="insight-message">
+        이전 기간의 활동 사용자가 없어
+        아직 주간 참여 유지율을 계산할 수 없습니다.
       </p>
-
-    {% elif change_direction == "decrease" %}
-      <p class="change-message decrease">
-        이번 달 반창고 발급 활동이 지난달보다
-        {{ change_rate_abs|floatformat:1 }}% 감소했어요.
-      </p>
-
-    {% elif change_direction == "new" %}
-      <p class="change-message increase">
-        지난달에는 발급 내역이 없었고,
-        이번 달부터 반창고 발급 활동이 시작되었어요.
-      </p>
-
     {% else %}
-      <p class="change-message">
-        이번 달 반창고 발급 활동은
-        지난달과 동일한 수준이에요.
+      <p class="insight-message">
+        지난 7일 활동 사용자
+        {{ previous_active_user_count }}명 중
+        {{ retained_user_count }}명이
+        최근 7일에도 일상 회복 활동을 이어갔습니다.
       </p>
     {% endif %}
   </section>
 
-  <!-- 최근 4주 그래프 -->
+  <!-- 최근 4주 사용자 추이 -->
   <section class="statistics-section">
-    <h3>최근 4주 반창고 발급 추이</h3>
+    <h3>최근 4주 일상 회복 활동 참여 추이</h3>
 
-    <p class="statistics-section-description">
-      주차별 반창고 발급 수의 변화를 확인합니다.
+    <p class="section-description">
+      주차별 전체 활동 사용자와 3일 이상 꾸준히
+      참여한 사용자의 변화를 확인합니다.
     </p>
 
-    {% if chart_error %}
-      <div class="chart-empty">
-        <p>
-          그래프 데이터를 불러오지 못했습니다.<br>
-          위의 누적 통계는 정상적으로 확인할 수 있습니다.
-        </p>
-      </div>
-
-    {% elif show_chart %}
+    {% if show_activity_chart %}
       <div class="chart-wrapper">
-        <canvas id="bandage-chart"></canvas>
+        <canvas id="activity-user-chart"></canvas>
       </div>
 
       {{ weekly_labels|json_script:"weekly-labels-data" }}
-      {{ weekly_counts|json_script:"weekly-counts-data" }}
 
+      {{ weekly_active_user_counts|json_script:"weekly-active-users-data" }}
+
+      {{ weekly_consistent_user_counts|json_script:"weekly-consistent-users-data" }}
     {% else %}
       <div class="chart-empty">
         <p>
-          많은 분들이 함께 루틴을 쌓으며
-          회복 활동을 이어가고 있습니다.<br>
+          최근 4주 활동 사용자가
+          {{ minimum_user_count }}명 미만이므로
+          세부 추이를 표시하지 않습니다.<br>
+
           충분한 활동 데이터가 모이면
-          주차별 추이를 확인할 수 있어요.
+          주차별 참여 변화를 확인할 수 있습니다.
         </p>
       </div>
     {% endif %}
 
     <p class="privacy-notice">
-      비식별 통계를 위해 누적 반창고 발급 수가
-      {{ minimum_bandage_count }}개 미만인 경우에는
-      세부 그래프를 표시하지 않습니다.
+      민감한 서비스 특성을 고려해 최근 4주 활동 사용자가
+      {{ minimum_user_count }}명 이상일 때만
+      세부 그래프를 표시합니다.
     </p>
   </section>
 
-  {% if show_chart %}
+  <!-- 활동 일수 분포 -->
+  <section class="statistics-section">
+    <h3>최근 7일 활동 일수 분포</h3>
+
+    <p class="section-description">
+      활동 횟수가 아닌, 사용자가 서로 다른 날짜에
+      얼마나 꾸준히 참여했는지를 보여줍니다.
+    </p>
+
+    <div class="distribution-grid">
+      <article class="distribution-card">
+        <span>1일 참여</span>
+        <strong>{{ one_day_user_count }}명</strong>
+      </article>
+
+      <article class="distribution-card">
+        <span>2~3일 참여</span>
+        <strong>
+          {{ two_three_day_user_count }}명
+        </strong>
+      </article>
+
+      <article class="distribution-card">
+        <span>4일 이상 참여</span>
+        <strong>
+          {{ four_plus_day_user_count }}명
+        </strong>
+      </article>
+    </div>
+  </section>
+
+  <!-- 상담 지원 연결 현황 -->
+  <section class="statistics-section">
+    <h3>최근 30일 상담 지원 현황</h3>
+
+    <p class="section-description">
+      상담 신청이 확정과 완료 단계까지
+      실제로 연결되고 있는지를 확인합니다.
+    </p>
+
+    <div class="counseling-grid">
+      <article class="counseling-card">
+        <span>신청 완료</span>
+        <strong>
+          {{ pending_counseling_count }}건
+        </strong>
+      </article>
+
+      <article class="counseling-card">
+        <span>상담 확정</span>
+        <strong>
+          {{ confirmed_counseling_count }}건
+        </strong>
+      </article>
+
+      <article class="counseling-card">
+        <span>상담 완료</span>
+        <strong>
+          {{ completed_counseling_count }}건
+        </strong>
+      </article>
+
+      <article class="counseling-card">
+        <span>취소</span>
+        <strong>
+          {{ canceled_counseling_count }}건
+        </strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="interpretation-notice">
+    이 통계는 사용자의 서비스 참여와 활동 지속성을
+    나타냅니다. 루틴이나 감정 기록 참여만으로 개인의
+    심리적 회복 정도를 직접 판단하지 않습니다.
+  </section>
+
+  {% if show_activity_chart %}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
@@ -367,14 +383,21 @@
           .textContent
       );
 
-      const weeklyCounts = JSON.parse(
+      const weeklyActiveUsers = JSON.parse(
         document
-          .getElementById("weekly-counts-data")
+          .getElementById("weekly-active-users-data")
           .textContent
       );
 
-      const chartCanvas =
-        document.getElementById("bandage-chart");
+      const weeklyConsistentUsers = JSON.parse(
+        document
+          .getElementById("weekly-consistent-users-data")
+          .textContent
+      );
+
+      const chartCanvas = document.getElementById(
+        "activity-user-chart"
+      );
 
       if (chartCanvas) {
         new Chart(chartCanvas, {
@@ -385,13 +408,24 @@
 
             datasets: [
               {
-                label: "반창고 발급 수",
-                data: weeklyCounts,
+                label: "전체 활동 사용자",
+                data: weeklyActiveUsers,
+                borderColor: "#3d8060",
+                backgroundColor:
+                  "rgba(61, 128, 96, 0.12)",
                 borderWidth: 3,
                 pointRadius: 5,
-                pointHoverRadius: 7,
-                tension: 0.3,
-                fill: false
+                tension: 0.3
+              },
+              {
+                label: "3일 이상 참여 사용자",
+                data: weeklyConsistentUsers,
+                borderColor: "#d08a38",
+                backgroundColor:
+                  "rgba(208, 138, 56, 0.12)",
+                borderWidth: 3,
+                pointRadius: 5,
+                tension: 0.3
               }
             ]
           },
@@ -402,20 +436,7 @@
 
             plugins: {
               legend: {
-                display: true,
                 position: "top"
-              },
-
-              tooltip: {
-                callbacks: {
-                  label: function(context) {
-                    return (
-                      "반창고 "
-                      + context.parsed.y
-                      + "개"
-                    );
-                  }
-                }
               }
             },
 
@@ -429,7 +450,7 @@
 
                 title: {
                   display: true,
-                  text: "발급 수"
+                  text: "사용자 수"
                 }
               },
 
