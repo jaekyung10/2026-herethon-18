@@ -221,13 +221,48 @@ a {
 /* =========================
    활동 신청 목록
 ========================= */
-
 .application-list {
+  position: relative;
+
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
+
+  padding-left: 5px;
 }
 
+/* 카드 뒤 세로선 */
+.application-list::before {
+  content: "";
+
+  position: absolute;
+  top: 46px;
+  bottom: -20px;
+  left: 50px;
+
+  width: 3px;
+
+  background-color: #333333;
+
+  z-index: -1;
+}
+
+/* 세로선 끝의 원 */
+.application-list::after {
+  content: "";
+
+  position: absolute;
+  left: 46px;
+  bottom: -20px;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+  background-color: #333333;
+
+  z-index: 0;
+}
 .application-card {
   width: 100%;
   padding: 18px 17px 16px;
@@ -245,12 +280,26 @@ a {
   gap: 12px;
 }
 
-.application-title-area {
-  flex: 1;
+.application-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
   min-width: 0;
 }
 
+.application-icon {
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
 .application-title {
+  margin: 0;
+  min-width: 0;
+
   overflow: hidden;
 
   color: #111111;
@@ -262,6 +311,12 @@ a {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+.application-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
 
 .application-category {
   display: inline-flex;

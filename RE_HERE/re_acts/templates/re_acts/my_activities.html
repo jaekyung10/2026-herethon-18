@@ -37,7 +37,9 @@
       </a>
 
       <div class="header-title-area">
-        <h1 class="page-title">지난 활동 기록</h1>
+        <h1 class="page-title">
+          지난 활동 기록
+        </h1>
 
         <p class="today-date">
           {% now "d. M Y" %}
@@ -66,87 +68,104 @@
         </section>
       {% endif %}
 
-      <!-- 활동 신청 내역 -->
-      <section class="application-list">
 
-        {% for application in applications %}
+      <!-- 활동 기록이 있는 경우 -->
+      {% if applications %}
 
-          <article class="application-card">
+        <section class="application-list">
 
-            <div class="application-card-header">
+          {% for application in applications %}
 
-              <div class="application-title-area">
+            <article class="application-card">
 
-                <h3 class="application-title">
-                  {{ application.activity.title }}
-                </h3>
+              <div class="application-card-header">
 
-                <span class="application-category">
-                  {{ application.activity.get_category_display }}
+                <div class="application-title-area">
+
+                  <div class="application-title-row">
+                    <img
+                      src="{% static 're_acts/assets/File.png' %}"
+                      alt=""
+                      class="application-icon"
+                    >
+
+                    <h3 class="application-title">
+                      {{ application.activity.title }} 
+                    </h3>
+                  </div>
+
+                  <span class="application-category">
+                    {{ application.activity.get_category_display }}
+                  </span>
+
+                </div>
+
+                <span class="application-status">
+                  {{ application.get_status_display }}
                 </span>
 
               </div>
 
-              <span class="application-status">
-                {{ application.get_status_display }}
-              </span>
 
-            </div>
+              <div class="application-info">
 
-            <div class="application-info">
+                <div class="application-info-row">
+                  <span class="info-label">
+                    희망 활동 날짜
+                  </span>
 
-              <div class="application-info-row">
-                <span class="info-label">
-                  희망 활동 날짜
-                </span>
+                  <span class="info-value">
+                    {{ application.preferred_date|date:"Y.m.d" }}
+                  </span>
+                </div>
 
-                <span class="info-value">
-                  {{ application.preferred_date|date:"Y.m.d" }}
-                </span>
+                <div class="application-info-row">
+                  <span class="info-label">
+                    신청자
+                  </span>
+
+                  <span class="info-value">
+                    {{ application.name }}
+                  </span>
+                </div>
+
+                <div class="application-info-row">
+                  <span class="info-label">
+                    신청일
+                  </span>
+
+                  <span class="info-value">
+                    {{ application.created_at|date:"Y.m.d H:i" }}
+                  </span>
+                </div>
+
               </div>
 
-              <div class="application-info-row">
-                <span class="info-label">
-                  신청자
-                </span>
 
-                <span class="info-value">
-                  {{ application.name }}
-                </span>
-              </div>
+              <a
+                href="{% url 're_acts:activity_detail' application.activity.id %}"
+                class="detail-link"
+              >
+                공고 다시 보기
+                <span class="detail-arrow">›</span>
+              </a>
 
-              <div class="application-info-row">
-                <span class="info-label">
-                  신청일
-                </span>
+            </article>
 
-                <span class="info-value">
-                  {{ application.created_at|date:"Y.m.d H:i" }}
-                </span>
-              </div>
+          {% endfor %}
 
-            </div>
+        </section>
 
-            <a
-              href="{% url 're_acts:activity_detail' application.activity.id %}"
-              class="detail-link"
-            >
-              공고 다시 보기
-              <span class="detail-arrow">›</span>
-            </a>
 
-          </article>
+      <!-- 활동 기록이 없는 경우 -->
+      {% else %}
 
-        {% empty %}
+        <div class="empty">
+          아직 참여한 활동이 없어요.<br />
+          돌아가서 참여하고 싶은 활동을 찾아보세요.
+        </div>
 
-          <div class="empty">
-            아직 참여한 활동이 없어요.<br />
-            돌아가서 참여하고 싶은 활동을 찾아보세요.
-          </div>
-
-        {% endfor %}
-
-      </section>
+      {% endif %}
 
     </main>
 
