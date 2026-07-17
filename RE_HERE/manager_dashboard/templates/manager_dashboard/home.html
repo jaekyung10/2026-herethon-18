@@ -5,84 +5,270 @@
 {% endblock %}
 
 {% block content %}
-  <h2>관리자 대시보드</h2>
-
-  <div
-    style="
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+  <style>
+    .dashboard-header {
       margin-bottom: 28px;
-    "
-  >
-    <div class="card">
-      <h3>처리 대기 신고</h3>
-      <strong>{{ pending_report_count }}건</strong>
+    }
+
+    .dashboard-header h2 {
+      margin: 0 0 8px;
+    }
+
+    .dashboard-header p {
+      margin: 0;
+      color: #666666;
+      line-height: 1.6;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .dashboard-card {
+      display: block;
+      box-sizing: border-box;
+      min-height: 150px;
+      padding: 22px;
+      border-radius: 14px;
+      background-color: #ffffff;
+      color: #222222;
+      text-decoration: none;
+      box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.09);
+    }
+
+    .dashboard-card-title {
+      margin: 0 0 18px;
+      color: #555555;
+      font-size: 15px;
+    }
+
+    .dashboard-card-value {
+      margin: 0;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .dashboard-card-description {
+      margin: 12px 0 0;
+      color: #888888;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .dashboard-card.warning {
+      border-left: 5px solid #d35400;
+    }
+
+    .dashboard-card.service {
+      border-left: 5px solid #3d8060;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h3 {
+      margin: 0;
+    }
+
+    .section-link {
+      color: #333333;
+      font-size: 14px;
+    }
+
+    .status-public {
+      color: #27764a;
+      font-weight: bold;
+    }
+
+    .status-hidden {
+      color: #a43c31;
+      font-weight: bold;
+    }
+
+    @media (max-width: 720px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <header class="dashboard-header">
+    <h2>관리자 대시보드</h2>
+
+    <p>
+      상담사 신고 처리 현황과 최근 사용자의
+      일상 회복 활동 참여 상태를 확인합니다.
+    </p>
+  </header>
+
+  <section class="dashboard-grid">
+    <a
+      href="{% url 'manager_dashboard:report_list' %}?status=pending"
+      class="dashboard-card warning"
+    >
+      <h3 class="dashboard-card-title">
+        처리 대기 신고
+      </h3>
+
+      <p class="dashboard-card-value">
+        {{ pending_report_count }}건
+      </p>
+
+      <p class="dashboard-card-description">
+        관리자의 확인과 조치가 필요한 신고입니다.
+      </p>
+    </a>
+
+    <a
+      href="{% url 'manager_dashboard:report_list' %}"
+      class="dashboard-card"
+    >
+      <h3 class="dashboard-card-title">
+        비공개 상담사
+      </h3>
+
+      <p class="dashboard-card-value">
+        {{ hidden_counselor_count }}명
+      </p>
+
+      <p class="dashboard-card-description">
+        신고 조치 등에 따라 현재 노출되지 않는
+        상담사 프로필입니다.
+      </p>
+    </a>
+
+    <a
+      href="{% url 'manager_dashboard:statistics' %}"
+      class="dashboard-card service"
+    >
+      <h3 class="dashboard-card-title">
+        최근 7일 활동 사용자
+      </h3>
+
+      <p class="dashboard-card-value">
+        {{ recent_active_user_count }}명
+      </p>
+
+      <p class="dashboard-card-description">
+        전체 활성 사용자의
+        {{ recent_active_user_rate|floatformat:1 }}%가
+        최근 7일 동안 루틴 또는 감정 기록에
+        참여했습니다.
+      </p>
+    </a>
+
+    <a
+      href="{% url 'manager_dashboard:statistics' %}"
+      class="dashboard-card service"
+    >
+      <h3 class="dashboard-card-title">
+        최근 30일 상담 완료
+      </h3>
+
+      <p class="dashboard-card-value">
+        {{ completed_counseling_count_30d }}건
+      </p>
+
+      <p class="dashboard-card-description">
+        최근 30일 동안 실제 완료 상태로
+        연결된 상담 수입니다.
+      </p>
+    </a>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <h3>최근 접수된 신고</h3>
+
+      <a
+        href="{% url 'manager_dashboard:report_list' %}"
+        class="section-link"
+      >
+        전체 신고 보기
+      </a>
     </div>
 
-    <div class="card">
-      <h3>조치 완료 신고</h3>
-      <strong>{{ resolved_report_count }}건</strong>
-    </div>
-
-    <div class="card">
-      <h3>비공개 상담사</h3>
-      <strong>{{ hidden_counselor_count }}명</strong>
-    </div>
-
-    <div class="card">
-      <h3>전체 사용자</h3>
-      <strong>{{ total_user_count }}명</strong>
-    </div>
-  </div>
-
-  <h3>최근 접수된 신고</h3>
-
-  <table>
-    <thead>
-      <tr>
-        <th>상담사</th>
-        <th>신고자</th>
-        <th>사유</th>
-        <th>상태</th>
-        <th>접수일</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      {% for report in recent_reports %}
+    <table>
+      <thead>
         <tr>
-          <td>
-            <a
-              href="{% url 'manager_dashboard:report_detail' report.id %}"
-            >
-              {{ report.counselor.name }}
-            </a>
-          </td>
-
-          <td>
-            {{ report.reporter|default:"탈퇴한 사용자" }}
-          </td>
-
-          <td>
-            {{ report.get_reason_display }}
-          </td>
-
-          <td>
-            {{ report.get_status_display }}
-          </td>
-
-          <td>
-            {{ report.created_at|date:"Y-m-d H:i" }}
-          </td>
+          <th>상담사</th>
+          <th>신고자</th>
+          <th>신고 사유</th>
+          <th>프로필 상태</th>
+          <th>처리 상태</th>
+          <th>접수일</th>
         </tr>
-      {% empty %}
-        <tr>
-          <td colspan="5">
-            접수된 신고가 없습니다.
-          </td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+
+      <tbody>
+        {% for report in recent_reports %}
+          <tr>
+            <td>
+              <a
+                href="{% url 'manager_dashboard:report_detail' report.id %}"
+              >
+                {{ report.counselor.name }}
+              </a>
+            </td>
+
+            <td>
+              {{ report.reporter|default:"탈퇴한 사용자" }}
+            </td>
+
+            <td>
+              {{ report.get_reason_display }}
+            </td>
+
+            <td>
+              {% if report.counselor.is_active %}
+                <span class="status-public">
+                  공개
+                </span>
+              {% else %}
+                <span class="status-hidden">
+                  비공개
+                </span>
+              {% endif %}
+            </td>
+
+            <td>
+              {{ report.get_status_display }}
+            </td>
+
+            <td>
+              {{ report.created_at|date:"Y-m-d H:i" }}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6">
+              접수된 신고가 없습니다.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
 {% endblock %}
