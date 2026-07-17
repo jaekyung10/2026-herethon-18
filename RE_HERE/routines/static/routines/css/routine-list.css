@@ -1,31 +1,53 @@
 :root {
-    --routine-list-bg: #F6F4F0;
-    --routine-list-dark: #2F2F2F;
-    --routine-list-orange: #F26239;
+    --routine-bg: #f6f4f0;
+    --routine-dark: #2f2f2f;
+    --routine-orange: #f26239;
+    --routine-gray: #9f9f9f;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     margin: 0;
-    background-color: #3D3D3D;
+    background-color: #3d3d3d;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    border: 0;
 }
 
 .routine-list-page {
+    position: relative;
     width: 390px;
     min-height: 845px;
     margin: 0 auto;
-    background-color: var(--routine-list-bg);
+    overflow-x: hidden;
+    background-color: var(--routine-bg);
 }
+
+
+/* ==============================
+   헤더
+============================== */
 
 .routine-list-header {
     position: relative;
-    width: 392px;
+    width: 100%;
     height: 120px;
-    margin-left: -1px;
-    background-color: var(--routine-list-bg);
+    background-color: var(--routine-bg);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
@@ -50,27 +72,66 @@ body {
 .routine-list-header__date {
     position: absolute;
     top: 31px;
-    left: 127px;
-    width: 136px;
+    left: 50%;
+    width: 150px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    transform: translateX(-50%);
 }
 
 .routine-list-header__day {
     font-size: 20px;
-    font-weight: 600;
-    line-height: 31px;
+    font-weight: 700;
+    line-height: 28px;
+    text-align: center;
 }
 
 .routine-list-header__full-date {
     font-size: 12px;
-    line-height: 25px;
+    font-weight: 400;
+    line-height: 21px;
+    text-align: center;
 }
 
+
+/* ==============================
+   콘텐츠
+============================== */
+
 .routine-list-content {
-    padding: 25px 22px 50px;
+    width: 100%;
+    padding: 25px 22px 110px;
 }
+
+
+/* ==============================
+   기본 화면 상단
+============================== */
+
+.routine-list-mood {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+
+.routine-list-mood__icon {
+    font-size: 20px;
+}
+
+.routine-list-mood__text {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+}
+
+
+/* ==============================
+   수정 화면 상단
+============================== */
 
 .routine-list-edit-title {
     width: 100%;
@@ -84,14 +145,20 @@ body {
 }
 
 .routine-list-edit-title__icon {
-    font-size: 28px;
+    display: inline-flex;
+    font-size: 27px;
     line-height: 1;
     transform: rotate(-12deg);
 }
 
+
+/* ==============================
+   TO DO LIST 제목
+============================== */
+
 .routine-list-title {
     width: 100%;
-    min-height: 52px;
+    min-height: 48px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -99,15 +166,16 @@ body {
 }
 
 .routine-list-title__left {
+    height: 31px;
     display: flex;
     align-items: center;
-    height: 31px;
 }
 
 .routine-list-title__check {
     width: 18px;
     margin-right: 8px;
     font-size: 25px;
+    line-height: 25px;
 }
 
 .routine-list-title h1 {
@@ -117,8 +185,27 @@ body {
     line-height: 31px;
 }
 
+.routine-list-title__setting {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.routine-list-title__setting-image {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   새 루틴 추가
+============================== */
+
 .routine-list-add {
-    width: 58px;
+    width: 62px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -131,7 +218,7 @@ body {
     width: 27px;
     height: 27px;
     border-radius: 4px;
-    background-color: var(--routine-list-dark);
+    background-color: var(--routine-dark);
 }
 
 .routine-list-add__plus::before,
@@ -140,7 +227,7 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     transform: translate(-50%, -50%);
 }
 
@@ -157,8 +244,14 @@ body {
 .routine-list-add__label {
     margin-top: 3px;
     font-size: 7px;
+    line-height: 10px;
     white-space: nowrap;
 }
+
+
+/* ==============================
+   모든 카드 공통
+============================== */
 
 .routine-card {
     position: relative;
@@ -166,25 +259,10 @@ body {
     height: 121px;
     margin-bottom: 10px;
     overflow: hidden;
-    border: 1px solid var(--routine-list-dark);
+    border: 1px solid var(--routine-dark);
     border-radius: 15px;
     background-color: transparent;
     color: #000000;
-}
-
-.routine-card--dark {
-    border-color: var(--routine-list-dark);
-    background-color: var(--routine-list-dark);
-    color: #F6F4F0;
-}
-
-.routine-card__edit-link {
-    width: 100%;
-    height: 100%;
-    display: block;
-    padding: 17px 120px 17px 19px;
-    color: inherit;
-    text-decoration: none;
 }
 
 .routine-card__time {
@@ -197,7 +275,7 @@ body {
 }
 
 .routine-card__name {
-    margin: 19px 0 0;
+    margin: 0;
     overflow: hidden;
     font-size: 15px;
     font-weight: 600;
@@ -207,13 +285,163 @@ body {
     white-space: nowrap;
 }
 
-.routine-card__delete-link {
+
+/* ==============================
+   1페이지: 기본 조회·완료 화면
+============================== */
+
+.routine-card--view .routine-card__content {
+    position: relative;
+    width: calc(100% - 115px);
+    height: 100%;
+}
+
+.routine-card--view .routine-card__time {
+    position: absolute;
+    top: 13px;
+    left: 19px;
+    width: 210px;
+}
+
+.routine-card--view .routine-card__name {
+    position: absolute;
+    top: 54px;
+    left: 19px;
+    width: 220px;
+}
+
+.routine-card--view .routine-card__actions {
+    position: absolute;
+    top: 88px;
+    left: 19px;
+    color: inherit;
+    font-size: 10px;
+    line-height: 18px;
+    text-decoration: none;
+}
+
+.routine-card--view .routine-card__toggle-form {
     position: absolute;
     top: 22px;
     right: 20px;
     width: 80px;
     height: 80px;
+    margin: 0;
+}
+
+.routine-card--view .routine-card__circle {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
     border-radius: 50%;
+    background-color: var(--routine-dark);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.routine-card--selected {
+    border-color: var(--routine-orange);
+    background-color: var(--routine-orange);
+}
+
+.routine-card--selected .routine-card__circle {
+    background-color: var(--routine-dark);
+}
+
+.routine-card--completed {
+    border-color: #8d8d8d;
+    opacity: 0.47;
+}
+
+.routine-card--completed .routine-card__circle {
+    background-color: #7f7f7f;
+}
+
+
+/* ==============================
+   완료된 활동 제목
+============================== */
+
+.routine-list-completed-title {
+    width: 100%;
+    height: 31px;
+    display: flex;
+    align-items: center;
+    margin-top: 29px;
+    margin-bottom: 11px;
+}
+
+.routine-list-completed-title__icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 7px;
+    object-fit: contain;
+}
+
+.routine-list-completed-title h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 31px;
+}
+
+
+/* ==============================
+   2페이지: 수정·삭제 관리 화면
+============================== */
+
+.routine-card--manage .routine-card__edit-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    padding: 17px 120px 17px 19px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.routine-card--manage .routine-card__time {
+    position: static;
+    width: auto;
+}
+
+.routine-card--manage .routine-card__name {
+    position: static;
+    width: auto;
+    margin-top: 19px;
+}
+
+.routine-card--dark {
+    border-color: var(--routine-dark);
+    background-color: var(--routine-dark);
+    color: var(--routine-bg);
+}
+
+.routine-card--completed-manage {
+    opacity: 0.65;
+}
+
+
+/* ==============================
+   관리 화면 X 버튼
+============================== */
+
+.routine-card__select-delete {
+    position: absolute;
+    z-index: 5;
+    top: 22px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
 }
 
 .routine-card__delete-circle {
@@ -222,11 +450,11 @@ body {
     height: 100%;
     display: block;
     border-radius: 50%;
-    background-color: var(--routine-list-dark);
+    background-color: var(--routine-dark);
 }
 
 .routine-card--dark .routine-card__delete-circle {
-    background-color: #F6F4F0;
+    background-color: var(--routine-bg);
 }
 
 .routine-card__delete-line {
@@ -236,11 +464,11 @@ body {
     width: 29px;
     height: 2px;
     border-radius: 2px;
-    background-color: #F6F4F0;
+    background-color: var(--routine-bg);
 }
 
 .routine-card--dark .routine-card__delete-line {
-    background-color: var(--routine-list-dark);
+    background-color: var(--routine-dark);
 }
 
 .routine-card__delete-line--first {
@@ -251,6 +479,32 @@ body {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
+.routine-card__delete-form {
+    display: none;
+}
+
+
+/* X 선택 후 카드 */
+
+.routine-card--delete-selected {
+    border-color: var(--routine-dark);
+    background-color: var(--routine-dark);
+    color: var(--routine-bg);
+}
+
+.routine-card--delete-selected .routine-card__delete-circle {
+    background-color: var(--routine-bg);
+}
+
+.routine-card--delete-selected .routine-card__delete-line {
+    background-color: var(--routine-dark);
+}
+
+
+/* ==============================
+   수정 화면 구분선
+============================== */
+
 .routine-list-divider {
     width: 100%;
     height: 2px;
@@ -258,112 +512,24 @@ body {
     background-color: #000000;
 }
 
-.routine-list-completed-title {
-    display: flex;
-    align-items: center;
-    margin-bottom: 11px;
-}
 
-.routine-list-completed-title__icon {
-    width: 22px;
-    height: 22px;
-    margin-right: 7px;
-}
-
-.routine-list-completed-title h2 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.routine-card--completed {
-    opacity: 0.55;
-}
-
-.routine-list-empty {
-    padding: 30px 10px;
-    color: #777777;
-    font-size: 14px;
-    text-align: center;
-}
-
-.routine-list-empty__link {
-    display: inline-block;
-    margin-top: 10px;
-    color: var(--routine-list-orange);
-    font-weight: 600;
-}
-
-@media (max-width: 389px) {
-    .routine-list-page {
-        width: 100%;
-    }
-
-    .routine-list-header {
-        width: calc(100% + 2px);
-    }
-}
-
-.routine-card__select-delete {
-    position: absolute;
-    top: 22px;
-    right: 20px;
-
-    width: 80px;
-    height: 80px;
-
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-
-    background-color: transparent;
-    cursor: pointer;
-}
-
-.routine-card__delete-form {
-    display: none;
-}
-
-
-/* X를 한 번 눌러 선택된 카드 */
-
-.routine-card--delete-selected {
-    border-color: #2F2F2F;
-    background-color: #2F2F2F;
-    color: #F6F4F0;
-}
-
-.routine-card--delete-selected .routine-card__delete-circle {
-    background-color: #F6F4F0;
-}
-
-.routine-card--delete-selected .routine-card__delete-line {
-    background-color: #2F2F2F;
-}
-
-
-/* 하단 삭제 바 */
+/* ==============================
+   하단 삭제 바
+============================== */
 
 .routine-delete-dock {
     position: fixed;
     z-index: 100;
-
     left: 50%;
     bottom: 0;
-
     width: min(390px, 100%);
     height: 82px;
-
     display: none;
     align-items: center;
     justify-content: center;
-
     border-radius: 30px 30px 0 0;
-
-    background-color: #2F2F2F;
-
+    background-color: var(--routine-dark);
     transform: translateX(-50%);
-
     box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.2);
 }
 
@@ -374,14 +540,10 @@ body {
 .routine-delete-dock__button {
     width: 54px;
     height: 54px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 0;
-    border: 0;
-
     background-color: transparent;
     cursor: pointer;
 }
@@ -389,29 +551,56 @@ body {
 .routine-delete-dock__icon {
     width: 54px;
     height: 54px;
-
-    display: block;
     object-fit: contain;
 }
 
 .routine-delete-dock__close {
     position: absolute;
-
     top: 8px;
     right: 24px;
-
     width: 30px;
     height: 30px;
-
     padding: 0;
-    border: 0;
-
     background-color: transparent;
-    color: #FFFFFF;
-
+    color: #ffffff;
     font-size: 30px;
     font-weight: 300;
     line-height: 30px;
-
     cursor: pointer;
+}
+
+
+/* ==============================
+   빈 목록
+============================== */
+
+.routine-list-empty {
+    width: 100%;
+    padding: 30px 10px;
+    color: #777777;
+    font-size: 14px;
+    text-align: center;
+}
+
+.routine-list-empty__link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--routine-orange);
+    font-weight: 600;
+}
+
+
+/* ==============================
+   반응형
+============================== */
+
+@media (max-width: 389px) {
+    .routine-list-page {
+        width: 100%;
+    }
+
+    .routine-list-content {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
 }

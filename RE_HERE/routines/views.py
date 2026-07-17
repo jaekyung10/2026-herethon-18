@@ -38,9 +38,10 @@ def routine_list(request):
             todo_routines.append(routine)
 
     context = {
-        "today": today,
-        "todo_routines": todo_routines,
-        "completed_routines": completed_routines,
+    "today": today,
+    "todo_routines": todo_routines,
+    "completed_routines": completed_routines,
+    "is_edit_mode": request.GET.get("mode") == "edit",
     }
 
     return render(request, "routines/routine_list.html", context,)
