@@ -1,16 +1,28 @@
+/* =========================
+   기본 설정
+========================= */
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html,
 body {
     width: 100%;
-    min-height: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 body {
-    margin: 0;
+    display: flex;
+    justify-content: center;
+
     background-color: #3D3D3D;
+    color: #111111;
+
+    font-family: Pretendard, Arial, sans-serif;
 }
 
 button,
@@ -18,22 +30,21 @@ input {
     font: inherit;
 }
 
-.routine-form-page {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px 10px;
-}
+/* =========================
+   전체 화면
+========================= */
 
-.routine-form-modal {
+.routine-form-page {
     position: relative;
-    width: min(100%, 390px);
-    min-height: 532px;
-    padding: 18px 20px 16px;
+
+    width: 390px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
     overflow: hidden;
-    border-radius: 30px;
+
     background: linear-gradient(
         180deg,
         #F6F4F0 0%,
@@ -41,38 +52,98 @@ input {
     );
 }
 
+/* =========================
+   폼 전체 영역
+========================= */
+
+.routine-form-modal {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 20px 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border-radius: 0;
+
+    background: linear-gradient(
+        180deg,
+        #F6F4F0 0%,
+        #EEE8E0 100%
+    );
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.routine-form-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================
+   헤더
+========================= */
+
 .routine-form-header {
+    flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    width: 100%;
 }
 
 .routine-form-header h1 {
     margin: 0;
+
     font-size: 24px;
     font-weight: 700;
     line-height: 31px;
 }
 
 .routine-form-close {
+    flex-shrink: 0;
+
     width: 30px;
     height: 30px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    border: none;
+    background-color: transparent;
 }
 
 .routine-form-close__image {
+    display: block;
+
     width: 24px;
     height: 24px;
+
+    object-fit: contain;
 }
 
 .routine-form-divider {
+    flex-shrink: 0;
+
     width: 100%;
     height: 1px;
     margin-top: 10px;
+
     background-color: #2F2F2F;
 }
+
+/* =========================
+   폼
+========================= */
 
 .routine-form {
     width: 100%;
@@ -86,13 +157,16 @@ input {
 
 .routine-form-label {
     display: block;
+
     margin-bottom: 7px;
+
     font-size: 14px;
     font-weight: 600;
 }
 
 .routine-form-times {
     width: 100%;
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -111,25 +185,37 @@ input {
 
 .routine-form input:focus {
     border: 2px solid #F26239;
+    outline: none;
 }
+
+/* =========================
+   미리보기
+========================= */
 
 .routine-form-preview {
     min-height: 94px;
+
     display: flex;
     align-items: center;
+
     margin-top: 15px;
     padding: 17px 20px;
+
     border-radius: 15px;
     background-color: #DF6B45;
 }
 
 .routine-form-preview__icon {
+    flex-shrink: 0;
+
     margin-right: 16px;
+
     font-size: 24px;
 }
 
 .routine-form-preview__content {
     min-width: 0;
+
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -137,8 +223,10 @@ input {
 
 .routine-form-preview__title {
     overflow: hidden;
+
     font-size: 14px;
     font-weight: 600;
+
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -147,42 +235,78 @@ input {
     font-size: 12px;
 }
 
+/* =========================
+   등록 버튼
+========================= */
+
 .routine-form-submit {
     width: 100%;
     height: 40px;
     margin-top: 70px;
+
     border: 0;
     border-radius: 8px;
+
     background-color: #2F2F2F;
     color: #FFFFFF;
+
     cursor: pointer;
+}
+
+.routine-form-submit:active {
+    background-color: #1F1F1F;
 }
 
 .routine-form-field-error,
 .routine-form-message--error {
     color: #D63625;
+
     font-size: 12px;
 }
 
-
-/* 삭제 */
+/* =========================
+   삭제 화면
+========================= */
 
 .routine-delete-modal {
-    min-height: 532px;
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 20px 16px;
+
+    overflow: hidden;
+
+    border-radius: 0;
+
+    background: linear-gradient(
+        180deg,
+        #F6F4F0 0%,
+        #EEE8E0 100%
+    );
 }
 
 .routine-delete-content {
     padding-top: 35px;
+
     text-align: center;
 }
 
 .routine-delete-icon {
     width: 68px;
     height: 68px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin: 0 auto 18px;
+
     border-radius: 50%;
     background-color: rgba(242, 98, 57, 0.15);
 }
@@ -190,38 +314,49 @@ input {
 .routine-delete-icon__image {
     width: 32px;
     height: 32px;
+
     object-fit: contain;
 }
 
 .routine-delete-question {
     margin: 0;
+
     font-size: 21px;
     font-weight: 700;
 }
 
 .routine-delete-description {
     margin: 7px 0 24px;
+
     color: #777777;
+
     font-size: 13px;
 }
 
 .routine-delete-preview {
     display: flex;
     align-items: center;
+
     min-height: 92px;
     padding: 16px 20px;
+
     border-radius: 15px;
     background-color: #DF6B45;
+
     text-align: left;
 }
 
 .routine-delete-preview__icon {
+    flex-shrink: 0;
+
     margin-right: 16px;
+
     font-size: 24px;
 }
 
 .routine-delete-preview__content {
     min-width: 0;
+
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -229,8 +364,10 @@ input {
 
 .routine-delete-preview__title {
     overflow: hidden;
+
     font-size: 14px;
     font-weight: 600;
+
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -239,8 +376,13 @@ input {
     font-size: 12px;
 }
 
+/* =========================
+   삭제 버튼 영역
+========================= */
+
 .routine-delete-form {
     position: absolute;
+
     right: 20px;
     bottom: 16px;
     left: 20px;
@@ -254,23 +396,47 @@ input {
 .routine-delete-cancel,
 .routine-delete-submit {
     flex: 1;
+
     height: 42px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: 8px;
+
     font-size: 13px;
     font-weight: 600;
+
+    text-decoration: none;
 }
 
 .routine-delete-cancel {
     border: 1px solid #2F2F2F;
+
+    background-color: transparent;
     color: #2F2F2F;
 }
 
 .routine-delete-submit {
     border: 0;
+
     background-color: #F26239;
     color: #FFFFFF;
+
     cursor: pointer;
+}
+
+.routine-delete-submit:active {
+    background-color: #D94F29;
+}
+
+/* =========================
+   작은 화면 대응
+========================= */
+
+@media (max-width: 390px) {
+    .routine-form-page {
+        width: 100%;
+    }
 }

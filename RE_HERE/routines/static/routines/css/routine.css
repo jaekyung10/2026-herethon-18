@@ -6,16 +6,39 @@
     --routine-guide: rgba(0, 0, 0, 0.3);
 }
 
+/* ========================================
+   기본 설정
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+
     margin: 0;
+
     background-color: #3D3D3D;
 }
+
+/* ========================================
+   전체 화면
+======================================== */
 
 .routine-page {
     position: relative;
 
-    width: 100%;
-    min-height: 100%;
+    width: 390px;
+    height: 100vh;
 
     margin: 0 auto;
 
@@ -23,7 +46,6 @@ body {
 
     background-color: var(--routine-bg);
 }
-
 
 /* ========================================
    배경 컬러 블러
@@ -53,7 +75,6 @@ body {
     opacity: 1;
 }
 
-
 /* 왼쪽 위 노란색 */
 .routine-glow--yellow-top {
     top: 29px;
@@ -78,6 +99,7 @@ body {
     height: 312px;
 
     background-color: rgba(242, 98, 57, 0.72);
+
     filter: blur(80px);
 }
 
@@ -90,9 +112,9 @@ body {
     height: 205px;
 
     background-color: rgba(255, 213, 61, 0.75);
+
     filter: blur(80px);
 }
-
 
 /* ========================================
    헤더
@@ -176,13 +198,13 @@ body {
 }
 
 .routine-home-button__icon {
+    display: block;
+
     width: 25px;
     height: 25px;
 
     object-fit: contain;
-    display: block;
 }
-
 
 /* ========================================
    시계 전체
@@ -196,7 +218,7 @@ body {
     z-index: 5;
 
     width: 390px;
-    height: 845px;
+    height: 100%;
 
     overflow: hidden;
 
@@ -225,10 +247,9 @@ body {
     cursor: grabbing;
 }
 
-.routine-clock__wheel>* {
+.routine-clock__wheel > * {
     pointer-events: none;
 }
-
 
 /* ========================================
    시계 원
@@ -272,7 +293,6 @@ body {
     background-color: rgba(255, 255, 255, 0.65);
 }
 
-
 /* ========================================
    활동 원호
 ======================================== */
@@ -280,17 +300,22 @@ body {
 .routine-arcs {
     position: absolute;
     z-index: 6;
+
     top: 0;
     left: 0;
+
     width: 595px;
     height: 595px;
+
     overflow: visible;
 }
 
 .routine-arc-svg {
     fill: none;
+
     stroke-width: 55;
     stroke-linecap: round;
+
     transform-origin: 297.5px 297.5px;
 }
 
@@ -305,7 +330,6 @@ body {
 .routine-arc-svg--completed {
     stroke: #2F2F2F;
 }
-
 
 /* ========================================
    가이드 선 및 숫자
@@ -323,9 +347,7 @@ body {
 
     background-color: var(--routine-guide);
 
-    transform:
-        rotate(calc(var(--index) * 30deg));
-
+    transform: rotate(calc(var(--index) * 30deg));
     transform-origin: 50% 297.5px;
 }
 
@@ -340,6 +362,8 @@ body {
     align-items: center;
     justify-content: center;
 
+    color: #000000;
+
     font-family: Pretendard, sans-serif;
     font-size: 24px;
     font-weight: 600;
@@ -347,11 +371,8 @@ body {
     letter-spacing: -0.32px;
     text-align: center;
 
-    color: #000000;
-
     will-change: transform;
 }
-
 
 /* ========================================
    바늘과 시간
@@ -386,7 +407,6 @@ body {
     height: 15px;
 
     border-radius: 50%;
-
     background-color: var(--routine-dark);
 
     pointer-events: none;
@@ -406,17 +426,16 @@ body {
     align-items: center;
     justify-content: center;
 
+    color: #000000;
+
     font-family: Pretendard, sans-serif;
     font-size: 24px;
     font-weight: 400;
     line-height: 38px;
     letter-spacing: -0.32px;
 
-    color: #000000;
-
     pointer-events: none;
 }
-
 
 /* ========================================
    DONE / TODO
@@ -433,18 +452,17 @@ body {
     align-items: center;
     justify-content: center;
 
+    color: #6D6D6D;
+
     font-family: Inter, Pretendard, sans-serif;
     font-size: 10px;
     font-weight: 400;
     line-height: 18px;
     letter-spacing: -0.32px;
 
-    color: #6D6D6D;
-
     pointer-events: none;
 }
 
-/* 완료 원호 바로 아래 */
 .routine-state-text--done {
     top: 455px;
     left: 238px;
@@ -452,14 +470,12 @@ body {
     transform: rotate(9deg);
 }
 
-/* 바깥쪽 원 하단 */
 .routine-state-text--todo {
     top: 510px;
     left: 205px;
 
     transform: rotate(12deg);
 }
-
 
 /* ========================================
    우측 메뉴
@@ -493,14 +509,13 @@ body {
 }
 
 .routine-menu__image {
+    display: block;
+
     width: 30px;
     height: 30px;
 
-    display: block;
-
     object-fit: contain;
 }
-
 
 /* ========================================
    하단 상태 바
@@ -510,8 +525,8 @@ body {
     position: absolute;
     z-index: 40;
 
-    top: 766px;
     left: 15px;
+    bottom: 9px;
 
     width: 360px;
     height: 70px;
@@ -537,19 +552,18 @@ body {
 .routine-status__item {
     position: relative;
 
-    width: 48px;
-    height: 48px;
-
     flex-shrink: 0;
 
+    width: 48px;
+    height: 48px;
     padding: 0;
+
     border: 0;
     border-radius: 50%;
 
     background-color: #FFFFFF;
 }
 
-/* 첫 번째 완료 활동 */
 .routine-status__item--done {
     width: 48px;
     height: 48px;
@@ -559,22 +573,24 @@ body {
     background-color: #2F2F2F;
 }
 
-/* 흰색이 일부 잘린 파이 형태 */
 .routine-status__item--done-first {
     background:
-        conic-gradient(from 45deg,
+        conic-gradient(
+            from 45deg,
             #FFFFFF 0deg 45deg,
-            #2F2F2F 45deg 360deg);
+            #2F2F2F 45deg 360deg
+        );
 }
 
 .routine-status__item--done-second {
     background:
-        conic-gradient(from 79deg,
+        conic-gradient(
+            from 79deg,
             #FFFFFF 0deg 30deg,
-            #2F2F2F 30deg 360deg);
+            #2F2F2F 30deg 360deg
+        );
 }
 
-/* 현재 선택된 루틴 */
 .routine-status__item--current {
     width: 69px;
     height: 69px;
@@ -584,13 +600,11 @@ body {
     justify-content: center;
 
     border-radius: 15px;
-
     background-color: #2F2F2F;
 
     cursor: pointer;
 }
 
-/* 56% 진행률 원 */
 .routine-status__current-circle {
     position: relative;
     z-index: 2;
@@ -607,20 +621,22 @@ body {
     border-radius: 50%;
 
     background:
-        conic-gradient(from 290deg,
-            #FFFFFF 0% 44%,
-            #F26239 44% 100%);
+        conic-gradient(
+            from 290deg,
+            #F26239 0 calc(var(--achievement-rate) * 1%),
+            #FFFFFF calc(var(--achievement-rate) * 1%) 100%
+        );
 }
 
 .routine-status__percent {
     position: relative;
     z-index: 3;
 
+    color: #000000;
+
     font-size: 16px;
     font-weight: 800;
     line-height: 1;
-
-    color: #000000;
 }
 
 .routine-status__pointer {
@@ -633,46 +649,22 @@ body {
     height: 25px;
 
     border-radius: 2px;
-
     background-color: #2F2F2F;
 
-    transform:
-        translateX(-50%) rotate(45deg);
-}
-
-@media (max-width: 389px) {
-    .routine-page {
-        width: 100%;
-    }
+    transform: translateX(-50%) rotate(45deg);
 }
 
 .routine-status__item--history {
     background:
-        conic-gradient(from 290deg,
+        conic-gradient(
+            from 290deg,
             #2F2F2F 0 calc(var(--achievement-rate) * 1%),
-            #FFFFFF calc(var(--achievement-rate) * 1%) 100%);
+            #FFFFFF calc(var(--achievement-rate) * 1%) 100%
+        );
 }
 
 .routine-status__item--future {
     background-color: #FFFFFF;
-}
-
-.routine-status__current-circle {
-    position: relative;
-    z-index: 2;
-    width: 48px;
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background:
-        conic-gradient(from 290deg,
-            #F26239 0 calc(var(--achievement-rate) * 1%),
-            #FFFFFF calc(var(--achievement-rate) * 1%) 100%);
 }
 
 /* ========================================
@@ -684,14 +676,31 @@ body {
 }
 
 .routine-arc-icon-bg {
-    fill: #2f2f2f;
+    fill: #2F2F2F;
 }
 
 .routine-arc-icon-bg--completed {
-    fill: #f6f4f0;
+    fill: #F6F4F0;
 }
 
 .routine-arc-icon-text {
     font-size: 14px;
+
     pointer-events: none;
+}
+
+/* ========================================
+   작은 화면 대응
+======================================== */
+
+@media (max-width: 390px) {
+    .routine-page {
+        width: 100%;
+        height: 100vh;
+    }
+
+    .routine-clock {
+        width: 100%;
+        height: 100%;
+    }
 }
