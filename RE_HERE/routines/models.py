@@ -10,6 +10,7 @@ MIND_TYPE_CHOICES = [
     ("sun", "햇살빛"),
 ]
 
+
 class RoutineTemplate(models.Model):
     """
     마음 유형(mind_type)별 기본(고정) 루틴.
@@ -42,6 +43,7 @@ class RoutineTemplate(models.Model):
         default=True,
         verbose_name="사용 여부",
     )
+
 
     class Meta:
         ordering = ["mind_type", "order"]

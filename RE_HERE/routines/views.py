@@ -508,6 +508,7 @@ def weekly_bandage_collection(request):
         "week_end": previous_week_end,
         "emotion_tags": emotion_tags,
         "bandage_count": emotion_tags.count(),
+        "collected_date": previous_week_end,
     }
 
     return render(

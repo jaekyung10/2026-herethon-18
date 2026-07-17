@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.utils import timezone
 from django.http import JsonResponse
+from datetime import timedelta
 
 from collections import Counter
 from .forms import SignUpForm, LoginForm
@@ -14,6 +15,7 @@ from counseling.models import CounselorFavorite
 from re_acts.models import ReActFavorite
 from routines.models import Routine, RoutineTemplate
 from routines.services import get_today
+
 
 
 def index(request):
@@ -283,13 +285,18 @@ def routine_setup(request):
         # 이미 루틴이 생성된 적 없다면, 유형별 기본 루틴을 그대로 복사해서 만들어준다
         if not Routine.objects.filter(user=user).exists():
             for index, template in enumerate(templates):
-                Routine.objects.create(
-                    user=user,
-                    title=template.title,
-                    start_time=template.start_time,
-                    order=index,
-                    end_time=template.end_time
+                routine = Routine.objects.create(
+                user=user,
+                title=template.title,
+                start_time=template.start_time,
+                end_time=template.end_time,
+                order=index,
+            )
+
+                Routine.objects.filter(id=routine.id).update(
+                    created_at=timezone.now() - timedelta(days=10)
                 )
+                
 
         request.session.pop("onboarding_user_id", None)
         return redirect("accounts:index")
