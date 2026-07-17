@@ -94,6 +94,10 @@
             {% endif %}
         </div>
 
+        <a href="{% url 'routines:weekly_bandage_collection' %}" class="collection-button" aria-label="반창고 보관함으로 이동">
+            <img src="{% static 'routines/emotion/assets/img/archive_fill.svg' %}">
+        </a>
+
         <!-- 하단 네비게이션 (기존 emotion.html 동일) -->
         <nav class="bottom-navigation" aria-label="주요 메뉴">
             <a href="{% url 'routines:emotion_tagging' %}" class="nav-item active">
