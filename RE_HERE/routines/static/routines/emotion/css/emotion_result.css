@@ -90,3 +90,36 @@
     background: radial-gradient(circle 120px at 50% 35%, #D1EDFF 0%, #D1EDFF 10%, #F9F4EF 100%);
     animation: fade-in 0.3s ease;
 }
+
+/* =====================================================
+   반창고 수집함 버튼
+   네비게이션 우측 상단, 하단 네비 바로 위에 떠 있는 원형 버튼
+   ===================================================== */
+.collection-button {
+    position: fixed;
+    right: 16px;
+    bottom: 80px; 
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.collection-button img {
+    width: 52px;
+    height: 52px;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background-color: var(--color-orange);
+    object-fit: contain;
+}
+
+.collection-button .collect-label {
+    font-size: 6px;
+    font-weight: 700;
+    color: var(--ink-900);
+    white-space: nowrap;
+}
