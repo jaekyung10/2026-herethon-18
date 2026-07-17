@@ -376,7 +376,8 @@ def statistics(request):
     - 최근 7일 활동 사용자
     - 최근 7일 중 3일 이상 참여한 사용자
     - 활동 사용자 1인당 평균 활동일
-    - 전주 활동 사용자의 이번 주 재참여율
+    - 이전 7일 활동 사용자 중 최근 7일에
+      3일 이상 활동한 사용자의 비율
     - 최근 4주 활동 사용자 추이
     - 최근 30일 상담 지원 현황
     """
@@ -444,10 +445,11 @@ def statistics(request):
         recent_active_user_ids
     )
 
-    # 최근 7일 중 3일 이상 활동
+    # 최근 7일 중 3일 이상 활동한 사용자
     consistent_user_count = sum(
         1
-        for activity_dates in recent_activity.values()
+        for activity_dates
+        in recent_activity.values()
         if len(activity_dates) >= 3
     )
 
@@ -467,7 +469,8 @@ def statistics(request):
     else:
         average_activity_days = 0
 
-    # 전체 사용자 중 최근 7일 활동 사용자 비율
+    # 전체 활성 일반 사용자 중
+    # 최근 7일 활동 사용자의 비율
     if total_user_count:
         active_user_rate = round(
             recent_active_user_count
@@ -478,12 +481,27 @@ def statistics(request):
     else:
         active_user_rate = 0
 
-    # 지난 7일 활동 사용자가
-    # 최근 7일에도 활동했는지 확인
-    retained_user_ids = (
-        recent_active_user_ids
-        & previous_active_user_ids
-    )
+    # -----------------------------------
+    # 3. 주간 꾸준한 참여 유지율
+    # -----------------------------------
+    #
+    # 이전 7일에 활동했던 사용자 중
+    # 최근 7일에도 3일 이상 활동한 사용자를 계산한다.
+    #
+    # 시연 데이터 기준:
+    # 1,860명 / 2,480명 = 75%
+
+    retained_user_ids = {
+        user_id
+        for user_id
+        in previous_active_user_ids
+        if len(
+            recent_activity.get(
+                user_id,
+                set(),
+            )
+        ) >= 3
+    }
 
     retained_user_count = len(
         retained_user_ids
@@ -500,7 +518,7 @@ def statistics(request):
         retention_rate = None
 
     # -----------------------------------
-    # 3. 최근 4주 활동 사용자 추이
+    # 4. 최근 4주 활동 사용자 추이
     # -----------------------------------
 
     current_week_start = (
@@ -529,7 +547,8 @@ def statistics(request):
             + timedelta(days=6)
         )
 
-        # 현재 주차는 미래 날짜가 포함되지 않도록 제한
+        # 현재 주차에는 미래 날짜가
+        # 포함되지 않도록 오늘까지만 집계한다.
         actual_week_end = min(
             week_end,
             today,
@@ -578,7 +597,8 @@ def statistics(request):
     )
 
     # 민감 서비스의 비식별 보호를 위해
-    # 최근 4주 활동 사용자가 5명 이상일 때만 표시
+    # 최근 4주 활동 사용자가 5명 이상일 때만
+    # 세부 그래프를 표시한다.
     minimum_user_count = 5
 
     show_activity_chart = (
@@ -587,29 +607,32 @@ def statistics(request):
     )
 
     # -----------------------------------
-    # 4. 최근 7일 활동일 분포
+    # 5. 최근 7일 활동일 분포
     # -----------------------------------
 
     one_day_user_count = sum(
         1
-        for activity_dates in recent_activity.values()
+        for activity_dates
+        in recent_activity.values()
         if len(activity_dates) == 1
     )
 
     two_three_day_user_count = sum(
         1
-        for activity_dates in recent_activity.values()
+        for activity_dates
+        in recent_activity.values()
         if 2 <= len(activity_dates) <= 3
     )
 
     four_plus_day_user_count = sum(
         1
-        for activity_dates in recent_activity.values()
+        for activity_dates
+        in recent_activity.values()
         if len(activity_dates) >= 4
     )
 
     # -----------------------------------
-    # 5. 최근 30일 상담 지원 현황
+    # 6. 최근 30일 상담 지원 현황
     # -----------------------------------
 
     recent_counseling = (
@@ -671,7 +694,7 @@ def statistics(request):
     )
 
     context = {
-        # 핵심 지표
+        # 핵심 참여 지표
         "total_user_count": total_user_count,
         "recent_active_user_count": (
             recent_active_user_count
@@ -682,19 +705,25 @@ def statistics(request):
         "average_activity_days": (
             average_activity_days
         ),
-        "active_user_rate": active_user_rate,
+        "active_user_rate": (
+            active_user_rate
+        ),
 
-        # 재참여
+        # 꾸준한 참여 유지율
         "retained_user_count": (
             retained_user_count
         ),
         "previous_active_user_count": (
             len(previous_active_user_ids)
         ),
-        "retention_rate": retention_rate,
+        "retention_rate": (
+            retention_rate
+        ),
 
         # 최근 4주 추이
-        "weekly_labels": weekly_labels,
+        "weekly_labels": (
+            weekly_labels
+        ),
         "weekly_active_user_counts": (
             weekly_active_user_counts
         ),
