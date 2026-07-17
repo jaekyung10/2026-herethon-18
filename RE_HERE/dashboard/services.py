@@ -2,6 +2,7 @@ import calendar
 from datetime import timedelta
 
 from django.utils import timezone
+from routines.services import get_today
 
 from routines.models import EmotionTag, Routine, RoutineRecord
 from routines.services import (
@@ -461,7 +462,7 @@ def get_dashboard_context(user):
     홈 대시보드 화면에 필요한 데이터를 한 번에 구성한다.
     """
 
-    today = timezone.localdate()
+    today = get_today()
 
     today_summary = get_today_routine_summary(
         user,

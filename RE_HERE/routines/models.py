@@ -182,6 +182,18 @@ class Bandage(models.Model):
         verbose_name="사용 여부",
     )
 
+    is_weekly_special = models.BooleanField(
+    default=False,
+    verbose_name="주간 특별 반창고 여부",
+    )
+    weekly_trigger_emotion = models.ForeignKey(
+        Emotion,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="weekly_special_bandages",
+        verbose_name="트리거 감정 (이 감정이 이번 주 1위면 이 반창고로 대체)",
+    )
     def __str__(self):
         return self.name
 
