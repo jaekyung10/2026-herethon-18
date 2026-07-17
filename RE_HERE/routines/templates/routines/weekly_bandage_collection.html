@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="{% static 'routines/emotion/css/bandage_collection.css' %}">
+    <title>반창고 모음</title>
+</head>
+<body>
+    <div class="main-container">
+
+        <header class="page-header">
+            <button type="button" class="back-button" id="backBtn" aria-label="뒤로가기">
+            <img src="{% static 'accounts/assets/img/back.svg' %}" alt="" width="20" height="20">
+            </button>
+
+            <div class="page-heading">
+                <p class="page-title">반창고 모음</p>
+                <p class="page-date">{{ collected_date }}</p>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- views.weekly_bandage_collection의 emotion_tags를 그대로 반복.
+                 수집한 반창고가 하나 늘면 카드도 한 칸 늘어납니다. -->
+            <ul class="band-grid">
+                {% for tag in emotion_tags %}
+                <li class="band-card band-card--{% cycle 'c1' 'c2' 'c3' 'c4' 'c5' 'c6' 'c7' 'c8' %}">
+                    <button type="button" class="band-star" aria-label="{{ tag.bandage.name }} 별표" aria-pressed="false">
+                        <img class="band-star-icon"
+                             src="{% static 'routines/emotion/assets/img/Star.svg' %}"
+                             data-outline-src="{% static 'routines/emotion/assets/img/Star.svg' %}"
+                             data-fill-src="{% static 'routines/emotion/assets/img/Star_fill.svg' %}"
+                             alt="" width="20" height="20">
+                    </button>
+
+                    {% if tag.bandage.image %}
+                    <img class="band-img" src="{{ tag.bandage.image.url }}" alt="{{ tag.bandage.name }}">
+                    {% else %}
+                    <span class="band-img"></span>
+                    {% endif %}
+
+                    <p class="band-name">{{ tag.bandage.name }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <!-- 시안대로 모양만 구현한 페이지네이션 (동작 없음) -->
+            <div class="pagination" aria-hidden="true">
+                <span class="page-dot is-active"></span>
+                <span class="page-dot"></span>
+                <span class="page-dot"></span>
+                <span class="page-dot"></span>
+                <span class="page-dot"></span>
+            </div>
+        </main>
+    </div>
+
+    <script src="{% static 'routines/emotion/js/bandage_collection.js' %}"></script>
+</body>
+</html>
