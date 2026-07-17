@@ -11,7 +11,8 @@
 html,
 body {
   width: 100%;
-  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -20,6 +21,7 @@ body {
 
   background-color: #444444;
   color: #111111;
+
   font-family: Pretendard, Arial, sans-serif;
 }
 
@@ -36,12 +38,15 @@ button {
 
 .sr-only {
   position: absolute;
+
   width: 1px;
   height: 1px;
   padding: 0;
   margin: -1px;
+
   overflow: hidden;
   white-space: nowrap;
+
   border: 0;
   clip: rect(0, 0, 0, 0);
 }
@@ -53,8 +58,12 @@ button {
 .app-container {
   position: relative;
 
-  width: 393px;
-  height: 852px;
+  width: 390px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
   overflow: hidden;
 
   background-color: #eee8e0;
@@ -66,6 +75,8 @@ button {
 
 .reservation-header {
   position: relative;
+
+  flex-shrink: 0;
 
   width: 100%;
   height: 111px;
@@ -93,18 +104,21 @@ button {
 }
 
 .back-icon {
+  display: block;
+
   width: 24px;
   height: 24px;
+
   object-fit: contain;
 }
 
-/* 상담 제목과 날짜를 아래로 이동 */
 .header-title-area {
   position: absolute;
   top: 32px;
   left: 50%;
 
   text-align: center;
+
   transform: translateX(-50%);
 }
 
@@ -112,6 +126,8 @@ button {
   font-size: 18px;
   font-weight: 700;
   line-height: 22px;
+
+  white-space: nowrap;
 }
 
 .today-date {
@@ -120,6 +136,8 @@ button {
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
+
+  white-space: nowrap;
 }
 
 /* =========================
@@ -128,6 +146,8 @@ button {
 
 .reservation-guide {
   position: relative;
+
+  flex-shrink: 0;
 
   display: flex;
   align-items: center;
@@ -144,7 +164,6 @@ button {
   isolation: isolate;
 }
 
-/* 안내 영역 뒤 주황색 그라데이션 */
 .reservation-guide::before {
   content: "";
 
@@ -184,15 +203,23 @@ button {
 }
 
 /* =========================
-   신청 폼
+   신청 폼 영역
 ========================= */
 
 .reservation-main {
-  height: calc(852px - 111px - 105px);
-  padding: 24px 18px 14px;
+  flex: 1;
+  min-height: 0;
+
+  width: 100%;
+  padding: 24px 18px 100px;
 
   overflow-y: auto;
+  overflow-x: hidden;
+
+  background-color: #eee8e0;
+
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .reservation-main::-webkit-scrollbar {
@@ -202,9 +229,12 @@ button {
 .reservation-form {
   display: flex;
   flex-direction: column;
+
+  width: 100%;
 }
 
 .form-section {
+  width: 100%;
   margin-bottom: 25px;
 }
 
@@ -238,6 +268,7 @@ button {
   background-color: #666666;
 
   color: #ffffff;
+
   font-size: 9px;
   font-weight: 500;
 
@@ -246,7 +277,6 @@ button {
     transform 0.1s ease;
 }
 
-/* 선택된 버튼 */
 .option-button.active {
   background-color: #f26239;
   color: #ffffff;
@@ -264,6 +294,8 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+
+  width: 100%;
 }
 
 .time-period-select,
@@ -277,15 +309,11 @@ button {
   background-color: #ddd8d2;
   color: #333333;
 
-  font-family: Pretendard, Arial, sans-serif;
   font-size: 9px;
   font-weight: 400;
   text-align: center;
-
-  
 }
 
-/* AM / PM 선택 */
 .time-period-select {
   width: 54px;
   padding: 0 19px 0 10px;
@@ -296,14 +324,15 @@ button {
   background-image:
     linear-gradient(45deg, transparent 50%, #555555 50%),
     linear-gradient(135deg, #555555 50%, transparent 50%);
+
   background-position:
     calc(100% - 13px) 12px,
     calc(100% - 9px) 12px;
+
   background-size: 4px 4px, 4px 4px;
   background-repeat: no-repeat;
 }
 
-/* 시간 입력 */
 .time-select {
   width: 100px;
   padding: 0 10px;
@@ -312,32 +341,32 @@ button {
   -webkit-appearance: none;
 }
 
+.time-input {
+  position: relative;
+}
 
-/* 크롬 기본 시계 아이콘 숨김 */
 .time-input::-webkit-calendar-picker-indicator {
-  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+
   width: 100%;
   height: 100%;
+
+  opacity: 0;
   cursor: pointer;
-
-  position: absolute;
-  left: 0;
-  top: 0;
 }
 
-/* 시간 내부 여백 제거 */
-.time-input::-webkit-datetime-edit {
-  padding: 0;
-}
-
+.time-input::-webkit-datetime-edit,
 .time-input::-webkit-datetime-edit-fields-wrapper {
   padding: 0;
 }
 
 .time-divider {
+  color: #777777;
+
   font-size: 10px;
   font-weight: 400;
-  color: #777777;
 }
 
 /* =========================
@@ -345,7 +374,6 @@ button {
 ========================= */
 
 .text-input {
-  
   width: 100%;
   height: 48px;
   padding: 0 15px;
@@ -367,6 +395,7 @@ button {
   border: none;
   border-radius: 13px;
   outline: none;
+
   resize: none;
 
   background-color: #ddd8d2;
@@ -380,25 +409,31 @@ button {
 ========================= */
 
 .submit-button {
-  width: 100%;
+  position: absolute;
+
+  left: 18px;
+  right: 18px;
+  bottom: 20px;
+
   height: 60px;
-  margin-top: 20px;
 
   border: none;
   border-radius: 15px;
-  background-color: #404040;
 
+  background-color: #404040;
   color: #ffffff;
+
   font-size: 15px;
   font-weight: 300;
-  justify-content: center;
+
+  z-index: 20;
 }
 
 /* =========================
    모바일 화면 대응
 ========================= */
 
-@media (max-width: 393px) {
+@media (max-width: 390px) {
   .app-container {
     width: 100%;
   }

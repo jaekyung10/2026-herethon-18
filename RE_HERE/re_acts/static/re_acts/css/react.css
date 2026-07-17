@@ -46,25 +46,13 @@ a {
 .app-container {
   position: relative;
 
-  width: 393px;
-  height: 852px;
+  width: 390px;
+  height: 100vh;
 
   overflow: hidden;
   background-color: #eee8e0;
 }
-.activity-main {
-  position: relative;
 
-  height: calc(852px - 111px);
-  padding: 0 14px 88px;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-
-  background-color: #f3ece4;
-  isolation: isolate;
-}
 
 .activity-main::before {
   content: "";
@@ -180,7 +168,7 @@ a {
 .activity-main {
   position: relative;
 
-  height: calc(852px - 111px);
+  height: calc(100vh - 111px);
   padding: 22px 16px 110px;
 
   overflow-y: auto;

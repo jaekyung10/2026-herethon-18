@@ -43,8 +43,8 @@ a {
 .app-container {
   position: relative;
 
-  width: 393px;
-  height: 852px;
+  width: 390px;
+  height: 100vh;
   margin: 0 auto;
 
   overflow: hidden;
@@ -469,7 +469,7 @@ a {
 .detail-button-area {
   width: 100%;
   margin-top: 20px;
-  padding-bottom: 10px;
+  transform: translateY(60px);
 }
 
 .apply-button {
