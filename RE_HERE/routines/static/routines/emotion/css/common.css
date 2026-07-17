@@ -44,7 +44,7 @@
 }
 
 body {
-    background-color: var(--color-bg) !important;
+    background-color: var(--btn-white) !important;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -151,12 +151,14 @@ img {
 }
 
 .btn {
+    display: block;
     width: 100%;
     border: none;
-    border-radius: var(--radius-md, 20px);
+    border-radius: 16px;
     padding: 16px;
     font-size: 15px;
     font-weight: 600;
+    text-align: center;
     cursor: pointer;
     transition: opacity 0.15s ease, background-color 0.15s ease;
 }
@@ -188,10 +190,10 @@ img {
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background-color: var(--color-bg);
+    background-color: var(--btn-white);
     background-image:
-        radial-gradient(circle 220px at center, rgba(242, 98, 57, 0.9) 0%, rgba(242, 98, 57, 0) 55%),
-        radial-gradient(circle 280px at center, rgba(255, 213, 61, 0.8) 0%, rgba(255, 213, 61, 0) 55%);
+        radial-gradient(circle 220px at center, rgba(242, 98, 57, 0.6) 0%, rgba(242, 98, 57, 0) 55%),
+        radial-gradient(circle 280px at center, rgba(255, 213, 61, 0.4) 0%, rgba(255, 213, 61, 0) 55%);
     animation: fade-in 0.3s ease;
 }
 

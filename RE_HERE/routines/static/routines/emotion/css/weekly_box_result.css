@@ -41,7 +41,7 @@
     margin-top: 20px;
     width: 100%;
     height: 56px; /* 트랙 기본 높이 */
-    box-shadow: 0 2px 12px rgba(103, 43, 27, 0.08);
+    box-shadow: 0 4px 12px rgba(103, 43, 27, 0.2);
 }
 
 /* 개별 탭 버튼 */
