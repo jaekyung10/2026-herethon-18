@@ -22,6 +22,7 @@ class RoutineAdmin(admin.ModelAdmin):
         "is_active",
         "ended_on",
         "end_time",
+        "created_at", 
     )
     list_filter = (
         "is_active",
