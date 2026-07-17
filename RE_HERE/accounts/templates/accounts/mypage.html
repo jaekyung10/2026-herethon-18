@@ -7,7 +7,9 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="{% static 'accounts/css/common.css' %}">
     <link rel="stylesheet" href="{% static 'accounts/css/mypage.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/favorites.css' %}">
     <link rel="stylesheet" href="{% static 'accounts/css/favorites-list.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/favorites-activities.css' %}">
     <title>마이페이지</title>
 </head>
 <body>
@@ -192,7 +194,7 @@
                 </button>
             </div>
             <hr class="modal-divider">
-            <p class="modal-question">정말로 서비스를<br>탈퇴하시겠습니까?</p>
+            <p class="modal-question">정말로 서비스를<br><span class="modal-question-mark">탈퇴하시겠습니까?</span></p>
             <p class="modal-subtext">가입 시 사용된 개인 정보는 탈퇴와 함께 폐기 처분 됩니다.</p>
             <button type="button" class="btn modal-btn-confirm modal-confirm-solo" id="withdrawConfirmBtn">탈퇴하기</button>
         </div>

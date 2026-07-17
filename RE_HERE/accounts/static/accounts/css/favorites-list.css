@@ -21,7 +21,7 @@
     max-width: 340px;
     max-height: 85vh;
     overflow-y: auto;
-    background-image: var(--bg-card) !important;
+    background-image: var(--bg-pill);
     border-radius: var(--radius-lg);
     padding: 24px 20px;
     display: flex;
