@@ -26,8 +26,8 @@
         <div class="profile-card">
             <section class="profile-hero">
                 <button type="button" class="avatar-btn" id="avatarBtn" aria-label="프로필 사진 변경">
-                    <img class="avatar-img hidden" id="avatarImg" alt="">
-                    <span class="avatar-placeholder" id="avatarPlaceholder"></span>
+                    <img class="avatar-img" id="avatarImg" src="{% static 'accounts/assets/img/user_fill_white.svg' %}" alt="">
+                    <span class="avatar-placeholder hidden" id="avatarPlaceholder"></span>
                 </button>
 
                 <p class="profile-greeting"><span id="profileName">{{ display_name }}</span>님 반갑습니다.</p>
