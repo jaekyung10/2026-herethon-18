@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="{% static 'dashboard/css/common.css' %}">
 
-    <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}?v=20260720-3">
 </head>
 
 <body>
@@ -96,35 +96,36 @@
             </section>
 
             <!-- 이번 주에 획득한 반창고 이미지 -->
-            <section class="home-band-visual" aria-label="이번 주 반창고 현황">
-                {% if weekly_bandages.items %}
-                    <div class="bandage-gallery">
-                        {% for tag in weekly_bandages.items|slice:":4" %}
-                            <article class="bandage-item">
-                                {% if tag.bandage.image %}
-                                    <img
-                                        src="{{ tag.bandage.image.url }}"
-                                        alt="{{ tag.bandage.name }}"
-                                        class="bandage-item__image"
-                                    >
-                                {% else %}
-                                    <div
-                                        class="bandage-item__placeholder"
-                                        aria-label="{{ tag.bandage.name }} 이미지 없음"
-                                    ></div>
-                                {% endif %}
+            <section
+                class="
+                    home-band-visual
+                    band-count-{{ weekly_bandages.count|default:0 }}
+                "
+                aria-label="이번 주 밴드 현황"
+            >
+                <div class="bandage-gallery">
+                    {% for tag in weekly_bandages.items|slice:":6" %}
+                    <figure class="bandage-item bandage-item--{{ forloop.counter }}">
+                        {% if tag.bandage.image %}
+                        <img
+                            src="{{ tag.bandage.image.url }}"
+                            alt="{{ tag.bandage.name }}"
+                            class="bandage-item__image"
+                        >
+                        {% else %}
+                        <div class="bandage-item__placeholder" aria-hidden="true"></div>
+                        {% endif %}
 
-                                <span class="bandage-item__name">
-                                    {{ tag.bandage.name }}
-                                </span>
-                            </article>
-                        {% endfor %}
-                    </div>
-                {% else %}
+                        <figcaption class="bandage-item__name">
+                            {{ tag.bandage.name }}
+                        </figcaption>
+                    </figure>
+                    {% empty %}
                     <p class="bandage-gallery__empty">
-                        이번 주에 모은 반창고가 아직 없어요.
+                        이번 주에 모은 밴드가 아직 없어요.
                     </p>
-                {% endif %}
+                    {% endfor %}
+                </div>
             </section>
 
             <!-- 연속 루틴 및 달력 -->

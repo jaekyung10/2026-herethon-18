@@ -264,16 +264,14 @@
 
     background:
         radial-gradient(
-            circle at 24% 73%,
-            rgba(242, 98, 57, 0.18) 0%,
-            rgba(242, 98, 57, 0.08) 20%,
-            transparent 48%
+            circle at 34% 68%,
+            rgba(255, 177, 194, 0.34),
+            transparent 38%
         ),
         radial-gradient(
-            circle at 72% 77%,
-            rgba(255, 213, 61, 0.18) 0%,
-            rgba(255, 213, 61, 0.07) 22%,
-            transparent 50%
+            circle at 72% 52%,
+            rgba(255, 213, 61, 0.18),
+            transparent 36%
         ),
         #EEE8E0;
 }
@@ -288,31 +286,28 @@
 .bandage-item {
     position: absolute;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
     margin: 0;
 
     transform-origin: center;
 }
 
-.bandage-item__image {
+.bandage-item__image,
+.bandage-item__placeholder {
     width: 100%;
     height: 100%;
 
     display: block;
 
     object-fit: contain;
+}
 
-    filter:
-        drop-shadow(0 7px 9px rgba(0, 0, 0, 0.12));
+.bandage-item__image {
+    filter: drop-shadow(
+        0 5px 8px rgba(0, 0, 0, 0.12)
+    );
 }
 
 .bandage-item__placeholder {
-    width: 100%;
-    height: 100%;
-
     border-radius: 28px;
 
     background-color: var(--color-gray-middle);
@@ -324,60 +319,17 @@
     width: 1px;
     height: 1px;
 
-    padding: 0;
     margin: -1px;
+    padding: 0;
 
     overflow: hidden;
 
     clip: rect(0, 0, 0, 0);
     clip-path: inset(50%);
 
-    white-space: nowrap;
     border: 0;
-}
 
-/* 피그마 배치: 첫 번째 긴 반창고 */
-.bandage-item:nth-child(1) {
-    top: 88px;
-    left: 57px;
-
-    width: 174px;
-    height: 105px;
-
-    transform: rotate(18deg);
-}
-
-/* 피그마 배치: 오른쪽 원형 반창고 */
-.bandage-item:nth-child(2) {
-    top: 153px;
-    right: 22px;
-
-    width: 124px;
-    height: 124px;
-
-    transform: rotate(-7deg);
-}
-
-/* 피그마 배치: 왼쪽 아래 원형 반창고 */
-.bandage-item:nth-child(3) {
-    top: 245px;
-    left: 22px;
-
-    width: 136px;
-    height: 136px;
-
-    transform: rotate(-9deg);
-}
-
-/* 피그마 배치: 오른쪽 아래 긴 반창고 */
-.bandage-item:nth-child(4) {
-    top: 289px;
-    right: 35px;
-
-    width: 172px;
-    height: 82px;
-
-    transform: rotate(4deg);
+    white-space: nowrap;
 }
 
 .bandage-gallery__empty {
@@ -397,6 +349,240 @@
     text-align: center;
 
     transform: translate(-50%, -50%);
+}
+
+/* ========================================
+   반창고 1개
+======================================== */
+
+.band-count-1 .bandage-item--1 {
+    top: 132px;
+    left: 80px;
+
+    width: 230px;
+    height: 180px;
+
+    transform: rotate(-10deg);
+}
+
+/* ========================================
+   반창고 2개
+======================================== */
+
+.band-count-2 .bandage-item--1 {
+    top: 82px;
+    left: 38px;
+
+    width: 205px;
+    height: 145px;
+
+    transform: rotate(17deg);
+}
+
+.band-count-2 .bandage-item--2 {
+    top: 230px;
+    right: 38px;
+
+    width: 150px;
+    height: 150px;
+
+    transform: rotate(-7deg);
+}
+
+/* ========================================
+   반창고 3개
+======================================== */
+
+.band-count-3 .bandage-item--1 {
+    top: 55px;
+    left: 52px;
+
+    width: 190px;
+    height: 135px;
+
+    transform: rotate(16deg);
+}
+
+.band-count-3 .bandage-item--2 {
+    top: 158px;
+    right: 28px;
+
+    width: 145px;
+    height: 145px;
+
+    transform: rotate(-7deg);
+}
+
+.band-count-3 .bandage-item--3 {
+    top: 273px;
+    left: 42px;
+
+    width: 158px;
+    height: 130px;
+
+    transform: rotate(-12deg);
+}
+
+/* ========================================
+   반창고 4개
+======================================== */
+
+.band-count-4 .bandage-item--1 {
+    top: 52px;
+    left: 45px;
+
+    width: 178px;
+    height: 128px;
+
+    transform: rotate(16deg);
+}
+
+.band-count-4 .bandage-item--2 {
+    top: 82px;
+    right: 26px;
+
+    width: 132px;
+    height: 132px;
+
+    transform: rotate(-7deg);
+}
+
+.band-count-4 .bandage-item--3 {
+    top: 224px;
+    left: 18px;
+
+    width: 145px;
+    height: 145px;
+
+    transform: rotate(-10deg);
+}
+
+.band-count-4 .bandage-item--4 {
+    top: 263px;
+    right: 24px;
+
+    width: 185px;
+    height: 100px;
+
+    transform: rotate(4deg);
+}
+
+/* ========================================
+   반창고 5개
+======================================== */
+
+.band-count-5 .bandage-item--1 {
+    top: 34px;
+    left: 28px;
+
+    width: 160px;
+    height: 112px;
+
+    transform: rotate(14deg);
+}
+
+.band-count-5 .bandage-item--2 {
+    top: 42px;
+    right: 22px;
+
+    width: 122px;
+    height: 122px;
+
+    transform: rotate(-7deg);
+}
+
+.band-count-5 .bandage-item--3 {
+    top: 170px;
+    left: 112px;
+
+    width: 166px;
+    height: 120px;
+
+    transform: rotate(-3deg);
+}
+
+.band-count-5 .bandage-item--4 {
+    top: 302px;
+    left: 20px;
+
+    width: 132px;
+    height: 132px;
+
+    transform: rotate(-11deg);
+}
+
+.band-count-5 .bandage-item--5 {
+    top: 310px;
+    right: 18px;
+
+    width: 175px;
+    height: 98px;
+
+    transform: rotate(7deg);
+}
+
+/* ========================================
+   반창고 6개
+======================================== */
+
+.band-count-6 .bandage-item--1 {
+    top: 25px;
+    left: 22px;
+
+    width: 148px;
+    height: 104px;
+
+    transform: rotate(13deg);
+}
+
+.band-count-6 .bandage-item--2 {
+    top: 25px;
+    right: 20px;
+
+    width: 116px;
+    height: 116px;
+
+    transform: rotate(-6deg);
+}
+
+.band-count-6 .bandage-item--3 {
+    top: 155px;
+    left: 15px;
+
+    width: 125px;
+    height: 125px;
+
+    transform: rotate(-10deg);
+}
+
+.band-count-6 .bandage-item--4 {
+    top: 162px;
+    right: 24px;
+
+    width: 165px;
+    height: 95px;
+
+    transform: rotate(5deg);
+}
+
+.band-count-6 .bandage-item--5 {
+    top: 292px;
+    left: 42px;
+
+    width: 145px;
+    height: 108px;
+
+    transform: rotate(8deg);
+}
+
+.band-count-6 .bandage-item--6 {
+    top: 286px;
+    right: 26px;
+
+    width: 125px;
+    height: 125px;
+
+    transform: rotate(-6deg);
 }
 
 
