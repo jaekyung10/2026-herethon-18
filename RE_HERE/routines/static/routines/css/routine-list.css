@@ -52,7 +52,7 @@ a {
     position: relative;
 
     width: 390px;
-    min-height: 845px;
+    min-height: 100vh;
 
     margin: 0 auto;
 
