@@ -2,12 +2,16 @@ import calendar
 from datetime import timedelta
 
 from django.utils import timezone
-from routines.services import get_today
 
-from routines.models import EmotionTag, Routine, RoutineRecord
+from routines.models import (
+    EmotionTag,
+    Routine,
+    RoutineRecord,
+)
 from routines.services import (
     get_day_completion_status,
     get_routines_for_date,
+    get_today,
 )
 
 
@@ -17,7 +21,7 @@ def get_today_routine_summary(user, today=None):
     달성률과 미완료 루틴 목록을 반환한다.
     """
 
-    today = today or timezone.localdate()
+    today = today or get_today()
 
     # 현재 활성 여부가 아니라
     # 오늘 날짜에 실제로 적용되는 루틴을 조회한다.
@@ -39,14 +43,20 @@ def get_today_routine_summary(user, today=None):
         )
     )
 
-    completed_count = len(completed_routine_ids)
+    completed_count = len(
+        completed_routine_ids
+    )
 
     remaining_routines = routines.exclude(
         id__in=completed_routine_ids,
     )
 
     achievement_rate = (
-        int(completed_count / total_count * 100)
+        int(
+            completed_count
+            / total_count
+            * 100
+        )
         if total_count > 0
         else 0
     )
@@ -54,7 +64,9 @@ def get_today_routine_summary(user, today=None):
     return {
         "total_count": total_count,
         "completed_count": completed_count,
-        "remaining_count": total_count - completed_count,
+        "remaining_count": (
+            total_count - completed_count
+        ),
         "remaining_routines": remaining_routines,
         "achievement_rate": achievement_rate,
         "is_all_completed": (
@@ -72,7 +84,7 @@ def get_weekly_bandages(user, today=None):
     EmotionTag 개수를 반창고 획득 개수로 사용할 수 있다.
     """
 
-    today = today or timezone.localdate()
+    today = today or get_today()
 
     monday = today - timedelta(
         days=today.weekday()
@@ -82,11 +94,20 @@ def get_weekly_bandages(user, today=None):
         EmotionTag.objects
         .filter(
             user=user,
-            date__range=(monday, today),
+            date__range=(
+                monday,
+                today,
+            ),
         )
-        .select_related("bandage")
-        .prefetch_related("emotions")
-        .order_by("-date")
+        .select_related(
+            "bandage"
+        )
+        .prefetch_related(
+            "emotions"
+        )
+        .order_by(
+            "-date"
+        )
     )
 
     return {
@@ -107,12 +128,16 @@ def calculate_streak_days(user, today=None):
     루틴이 하나도 없는 날짜는 달성일로 계산하지 않는다.
     """
 
-    today = today or timezone.localdate()
+    today = today or get_today()
 
     first_routine = (
         Routine.objects
-        .filter(user=user)
-        .order_by("created_at")
+        .filter(
+            user=user,
+        )
+        .order_by(
+            "created_at",
+        )
         .first()
     )
 
@@ -133,7 +158,9 @@ def calculate_streak_days(user, today=None):
     else:
         # 오늘은 아직 진행 중일 수 있으므로
         # 어제까지의 연속 기록은 유지한다.
-        target_date = today - timedelta(days=1)
+        target_date = (
+            today - timedelta(days=1)
+        )
 
     streak_days = 0
 
@@ -168,9 +195,10 @@ def get_monthly_calendar(user, today=None):
     - outside: 이번 달 바깥 날짜
     """
 
-    today = today or timezone.localdate()
+    today = today or get_today()
 
-    # 와이어프레임이 일요일부터 시작하므로 firstweekday=6 사용
+    # 와이어프레임이 일요일부터 시작하므로
+    # firstweekday=6 사용
     month_calendar = calendar.Calendar(
         firstweekday=6,
     )
@@ -185,7 +213,8 @@ def get_monthly_calendar(user, today=None):
 
         for target_date in week:
             is_current_month = (
-                target_date.month == today.month
+                target_date.month
+                == today.month
             )
 
             if not is_current_month:
@@ -199,12 +228,17 @@ def get_monthly_calendar(user, today=None):
                 completed_count = 0
 
             else:
-                completion = get_day_completion_status(
-                    user,
-                    target_date,
+                completion = (
+                    get_day_completion_status(
+                        user,
+                        target_date,
+                    )
                 )
 
-                total_count = completion["total_count"]
+                total_count = completion[
+                    "total_count"
+                ]
+
                 completed_count = completion[
                     "completed_count"
                 ]
@@ -226,14 +260,22 @@ def get_monthly_calendar(user, today=None):
                     "date": target_date,
                     "day": target_date.day,
                     "status": status,
-                    "is_today": target_date == today,
-                    "is_current_month": is_current_month,
+                    "is_today": (
+                        target_date == today
+                    ),
+                    "is_current_month": (
+                        is_current_month
+                    ),
                     "total_count": total_count,
-                    "completed_count": completed_count,
+                    "completed_count": (
+                        completed_count
+                    ),
                 }
             )
 
-        weeks.append(week_items)
+        weeks.append(
+            week_items
+        )
 
     return {
         "year": today.year,
@@ -251,7 +293,10 @@ def get_monthly_calendar(user, today=None):
     }
 
 
-def get_last_week_routine_stats(user, today=None):
+def get_last_week_routine_stats(
+    user,
+    today=None,
+):
     """
     지난주 월요일부터 일요일까지
     각 루틴의 완료 횟수와 달성률을 반환한다.
@@ -260,17 +305,20 @@ def get_last_week_routine_stats(user, today=None):
     실제로 적용된 날짜만 달성률의 분모로 사용한다.
     """
 
-    today = today or timezone.localdate()
+    today = today or get_today()
 
     this_monday = today - timedelta(
         days=today.weekday()
     )
 
     last_week_start = (
-        this_monday - timedelta(days=7)
+        this_monday
+        - timedelta(days=7)
     )
+
     last_week_end = (
-        this_monday - timedelta(days=1)
+        this_monday
+        - timedelta(days=1)
     )
 
     # 루틴별로 실제 적용되던 날짜들을 저장한다.
@@ -288,8 +336,13 @@ def get_last_week_routine_stats(user, today=None):
         )
 
         for routine in routines:
-            if routine.id not in stats_by_routine_id:
-                stats_by_routine_id[routine.id] = {
+            if (
+                routine.id
+                not in stats_by_routine_id
+            ):
+                stats_by_routine_id[
+                    routine.id
+                ] = {
                     "routine": routine,
                     "applicable_dates": set(),
                     "completed_count": 0,
@@ -328,28 +381,48 @@ def get_last_week_routine_stats(user, today=None):
         )
     )
 
-    # 실제 적용 대상이었던 날짜의 완료 기록만 센다.
-    for routine_id, record_date in completed_records:
-        routine_data = stats_by_routine_id[
-            routine_id
-        ]
+    # 실제 적용 대상이었던 날짜의
+    # 완료 기록만 센다.
+    for (
+        routine_id,
+        record_date,
+    ) in completed_records:
+        routine_data = (
+            stats_by_routine_id[
+                routine_id
+            ]
+        )
 
-        if record_date in routine_data[
-            "applicable_dates"
-        ]:
-            routine_data["completed_count"] += 1
+        if (
+            record_date
+            in routine_data[
+                "applicable_dates"
+            ]
+        ):
+            routine_data[
+                "completed_count"
+            ] += 1
 
     stats = []
 
-    for routine_data in stats_by_routine_id.values():
-        routine = routine_data["routine"]
+    for routine_data in (
+        stats_by_routine_id.values()
+    ):
+        routine = routine_data[
+            "routine"
+        ]
 
         expected_count = len(
-            routine_data["applicable_dates"]
+            routine_data[
+                "applicable_dates"
+            ]
         )
-        completed_count = routine_data[
-            "completed_count"
-        ]
+
+        completed_count = (
+            routine_data[
+                "completed_count"
+            ]
+        )
 
         achievement_rate = (
             int(
@@ -366,17 +439,27 @@ def get_last_week_routine_stats(user, today=None):
                 "routine": routine,
                 "routine_id": routine.id,
                 "title": routine.title,
-                "start_time": routine.start_time,
-                "expected_count": expected_count,
-                "completed_count": completed_count,
-                "achievement_rate": achievement_rate,
+                "start_time": (
+                    routine.start_time
+                ),
+                "expected_count": (
+                    expected_count
+                ),
+                "completed_count": (
+                    completed_count
+                ),
+                "achievement_rate": (
+                    achievement_rate
+                ),
             }
         )
 
     # 화면에는 달성률이 높은 루틴부터 표시한다.
     stats.sort(
         key=lambda item: (
-            -item["achievement_rate"],
+            -item[
+                "achievement_rate"
+            ],
             item["start_time"],
             item["routine_id"],
         )
