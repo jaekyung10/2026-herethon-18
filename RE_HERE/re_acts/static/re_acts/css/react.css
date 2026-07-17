@@ -178,11 +178,18 @@ a {
 ========================= */
 
 .activity-main {
+  position: relative;
+
   height: calc(852px - 111px);
-  padding: 22px 16px 90px;
+  padding: 22px 16px 110px;
 
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  background-color: #f3ece4;
+  isolation: isolate;
 }
 
 .activity-main::-webkit-scrollbar {
@@ -215,19 +222,23 @@ a {
 ========================= */
 .activity-card-area {
   width: 360px;
-  height: 502px;
-  padding: 12px 10px 14px;
+  min-height: 502px;
+  height: auto;
+
+  padding: 12px 10px 30px;
   margin-top: 12px;
 
   border-radius: 30px;
   background-color: #f8f3ed;
 
-  overflow: hidden;
+  overflow: visible;
 }
 
 .activity-section {
   width: 360px;
-  height: 602px;
+  min-height: 602px;
+  height: auto;
+
   padding: 10px 0 18px;
   background-color: transparent;
 }

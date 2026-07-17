@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="{% static 'dashboard/css/common.css' %}">
 
-    <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}?v=20260720-3">
 </head>
 
 <body>
@@ -95,27 +95,37 @@
                 </p>
             </section>
 
-            <!-- 밴드 모양 -->
-            <section class="home-band-visual" aria-label="이번 주 밴드 현황">
-                <div class="
-                        band-shape
-                        band-shape--bar-left
-                    "></div>
+            <!-- 이번 주에 획득한 반창고 이미지 -->
+            <section
+                class="
+                    home-band-visual
+                    band-count-{{ weekly_bandages.count|default:0 }}
+                "
+                aria-label="이번 주 밴드 현황"
+            >
+                <div class="bandage-gallery">
+                    {% for tag in weekly_bandages.items|slice:":6" %}
+                    <figure class="bandage-item bandage-item--{{ forloop.counter }}">
+                        {% if tag.bandage.image %}
+                        <img
+                            src="{{ tag.bandage.image.url }}"
+                            alt="{{ tag.bandage.name }}"
+                            class="bandage-item__image"
+                        >
+                        {% else %}
+                        <div class="bandage-item__placeholder" aria-hidden="true"></div>
+                        {% endif %}
 
-                <div class="
-                        band-shape
-                        band-shape--circle-left
-                    "></div>
-
-                <div class="
-                        band-shape
-                        band-shape--circle-right
-                    "></div>
-
-                <div class="
-                        band-shape
-                        band-shape--bar-bottom
-                    "></div>
+                        <figcaption class="bandage-item__name">
+                            {{ tag.bandage.name }}
+                        </figcaption>
+                    </figure>
+                    {% empty %}
+                    <p class="bandage-gallery__empty">
+                        이번 주에 모은 밴드가 아직 없어요.
+                    </p>
+                    {% endfor %}
+                </div>
             </section>
 
             <!-- 연속 루틴 및 달력 -->
@@ -126,7 +136,7 @@
                     </strong>
 
                     <h2 class="streak-heading__text">
-                        일째 지속중
+                        일째 달성중
                     </h2>
                 </div>
 

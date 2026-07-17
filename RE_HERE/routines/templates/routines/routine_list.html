@@ -5,20 +5,39 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>루틴 목록</title>
 
-    <link rel="stylesheet" href="{% static 'routines/css/common.css' %}">
-    <link rel="stylesheet" href="{% static 'routines/css/routine-list.css' %}?v=20260719-20">
+    <link
+        rel="stylesheet"
+        href="{% static 'routines/css/common.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'routines/css/routine-list.css' %}?v=20260719-130"
+    >
 </head>
 
 <body>
     <main class="routine-list-page">
 
         <header class="routine-list-header">
-            <a href="{% url 'routines:routine_today' %}" class="routine-list-header__back" aria-label="하루 루틴 페이지로 돌아가기">
-                <img src="{% static 'routines/img/Expand_right.svg' %}" alt="" class="routine-list-header__back-image">
+            <a
+                href="{% if is_edit_mode %}{% url 'routines:routine_list' %}{% else %}{% url 'routines:routine_today' %}{% endif %}"
+                class="routine-list-header__back"
+                aria-label="{% if is_edit_mode %}기본 루틴 목록으로 돌아가기{% else %}하루 루틴 페이지로 돌아가기{% endif %}"
+            >
+                <img
+                    src="{% static 'routines/img/Expand_right.svg' %}"
+                    alt=""
+                    class="routine-list-header__back-image"
+                >
             </a>
 
             <div class="routine-list-header__date">
@@ -36,291 +55,541 @@
 
             {% if is_edit_mode %}
 
-            <!-- =========================
-                     2. 루틴 수정·삭제 모드
+                <!-- =========================
+                     수정·관리 화면
                 ========================== -->
 
-            <div class="routine-list-edit-title">
-                <span class="routine-list-edit-title__icon" aria-hidden="true">
-                    ✎
-                </span>
-
-                <strong>루틴 수정</strong>
-            </div>
-
-            <div class="routine-list-title">
-                <div class="routine-list-title__left">
-                    <span class="routine-list-title__check">
-                        √
+                <div class="routine-list-edit-title">
+                    <span
+                        class="routine-list-edit-title__icon"
+                        aria-hidden="true"
+                    >
+                        ✎
                     </span>
 
-                    <h1>TO DO LIST</h1>
+                    <strong>루틴 수정</strong>
                 </div>
 
-                <a href="{% url 'routines:routine_create' %}" class="routine-list-add" aria-label="새 루틴 추가하기">
-                    <span class="routine-list-add__button">
-                        <span class="routine-list-add__plus"></span>
-                    </span>
+                <div class="routine-list-title">
+                    <div class="routine-list-title__left">
+                        <span class="routine-list-title__check">
+                            √
+                        </span>
 
-                    <span class="routine-list-add__label">
-                        새 루틴 추가하기
-                    </span>
-                </a>
-            </div>
+                        <h1>TO DO LIST</h1>
+                    </div>
+                </div>
 
-            {% for routine in todo_routines %}
-            <article class="
-                            routine-card
-                            routine-card--manage
-                            {% if forloop.counter|divisibleby:'2' %}
-                                routine-card--dark
-                            {% endif %}
-                        " data-routine-card>
-                <!-- 카드 본문 클릭 → 수정 -->
-                <a href="{% url 'routines:routine_update' routine.id %}" class="routine-card__edit-link"
-                    aria-label="{{ routine.title }} 수정">
-                    <p class="routine-card__time">
-                        {{ routine.start_time|time:"A - g:i" }}
-                        ~
-                        {{ routine.end_time|time:"g:i" }}
-                    </p>
+                <div class="routine-manage-list">
 
-                    <h2 class="routine-card__name">
-                        {{ routine.title }}
-                    </h2>
-                </a>
-
-                <!-- X 첫 클릭 → 삭제 선택 -->
-                <button type="button" class="routine-card__select-delete" data-delete-selector
-                    aria-label="{{ routine.title }} 삭제 선택">
-                    <span class="routine-card__delete-circle">
-                        <span class="
-                                        routine-card__delete-line
-                                        routine-card__delete-line--first
-                                    "></span>
-
-                        <span class="
-                                        routine-card__delete-line
-                                        routine-card__delete-line--second
-                                    "></span>
-                    </span>
-                </button>
-
-                <!-- 실제 삭제 POST -->
-                <form method="post" action="{% url 'routines:routine_delete' routine.id %}"
-                    class="routine-card__delete-form" data-delete-form>
-                    {% csrf_token %}
-                </form>
-            </article>
-            {% empty %}
-            <div class="routine-list-empty">
-                <p>등록된 루틴이 없습니다.</p>
-
-                <a href="{% url 'routines:routine_create' %}" class="routine-list-empty__link">
-                    새 루틴 추가하기
-                </a>
-            </div>
-            {% endfor %}
-
-            {% if completed_routines %}
-            <div class="routine-list-divider"></div>
-
-            {% for routine in completed_routines %}
-            <article class="
+                    {% for routine in todo_routines %}
+                        <article
+                            class="
                                 routine-card
                                 routine-card--manage
-                                routine-card--completed-manage
-                            " data-routine-card>
-                <a href="{% url 'routines:routine_update' routine.id %}" class="routine-card__edit-link"
-                    aria-label="{{ routine.title }} 수정">
-                    <p class="routine-card__time">
-                        {{ routine.start_time|time:"A - g:i" }}
-                        ~
-                        {{ routine.end_time|time:"g:i" }}
-                    </p>
+                                {% if forloop.counter|divisibleby:2 %}
+                                    routine-card--dark
+                                {% endif %}
+                            "
+                            data-manage-card
+                        >
+                            <a
+                                href="{% url 'routines:routine_update' routine.id %}"
+                                class="routine-card__edit-link"
+                                aria-label="{{ routine.title }} 수정"
+                            >
+                                <p class="routine-card__time">
+                                    {{ routine.start_time|time:"A - g:i" }}
+                                    ~
+                                    {{ routine.end_time|time:"g:i" }}
+                                </p>
 
-                    <h2 class="routine-card__name">
-                        {{ routine.title }}
-                    </h2>
-                </a>
+                                <h2 class="routine-card__name">
+                                    {{ routine.title }}
+                                </h2>
+                            </a>
 
-                <button type="button" class="routine-card__select-delete" data-delete-selector
-                    aria-label="{{ routine.title }} 삭제 선택">
-                    <span class="routine-card__delete-circle">
-                        <span class="
-                                            routine-card__delete-line
-                                            routine-card__delete-line--first
-                                        "></span>
+                            <button
+                                type="button"
+                                class="routine-card__delete-button"
+                                data-delete-button
+                                aria-label="{{ routine.title }} 삭제"
+                            >
+                                <img
+                                    src="{% static 'routines/img/Trash.svg' %}"
+                                    alt=""
+                                    class="routine-card__delete-icon"
+                                >
+                            </button>
 
-                        <span class="
-                                            routine-card__delete-line
-                                            routine-card__delete-line--second
-                                        "></span>
-                    </span>
-                </button>
+                            <form
+                                method="post"
+                                action="{% url 'routines:routine_delete' routine.id %}"
+                                class="routine-card__delete-form"
+                                data-delete-form
+                            >
+                                {% csrf_token %}
+                            </form>
+                        </article>
 
-                <form method="post" action="{% url 'routines:routine_delete' routine.id %}"
-                    class="routine-card__delete-form" data-delete-form>
-                    {% csrf_token %}
-                </form>
-            </article>
-            {% endfor %}
-            {% endif %}
+                    {% empty %}
+                        <p class="routine-list-empty">
+                            등록된 루틴이 없습니다.
+                        </p>
+                    {% endfor %}
+
+                    {% if completed_routines %}
+                        <div class="routine-list-divider"></div>
+
+                        {% for routine in completed_routines %}
+                            <article
+                                class="
+                                    routine-card
+                                    routine-card--manage
+                                    routine-card--completed-manage
+                                "
+                                data-manage-card
+                            >
+                                <a
+                                    href="{% url 'routines:routine_update' routine.id %}"
+                                    class="routine-card__edit-link"
+                                    aria-label="{{ routine.title }} 수정"
+                                >
+                                    <p class="routine-card__time">
+                                        {{ routine.start_time|time:"A - g:i" }}
+                                        ~
+                                        {{ routine.end_time|time:"g:i" }}
+                                    </p>
+
+                                    <h2 class="routine-card__name">
+                                        {{ routine.title }}
+                                    </h2>
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="routine-card__delete-button"
+                                    data-delete-button
+                                    aria-label="{{ routine.title }} 삭제"
+                                >
+                                    <img
+                                        src="{% static 'routines/img/Trash.svg' %}"
+                                        alt=""
+                                        class="routine-card__delete-icon"
+                                    >
+                                </button>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'routines:routine_delete' routine.id %}"
+                                    class="routine-card__delete-form"
+                                    data-delete-form
+                                >
+                                    {% csrf_token %}
+                                </form>
+                            </article>
+                        {% endfor %}
+                    {% endif %}
+                </div>
 
             {% else %}
 
-            <!-- =========================
-                     1. 기본 조회·완료 처리 모드
+                <!-- =========================
+                     기본 조회·완료 화면
                 ========================== -->
 
-            <div class="routine-list-mood">
-                <span class="routine-list-mood__icon" aria-hidden="true">
-                    🌿
-                </span>
-
-                <strong class="routine-list-mood__text">
-                    초록빛 마음
-                </strong>
-            </div>
-
-            <div class="routine-list-title">
-                <div class="routine-list-title__left">
-                    <span class="routine-list-title__check">
-                        √
+                <div class="routine-list-mood">
+                    <span
+                        class="routine-list-mood__icon"
+                        aria-hidden="true"
+                    >
+                        🌿
                     </span>
 
-                    <h1>TO DO LIST</h1>
+                    <strong class="routine-list-mood__text">
+                        초록빛 마음
+                    </strong>
                 </div>
 
-                <!-- 기본 화면에서 수정 모드로 진입 -->
-                <a href="{% url 'routines:routine_list' %}?mode=edit" class="routine-list-title__setting"
-                    aria-label="루틴 수정 및 삭제">
-                    <img src="{% static 'routines/img/Setting_vert.svg' %}" alt=""
-                        class="routine-list-title__setting-image">
-                </a>
-            </div>
+                <div class="routine-list-title">
+                    <div class="routine-list-title__left">
+                        <span class="routine-list-title__check">
+                            √
+                        </span>
 
-            {% for routine in todo_routines %}
-            <article class="
+                        <h1>TO DO LIST</h1>
+                    </div>
+                </div>
+
+                {% for routine in todo_routines %}
+                    <article
+                        class="
                             routine-card
                             routine-card--view
                             {% if forloop.first %}
                                 routine-card--selected
                             {% endif %}
-                        ">
-                <div class="routine-card__content">
-                    <p class="routine-card__time">
-                        {{ routine.start_time|time:"A - g:i" }}
-                        ~
-                        {{ routine.end_time|time:"g:i" }}
-                    </p>
+                        "
+                    >
+                        <div class="routine-card__content">
+                            <p class="routine-card__time">
+                                {{ routine.start_time|time:"A - g:i" }}
+                                ~
+                                {{ routine.end_time|time:"g:i" }}
+                            </p>
 
-                    <h2 class="routine-card__name">
-                        {{ routine.title }}
-                    </h2>
+                            <h2 class="routine-card__name">
+                                {{ routine.title }}
+                            </h2>
 
-                    <a href="{% url 'routines:routine_list' %}?mode=edit" class="routine-card__actions">
-                        수정 / 삭제
-                    </a>
+                            <a
+                                href="{% url 'routines:routine_list' %}?mode=edit"
+                                class="routine-card__actions"
+                            >
+                                수정
+                            </a>
+                        </div>
+
+                        <form
+                            method="post"
+                            action="{% url 'routines:routine_toggle' routine.id %}"
+                            class="routine-card__toggle-form"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="routine-card__circle"
+                                aria-label="{{ routine.title }} 완료 처리"
+                            >
+                                {% if "채소" in routine.title or "식사" in routine.title %}
+                                    🥕
+                                {% elif "산책" in routine.title or "걷기" in routine.title %}
+                                    🚶
+                                {% elif "우유" in routine.title %}
+                                    🥛
+                                {% elif "감정일기" in routine.title or "감정 일기" in routine.title or "일기" in routine.title %}
+                                    📕
+                                {% elif "목욕" in routine.title or "반신욕" in routine.title %}
+                                    🛁
+                                {% elif "취침" in routine.title or "잠" in routine.title %}
+                                    🛏️
+                                {% elif "기상" in routine.title or "일어나기" in routine.title %}
+                                    ☀️
+                                {% elif "약" in routine.title or "영양제" in routine.title %}
+                                    💊
+                                {% elif "물" in routine.title or "수분" in routine.title %}
+                                    💧
+                                {% else %}
+                                    ➕
+                                {% endif %}
+                            </button>
+                        </form>
+                    </article>
+
+                {% empty %}
+                    <div class="routine-list-empty">
+                        <p class="routine-list-empty__text">
+                            예정된 루틴이 없습니다.
+                        </p>
+
+                        <a
+                            href="{% url 'routines:routine_list' %}?mode=edit&open=add"
+                            class="routine-list-empty__add"
+                        >
+                            새 루틴 추가하기
+                        </a>
+                    </div>
+                {% endfor %}
+
+                <div class="routine-list-completed-title">
+                    <img
+                        src="{% static 'routines/img/Done_ring_round.svg' %}"
+                        alt=""
+                        class="routine-list-completed-title__icon"
+                    >
+
+                    <h2>이미 완료한 활동들</h2>
                 </div>
 
-                <!-- 검은 원 클릭 → 완료 처리 -->
-                <form method="post" action="{% url 'routines:routine_toggle' routine.id %}"
-                    class="routine-card__toggle-form">
-                    {% csrf_token %}
-
-                    <button type="submit" class="routine-card__circle" aria-label="{{ routine.title }} 완료 처리">
-                        {% if "채소" in routine.title %}
-                        🥕
-                        {% elif "목욕" in routine.title or "반신욕" in routine.title %}
-                        🛁
-                        {% elif "취침" in routine.title or "잠" in routine.title %}
-                        🛏️
-                        {% elif "기상" in routine.title %}
-                        ☀️
-                        {% else %}
-                        🌿
-                        {% endif %}
-                    </button>
-                </form>
-            </article>
-            {% empty %}
-            <div class="routine-list-empty">
-                <p>예정된 루틴이 없습니다.</p>
-
-                <a href="{% url 'routines:routine_create' %}" class="routine-list-empty__link">
-                    루틴 추가하기
-                </a>
-            </div>
-            {% endfor %}
-
-            <div class="routine-list-completed-title">
-                <img src="{% static 'routines/img/Done_ring_round.svg' %}" alt=""
-                    class="routine-list-completed-title__icon">
-
-                <h2>이미 완료한 활동들</h2>
-            </div>
-
-            {% for routine in completed_routines %}
-            <article class="
+                {% for routine in completed_routines %}
+                    <article
+                        class="
                             routine-card
                             routine-card--view
                             routine-card--completed
-                        ">
-                <div class="routine-card__content">
-                    <p class="routine-card__time">
-                        {{ routine.start_time|time:"A - g:i" }}
-                        ~
-                        {{ routine.end_time|time:"g:i" }}
+                        "
+                    >
+                        <div class="routine-card__content">
+                            <p class="routine-card__time">
+                                {{ routine.start_time|time:"A - g:i" }}
+                                ~
+                                {{ routine.end_time|time:"g:i" }}
+                            </p>
+
+                            <h2 class="routine-card__name">
+                                {{ routine.title }}
+                            </h2>
+                        </div>
+
+                        <form
+                            method="post"
+                            action="{% url 'routines:routine_toggle' routine.id %}"
+                            class="routine-card__toggle-form"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="routine-card__circle"
+                                aria-label="{{ routine.title }} 완료 취소"
+                            >
+                                {% if "채소" in routine.title or "식사" in routine.title %}
+                                    🥕
+                                {% elif "산책" in routine.title or "걷기" in routine.title %}
+                                    🚶
+                                {% elif "우유" in routine.title %}
+                                    🥛
+                                {% elif "감정일기" in routine.title or "감정 일기" in routine.title or "일기" in routine.title %}
+                                    📕
+                                {% elif "목욕" in routine.title or "반신욕" in routine.title %}
+                                    🛁
+                                {% elif "취침" in routine.title or "잠" in routine.title %}
+                                    🛏️
+                                {% elif "기상" in routine.title or "일어나기" in routine.title %}
+                                    ☀️
+                                {% elif "약" in routine.title or "영양제" in routine.title %}
+                                    💊
+                                {% elif "물" in routine.title or "수분" in routine.title %}
+                                    💧
+                                {% else %}
+                                    ➕
+                                {% endif %}
+                            </button>
+                        </form>
+                    </article>
+
+                {% empty %}
+                    <p class="routine-list-empty">
+                        아직 완료한 루틴이 없습니다.
                     </p>
-
-                    <h2 class="routine-card__name">
-                        {{ routine.title }}
-                    </h2>
-                </div>
-
-                <!-- 완료된 원 다시 클릭 → 완료 취소 -->
-                <form method="post" action="{% url 'routines:routine_toggle' routine.id %}"
-                    class="routine-card__toggle-form">
-                    {% csrf_token %}
-
-                    <button type="submit" class="routine-card__circle" aria-label="{{ routine.title }} 완료 취소">
-                        {% if "채소" in routine.title %}
-                        🥕
-                        {% elif "목욕" in routine.title or "반신욕" in routine.title %}
-                        🛁
-                        {% elif "취침" in routine.title or "잠" in routine.title %}
-                        🛏️
-                        {% elif "기상" in routine.title %}
-                        ☀️
-                        {% else %}
-                        🌿
-                        {% endif %}
-                    </button>
-                </form>
-            </article>
-            {% empty %}
-            <p class="routine-list-empty">
-                아직 완료한 루틴이 없습니다.
-            </p>
-            {% endfor %}
+                {% endfor %}
 
             {% endif %}
         </section>
 
         {% if is_edit_mode %}
-        <!-- 관리 모드에서만 하단 삭제 바 표시 -->
-        <div class="routine-delete-dock" id="routineDeleteDock" aria-hidden="true">
-            <button type="button" class="routine-delete-dock__button" id="routineDeleteConfirm" aria-label="선택한 루틴 삭제">
-                <img src="{% static 'routines/img/Trash.svg' %}" alt="" class="routine-delete-dock__icon">
-            </button>
 
-            <button type="button" class="routine-delete-dock__close" id="routineDeleteCancel" aria-label="삭제 선택 취소">
-                ×
-            </button>
-        </div>
+            <!-- =========================
+                 관리 화면 하단 버튼
+            ========================== -->
 
-        <script src="{% static 'routines/js/routine-list.js' %}"></script>
+            <div class="routine-manage-dock">
+                <button
+                    type="button"
+                    class="routine-manage-dock__add"
+                    id="openRoutineModal"
+                    aria-label="새 루틴 추가하기"
+                >
+                    <span class="routine-manage-dock__label">
+                        새 루틴 추가하기
+                    </span>
+
+                    <span class="routine-manage-dock__icon-circle">
+                        <img
+                            src="{% static 'routines/img/Add_round_duotone_line.svg' %}"
+                            alt=""
+                            class="routine-manage-dock__icon"
+                        >
+                    </span>
+                </button>
+            </div>
+
+            <!-- =========================
+                 루틴 추가 팝업
+            ========================== -->
+
+            <div
+                class="routine-template-overlay"
+                id="routineTemplateOverlay"
+                aria-hidden="true"
+            >
+                <section
+                    class="routine-template-modal"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="routineTemplateTitle"
+                >
+                    <div
+                        class="routine-template-glow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <header class="routine-template-header">
+                        <h2 id="routineTemplateTitle">
+                            루틴 추가
+                        </h2>
+
+                        <button
+                            type="button"
+                            class="routine-template-close"
+                            id="closeRoutineModal"
+                            aria-label="팝업 닫기"
+                        >
+                            ×
+                        </button>
+                    </header>
+
+                    <div class="routine-template-divider"></div>
+
+                    <form
+                        method="post"
+                        action="{% url 'routines:routine_create' %}"
+                        id="routineTemplateForm"
+                        class="routine-template-form"
+                    >
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="title"
+                            id="selectedRoutineTitle"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="start_time"
+                            id="selectedRoutineStart"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="end_time"
+                            id="selectedRoutineEnd"
+                        >
+
+                        <div class="routine-template-list">
+
+                            <button
+                                type="button"
+                                class="routine-template-option"
+                                data-template-option
+                                data-title="채소 들어간 식사하기"
+                                data-start="18:00"
+                                data-end="20:00"
+                                aria-pressed="false"
+                            >
+                                <span
+                                    class="routine-template-option__icon"
+                                    aria-hidden="true"
+                                >
+                                    🥕
+                                </span>
+
+                                <span class="routine-template-option__text">
+                                    6시 채소 들어간 식사하기
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="routine-template-option"
+                                data-template-option
+                                data-title="10분간 산책하기"
+                                data-start="19:00"
+                                data-end="19:10"
+                                aria-pressed="false"
+                            >
+                                <span
+                                    class="routine-template-option__icon"
+                                    aria-hidden="true"
+                                >
+                                    🚶
+                                </span>
+
+                                <span class="routine-template-option__text">
+                                    7시 10분간 산책하기
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="routine-template-option"
+                                data-template-option
+                                data-title="따뜻한 우유 한 잔 마시기"
+                                data-start="23:00"
+                                data-end="23:30"
+                                aria-pressed="false"
+                            >
+                                <span
+                                    class="routine-template-option__icon"
+                                    aria-hidden="true"
+                                >
+                                    🥛
+                                </span>
+
+                                <span class="routine-template-option__text">
+                                    11시 따뜻한 우유 한 잔 마시기
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="routine-template-option"
+                                data-template-option
+                                data-title="감정일기 3줄 이상 쓰기"
+                                data-start="23:00"
+                                data-end="23:30"
+                                aria-pressed="false"
+                            >
+                                <span
+                                    class="routine-template-option__icon"
+                                    aria-hidden="true"
+                                >
+                                    📕
+                                </span>
+
+                                <span class="routine-template-option__text">
+                                    11시 감정일기 3줄 이상 쓰기
+                                </span>
+                            </button>
+
+                            <a
+                                href="{% url 'routines:routine_create' %}"
+                                class="
+                                    routine-template-option
+                                    routine-template-option--custom
+                                "
+                                aria-label="직접 루틴 생성하기"
+                            >
+                                <span
+                                    class="routine-template-option__icon"
+                                    aria-hidden="true"
+                                >
+                                    ➕
+                                </span>
+
+                                <span class="routine-template-option__text">
+                                    직접 루틴 생성하기
+                                </span>
+                            </a>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="routine-template-submit"
+                            id="routineTemplateSubmit"
+                            disabled
+                        >
+                            해당 루틴 추가하기
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+            <script
+                src="{% static 'routines/js/routine-list.js' %}?v=20260719-130"
+            ></script>
         {% endif %}
     </main>
 </body>
